@@ -1,7 +1,7 @@
 {
   "appId": "kz.logistics.forwarder",
-  "appName": "Forwarder",
-  "webDir": "dist-android",
+  "appName": "360Logistics Forwarder",
+  "webDir": "dist-mobile",
   "loggingBehavior": "none",
   "android": {
     "webContentsDebuggingEnabled": false

@@ -1,8 +1,11 @@
 apply plugin: 'com.android.application'
 
 def keystoreProperties = new Properties()
-rootProject.file('local.properties').withInputStream {
-    keystoreProperties.load(it)
+def localProperties = rootProject.file('local.properties')
+if (localProperties.exists()) {
+    localProperties.withInputStream {
+        keystoreProperties.load(it)
+    }
 }
 
 android {
@@ -23,10 +26,10 @@ android {
     }
     signingConfigs {
         release {
-            storeFile rootProject.file('upload-keystore.jks')
-            storePassword keystoreProperties['KEYSTORE_PASSWORD']
-            keyAlias keystoreProperties['KEY_ALIAS']
-            keyPassword keystoreProperties['KEY_PASSWORD']
+            storeFile rootProject.file(System.getenv('CM_KEYSTORE_PATH') ?: 'upload-keystore.jks')
+            storePassword (System.getenv('CM_KEYSTORE_PASSWORD') ?: keystoreProperties['KEYSTORE_PASSWORD'])
+            keyAlias (System.getenv('CM_KEY_ALIAS') ?: keystoreProperties['KEY_ALIAS'])
+            keyPassword (System.getenv('CM_KEY_PASSWORD') ?: keystoreProperties['KEY_PASSWORD'])
         }
     }
     buildTypes {

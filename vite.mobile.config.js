@@ -11,7 +11,6 @@ const productionConsole = `({${[
 // The website is built as an embedded library; Capacitor needs a complete SPA.
 export default defineConfig(({ mode }) => {
   const env = {
-    ...loadEnv("ftp", process.cwd(), "VITE_API_URL_"),
     ...loadEnv(mode, process.cwd(), "VITE_"),
     ...process.env,
   };
@@ -19,10 +18,11 @@ export default defineConfig(({ mode }) => {
   const isProduction = mode === "prod";
   const apiUrl = env.VITE_API_URL ||
     (isStaging ? env.VITE_API_URL_DEV : env.VITE_API_URL_PROD);
+  const parsedApiUrl = apiUrl && URL.canParse(apiUrl) ? new URL(apiUrl) : null;
 
-  if (!apiUrl || !/^https:\/\//.test(apiUrl)) {
+  if (parsedApiUrl?.protocol !== "https:" || !/\/wp-json\/?$/.test(parsedApiUrl.pathname)) {
     throw new Error(
-      "Android build requires an HTTPS VITE_API_URL or VITE_API_URL_DEV/PROD in .env.ftp.",
+      `Mobile build requires an HTTPS API URL ending in /wp-json. Set VITE_API_URL or ${isStaging ? "VITE_API_URL_DEV" : "VITE_API_URL_PROD"} in .env.local, .env.${mode}.local, or the shell environment.`,
     );
   }
 
@@ -53,7 +53,7 @@ export default defineConfig(({ mode }) => {
         },
       },
       {
-        name: "android-app-bootstrap",
+        name: "mobile-app-bootstrap",
         transformIndexHtml: {
           order: "pre",
           handler() {
@@ -83,8 +83,10 @@ if (window.location.pathname === "/" || window.location.pathname === "/index.htm
       },
     } : undefined,
     build: {
-      outDir: "dist-android",
+      outDir: "dist-mobile",
       emptyOutDir: true,
+      // Match the deployment target of the iOS project.
+      target: ["chrome111", "edge111", "firefox114", "safari15", "ios15"],
       sourcemap: false,
       minify: isProduction ? "terser" : "oxc",
       terserOptions: isProduction ? {
