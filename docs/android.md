@@ -25,9 +25,16 @@ npm run android:open
 
 ```powershell
 npm run android:run
-# Если подключено несколько устройств:
-npm run android:run -- --target emulator-5554
+# Список доступных устройств и сохранённых эмуляторов без пересборки:
+node tooling/android.mjs run --list
+# Укажите Target ID из списка, например:
+npm run android:run -- --target Pixel_7
 ```
+
+Имя AVD (`Pixel_7`, `Medium_Phone_API_37.0`) позволяет запустить сохранённый
+эмулятор автоматически. ID вида `emulator-5554` доступен только после запуска
+эмулятора, когда он отображается в списке устройств. При `Invalid target ID`
+повторно получите список и используйте актуальный Target ID.
 
 На первом холодном запуске медленного эмулятора `native-run` может превысить
 свой пятисекундный таймаут ADB и вывести `device still authorizing`, хотя
@@ -82,7 +89,15 @@ npm run android:open:prod
 Для сборки, установки и запуска production-интерфейса на эмуляторе:
 
 ```powershell
-npm run android:run:prod -- --target emulator-5554
+npm run android:run:prod -- --target Pixel_7
+```
+
+Замените `Pixel_7` на Target ID из `node tooling/android.mjs run --list`.
+Если production-сборка и синхронизация уже прошли успешно, повторить только
+нативную сборку, установку и запуск можно без пересборки интерфейса:
+
+```powershell
+node tooling/android.mjs run --target Pixel_7
 ```
 
 `android:sync:prod` обновляет файлы Android-проекта. Чтобы обновить уже

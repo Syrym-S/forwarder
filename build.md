@@ -11,3 +11,9 @@
 - `npm run android:aab:prod` — собрать release AAB для Google Play.
 - `npm run android:test:push` — запустить тесты локального показа push-уведомлений.
 - `npm run android:push:demo` — показать тестовое уведомление в установленном debug-приложении.
+
+Мобильная сборка использует `VITE_API_URL_DEV` (staging) и
+`VITE_API_URL_PROD` (production) из существующего `.env.ftp`, если адрес не задан
+в `.env`, `.env.local`, файле выбранного режима или переменных окружения.
+`VITE_API_URL` позволяет переопределить адрес для любой мобильной сборки.
+Адрес должен использовать HTTPS и заканчиваться на `/wp-json`.

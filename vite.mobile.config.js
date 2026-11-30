@@ -16,13 +16,17 @@ export default defineConfig(({ mode }) => {
   };
   const isStaging = mode === "dev";
   const isProduction = mode === "prod";
+  // Reuse the website's existing API addresses when no mobile override is set.
+  // Read only API variables; FTP credentials must never enter the client build.
+  const websiteApiUrls = loadEnv("ftp", process.cwd(), "VITE_API_URL_");
+  const apiUrlKey = isStaging ? "VITE_API_URL_DEV" : "VITE_API_URL_PROD";
   const apiUrl = env.VITE_API_URL ||
-    (isStaging ? env.VITE_API_URL_DEV : env.VITE_API_URL_PROD);
+    env[apiUrlKey] || websiteApiUrls[apiUrlKey];
   const parsedApiUrl = apiUrl && URL.canParse(apiUrl) ? new URL(apiUrl) : null;
 
   if (parsedApiUrl?.protocol !== "https:" || !/\/wp-json\/?$/.test(parsedApiUrl.pathname)) {
     throw new Error(
-      `Mobile build requires an HTTPS API URL ending in /wp-json. Set VITE_API_URL or ${isStaging ? "VITE_API_URL_DEV" : "VITE_API_URL_PROD"} in .env.local, .env.${mode}.local, or the shell environment.`,
+      `Mobile build requires an HTTPS API URL ending in /wp-json. Set VITE_API_URL or ${apiUrlKey} in .env.local, .env.${mode}.local, or the shell environment, or set ${apiUrlKey} in .env.ftp.`,
     );
   }
 

@@ -6,9 +6,15 @@ import AgreementInfo from "./shared/ui/agreement-modal";
 import { getContractStatusApi } from "./app/store/agreement/api";
 
 import "./i18n";
+import { useAppDataFeaturesStore } from "./app/store/app-data-features/app-data-features-store";
 
 function App() {
   const [isContractSigned, setIsContractSigned] = useState(false);
+
+  const featuresMobile = useAppDataFeaturesStore((state) => state.features);
+  const getAppDataFeatures = useAppDataFeaturesStore(
+    (state) => state.getAppDataFeatures,
+  );
 
   const getContractStatus = async () => {
     try {
@@ -22,14 +28,13 @@ function App() {
     }
   };
 
-  const features = window.APP_DATA?.features || {};
-
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     getContractStatus();
+    getAppDataFeatures();
   }, []);
 
-  if (!isContractSigned && features.contract_signing)
+  if (!isContractSigned && featuresMobile?.contract_signing)
     return <AgreementInfo openModal={!isContractSigned} />;
 
   return (

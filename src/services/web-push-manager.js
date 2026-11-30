@@ -3,10 +3,42 @@ export function createWebPushManager({
   register, saveToken, removeToken, readProfile, updateProfile,
   permission, savedToken, forgetToken, setDeliveryEnabled = async () => {},
 }) {
+  let permissionRequested = false;
+  let enableAfterPermission = false;
+
+  async function activate(token) {
+    await saveToken(token);
+    // Only commit the preference after the notification service has accepted the token.
+    try {
+      await updateProfile(true);
+      await setDeliveryEnabled(true);
+    } catch (error) {
+      // Keep the cached token if rollback fails so logout can still remove this device.
+      await removeToken(token).catch(() => {});
+      throw error;
+    }
+    enableAfterPermission = false;
+  }
+
   return {
-    async restore() {
+    async restore({ requestPermission = false } = {}) {
       const profile = await readProfile();
-      if (profile.pushEnabled !== true) await setDeliveryEnabled(false);
+      if (profile.pushEnabled !== true || permission() !== "granted") await setDeliveryEnabled(false);
+      if (requestPermission && permission() === "default" && !permissionRequested) {
+        permissionRequested = true;
+        enableAfterPermission = true;
+      }
+      if (permission() === "denied") enableAfterPermission = false;
+      if (enableAfterPermission) {
+        // Retry registration/profile failures after consent, even though permission is now granted.
+        const token = await register({ requestPermission: true });
+        if (!token) {
+          enableAfterPermission = false;
+          return profile;
+        }
+        await activate(token);
+        return { ...profile, pushEnabled: true };
+      }
       if (profile.pushEnabled === true && permission() === "granted") {
         const token = await register({ requestPermission: false });
         if (token) {
@@ -19,23 +51,14 @@ export function createWebPushManager({
     async enable() {
       const token = await register();
       if (!token) throw new Error("web_push_permission_required");
-      await saveToken(token);
-      // Only commit the preference after the notification service has accepted the token.
-      try {
-        await updateProfile(true);
-        await setDeliveryEnabled(true);
-      } catch (error) {
-        // Avoid deliveries for a preference that could not be saved. Keep the cached
-        // token if rollback fails so logout can still try removing this device.
-        await removeToken(token).catch(() => {});
-        throw error;
-      }
+      await activate(token);
     },
     async disable() {
       // Backend removes all devices atomically; a 502 must leave the checkbox unchanged.
       await updateProfile(false);
       await setDeliveryEnabled(false);
       forgetToken();
+      enableAfterPermission = false;
     },
     async logout() {
       let token = savedToken();
@@ -46,6 +69,7 @@ export function createWebPushManager({
       if (token) await removeToken(token);
       await setDeliveryEnabled(false);
       forgetToken();
+      enableAfterPermission = false;
     },
   };
 }

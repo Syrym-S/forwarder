@@ -87,12 +87,18 @@ const Header = ({ openMenu, setOpenMenu }) => {
       sx={{
         top: 0,
         left: 0,
-        height: 56,
+        height: {
+          xs: 96,
+          sm: 56,
+        },
         color: "#000000",
         flexDirection: "row",
-        alignItems: "center",
+        alignItems: {
+          xs: "end",
+          sm: "center",
+        },
         justifyContent: "space-between",
-        padding: "0 16px",
+        padding: "5px 16px",
         backgroundColor: "background.default",
         zIndex: 3,
         boxShadow: 0,

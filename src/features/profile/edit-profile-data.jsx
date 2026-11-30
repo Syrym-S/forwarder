@@ -11,9 +11,13 @@ import { Box, Button, CircularProgress } from "@mui/material";
 import { useProfileStore } from "../../app/store/profile/profile-store";
 import { mapProfileFormToChangedApi } from "../profile-edit/profile-form-helpers";
 import RenderErrorContext from "../../shared/ui/errors/render-error-context";
+import { useAppDataFeaturesStore } from "../../app/store/app-data-features/app-data-features-store";
 
 const EditProfileForm = ({ profileData, legalDocuments }) => {
   const { t } = useTranslation();
+
+  const features = useAppDataFeaturesStore((state) => state.features);
+
   const [registrationDocumentsToUpload, setRegistrationDocumentsToUpload] =
     useState(null);
   const [employerDocumentToUpload, setEmployerDocumentToUpload] =
@@ -23,8 +27,7 @@ const EditProfileForm = ({ profileData, legalDocuments }) => {
     (state) => state.uploadLegalDocuments,
   );
 
-  const hasToAddRegistrationDocuments =
-    window.APP_DATA.features.registration_documents;
+  const hasToAddRegistrationDocuments = features.registration_documents;
 
   const editProfileData = useProfileStore((state) => state.editProfileData);
   const getProfileData = useProfileStore((state) => state.getProfileData);

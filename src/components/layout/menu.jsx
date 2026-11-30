@@ -315,8 +315,9 @@ const SideBar = ({ openMenu, setOpenMenu }) => {
   const { t } = useTranslation();
   const features = window.APP_DATA?.features || {};
   const visibleMenuItems = menuItems.filter(
-    (item) => (!item.feature || features[item.feature] !== false)
-      && (!item.isVisible || item.isVisible(features)),
+    (item) =>
+      (!item.feature || features[item.feature] !== false) &&
+      (!item.isVisible || item.isVisible(features)),
   );
 
   return (
@@ -324,7 +325,10 @@ const SideBar = ({ openMenu, setOpenMenu }) => {
       sx={{
         backgroundColor: "rgb(245, 247, 250)",
         height: "100vh",
-        pt: 8,
+        pt: {
+          xs: 15,
+          sm: 8,
+        },
         transition: "0.2s",
         overflowY: "auto",
         width: {

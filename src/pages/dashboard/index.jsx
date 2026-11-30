@@ -1,6 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { useState, useEffect, useRef } from "react";
-import { Alert, Box, Container, Typography, useMediaQuery } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Container,
+  Typography,
+  useMediaQuery,
+} from "@mui/material";
 
 import RootLayout from "../../components/layout/root-layout";
 import DashboardMapPanel from "../../components/dashboard/dashboard-map-panel";
@@ -15,12 +21,17 @@ import { useFactoringStore } from "../../app/store/factoring/factoring-store";
 import DashboardStats from "../../components/dashboard/statistics-cards/stats-cards-container";
 import { useStatsStore } from "../../app/store/stats/use-stats-store";
 import { DEFAULT_LEAD_MAP_STATUSES } from "../../shared/const/lead-map-statuses";
+import { useAppDataFeaturesStore } from "../../app/store/app-data-features/app-data-features-store";
 
 const Dashboard = () => {
   const { t } = useTranslation();
+
+  const features = useAppDataFeaturesStore((state) => state.features);
+
   const mapPanelRef = useRef(null);
   const isMobile = useMediaQuery(
-    (theme) => `${theme.breakpoints.down("sm")}, (max-height: 500px) and (pointer: coarse)`,
+    (theme) =>
+      `${theme.breakpoints.down("sm")}, (max-height: 500px) and (pointer: coarse)`,
   );
   const stats = useStatsStore((state) => state.stats);
   const leads = useLeadsStore((state) => state.leads);
@@ -54,8 +65,8 @@ const Dashboard = () => {
     : null;
   const highlightedLeadId = visibleHoveredLeadId || visibleSelectedLeadId;
 
-  const showFactoringTable = window.APP_DATA.features.factoring;
-  const showTenders = window.APP_DATA?.features?.tender !== false;
+  const showFactoringTable = features?.factoring;
+  const showTenders = features?.tender !== false;
 
   const handleStatusChange = (event) => {
     const { value, checked } = event.target;
@@ -153,7 +164,9 @@ const Dashboard = () => {
               handleSelectLead(leadId);
               if (isMobile) {
                 mapPanelRef.current?.scrollIntoView({
-                  behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                  behavior: window.matchMedia(
+                    "(prefers-reduced-motion: reduce)",
+                  ).matches
                     ? "instant"
                     : "smooth",
                   block: "start",

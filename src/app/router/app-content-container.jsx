@@ -8,11 +8,15 @@ import { Outlet, useMatches, useNavigate } from "react-router-dom";
 import { Box, Slide, Snackbar, Typography } from "@mui/material";
 import { useNotificationsStore } from "../store/notifications/noti-store";
 import { useLeadsStore } from "../store/leads/leads-store";
-import { getNotificationMessage, getNotificationTheme } from "../../shared/helpers/notifications/get-notification-message";
+import {
+  getNotificationMessage,
+  getNotificationTheme,
+} from "../../shared/helpers/notifications/get-notification-message";
 import { useWebPushStore } from "../store/notifications/web-push-store";
 import { isNativePush, listenWebPush } from "../../services/push-notifications";
 import { nativePushPath } from "../../services/native-push-navigation.js";
 import { waitForPageConfig } from "../../services/web-push-api";
+import { useAppDataFeaturesStore } from "../store/app-data-features/app-data-features-store.js";
 
 const AppContentContainer = () => {
   const { t, i18n } = useTranslation();
@@ -24,17 +28,27 @@ const AppContentContainer = () => {
     let disposed = false;
     let unsubscribe;
     // WebSocket already displays foreground messages; consume FCM without another popup.
-    waitForPageConfig().then(() => listenWebPush((notification) => {
-      if (isNativePush) {
-        const path = nativePushPath(notification.data?.link, import.meta.env.VITE_API_URL, window.APP_DATA?.mode === "staging");
-        navigate(path.replace(/^\/(?:staging\/)?forwarder/, "") || "/");
-      }
-    })).then((stop) => {
-      if (disposed) stop();
-      else unsubscribe = stop;
-    }).catch((error) => useWebPushStore.setState({ error: error.message }));
+    waitForPageConfig()
+      .then(() =>
+        listenWebPush((notification) => {
+          if (isNativePush) {
+            const path = nativePushPath(
+              notification.data?.link,
+              import.meta.env.VITE_API_URL,
+              window.APP_DATA?.mode === "staging",
+            );
+            navigate(path.replace(/^\/(?:staging\/)?forwarder/, "") || "/");
+          }
+        }),
+      )
+      .then((stop) => {
+        if (disposed) stop();
+        else unsubscribe = stop;
+      })
+      .catch((error) => useWebPushStore.setState({ error: error.message }));
     const restore = () => {
-      if (isNativePush && document.visibilityState === "visible") useWebPushStore.getState().retry();
+      if (isNativePush && document.visibilityState === "visible")
+        useWebPushStore.getState().retry();
     };
     document.addEventListener("visibilitychange", restore);
     return () => {
@@ -49,6 +63,9 @@ const AppContentContainer = () => {
   );
   const newNotification = useNotificationsStore(
     (state) => state.newNotification,
+  );
+  const getAppDataFeatures = useAppDataFeaturesStore(
+    (state) => state.getAppDataFeatures,
   );
 
   const [displayedNotification, setDisplayedNotification] =
@@ -94,7 +111,8 @@ const AppContentContainer = () => {
 
   useEffect(() => {
     getNotifications(undefined, { showSnackbar: true });
-  }, [getNotifications]);
+    getAppDataFeatures();
+  }, [getNotifications, getAppDataFeatures]);
 
   return (
     <>

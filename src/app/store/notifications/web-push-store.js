@@ -3,7 +3,7 @@ import { useProfileStore } from "../profile/profile-store.js";
 import { editProfileApi } from "../profile/api.js";
 import {
   forgetWebPushToken, getSavedWebPushToken, getWebPushPermission, registerWebPush,
-  refreshPushPermission, setPushDeliveryEnabled,
+  isNativePush, refreshPushPermission, setPushDeliveryEnabled,
 } from "../../../services/push-notifications.js";
 import { removePushToken, savePushToken, waitForPageConfig } from "../../../services/web-push-api.js";
 import { createWebPushManager } from "../../../services/web-push-manager.js";
@@ -55,7 +55,7 @@ export const useWebPushStore = create(() => ({
   error: null,
   initialize: () => {
     if (!initialization) {
-      initialization = run(() => manager.restore())
+      initialization = run(() => manager.restore({ requestPermission: isNativePush }))
         .catch(() => { initialization = null; })
         .finally(() => useWebPushStore.setState({ initialized: true }));
     }
