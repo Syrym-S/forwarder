@@ -2,6 +2,8 @@
 
 Android / Capacitor: [открытие в Android Studio, запуск и сборка APK](docs/android.md).
 
+iOS / Capacitor. [Сборка для симулятора и архив в Xcode](docs/ios.md).
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

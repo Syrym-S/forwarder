@@ -1,0 +1,50 @@
+workflows:
+  ios-release:
+    name: 360Logistics Forwarder iOS Release
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 24.12.0
+      xcode: latest
+      groups:
+        - forwarder_mobile
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: kz.logistics.forwarder
+    scripts:
+      - name: Install npm dependencies
+        script: npm ci
+      - name: Build and sync Capacitor for iOS
+        script: npm run ios:sync:prod
+      - name: Apply App Store signing profiles
+        script: xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Build signed IPA
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+  android-release:
+    name: 360Logistics Forwarder Android Release
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 24.12.0
+      java: 21
+      groups:
+        - forwarder_mobile
+      android_signing:
+        - forwarder_upload
+    scripts:
+      - name: Install npm dependencies
+        script: npm ci
+      - name: Build and sync Capacitor for Android
+        script: npm run android:sync:prod
+      - name: Build signed Android App Bundle and APK
+        script: |
+          set -euo pipefail
+          cd android
+          bash ./gradlew :app:bundleRelease :app:assembleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+      - android/app/build/outputs/apk/release/*.apk

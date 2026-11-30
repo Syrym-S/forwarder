@@ -62,11 +62,11 @@ Deployment → Build Tools → Gradle → Gradle JDK → GRADLE_LOCAL_JAVA_HOME*
 ## Сборка и окружение
 
 Обычная команда `npm run build` собирает библиотеку для сайта. Для Android
-используется отдельный `vite.android.config.js`: полноценная HTML-страница,
-локальные ресурсы и отдельная папка `dist-android/`.
+используется отдельный `vite.mobile.config.js`: полноценная HTML-страница,
+локальные ресурсы и общая для Android и iOS папка `dist-mobile/`.
 
 По умолчанию Android собирается для **staging** (`--mode dev`), API берётся
-из `VITE_API_URL_DEV` в `.env.ftp`. Для production:
+из `VITE_API_URL_DEV` в `.env.local` или из окружения. Для production:
 
 ```powershell
 npm run android:sync:prod

@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 dist-android
+dist-mobile
 .npm-cache/
 .android-tools/
 .gradle-cache/
