@@ -12,6 +12,12 @@
 - `npm run android:test:push` — запустить тесты локального показа push-уведомлений.
 - `npm run android:push:demo` — показать тестовое уведомление в установленном debug-приложении.
 
+Production-интерфейс Android и iOS автоматически обфусцируется; Android release
+также использует R8 для Java-кода и удаления неиспользуемых ресурсов.
+После релизной Android-сборки сохраняйте `android/app/build/outputs/mapping/release/mapping.txt`
+вместе с APK/AAB для расшифровки ошибок. Staging-интерфейс и нативный Android
+debug-код остаются без обфускации.
+
 Мобильная сборка использует `VITE_API_URL_DEV` (staging) и
 `VITE_API_URL_PROD` (production) из существующего `.env.ftp`, если адрес не задан
 в `.env`, `.env.local`, файле выбранного режима или переменных окружения.

@@ -116,7 +116,10 @@ npm run android:apk
 ```
 
 Результат: `android/app/build/outputs/apk/debug/app-debug.apk`.
-Релизная подпись для публикации в Google Play не настроена.
+Для production используется релизная подпись из `android/app/build.gradle`:
+ключ `android/upload-keystore.jks` и настройки в `android/local.properties`
+либо переменные окружения `CM_KEYSTORE_PATH`, `CM_KEYSTORE_PASSWORD`,
+`CM_KEY_ALIAS`, `CM_KEY_PASSWORD`.
 
 Для production release APK:
 
@@ -125,12 +128,20 @@ npm run android:apk:prod
 ```
 
 Команда использует `VITE_API_URL_PROD`, удаляет вызовы `console`, `debugger`
-и комментарии из собранных JS/CSS, отключает source maps и собирает
-Android-вариант `release` без отладки. Логи Capacitor и отладка WebView отключены
-в `capacitor.config.json`.
+и комментарии из собранных JS/CSS, отключает source maps и обфусцирует
+JavaScript через `javascript-obfuscator`: переименовывает локальные переменные
+и кодирует строки. Это также применяется к `android:aab:prod`.
+Android-вариант `release` использует R8 для обфускации и оптимизации Java-кода
+и удаления неиспользуемых ресурсов. Правила Capacitor и WebView сохраняют
+методы, вызываемые из JavaScript. Логи Capacitor и отладка WebView отключены
+в `capacitor.config.json`. Staging-интерфейс и Android debug-код собираются
+без обфускации.
 
-Результат: `android/app/build/outputs/apk/release/app-release-unsigned.apk`.
-Для установки и публикации этот APK нужно подписать релизным ключом.
+Результат при настроенной подписи: `android/app/build/outputs/apk/release/app-release.apk`.
+Для каждой опубликованной версии сохраняйте
+`android/app/build/outputs/mapping/release/mapping.txt`: он нужен для
+расшифровки Android stack trace. Codemagic сохраняет его как артефакт сборки.
+Обфускация затрудняет чтение кода, но не делает клиентские данные секретными.
 
 ## Данные и авторизация
 
