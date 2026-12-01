@@ -1,17 +1,19 @@
-import { useTranslation } from "react-i18next";
 import RootLayout from "../../components/layout/root-layout";
 import ViewTabs from "../../shared/ui/view-tabs";
 import AddCustomerForm from "../../features/customer/add-customer-form";
 import InviteLinkModal from "../../components/customers/invite-link-modal";
 import CustomerListContainer from "../../components/customers/customer-list-container";
-import { Box, Typography } from "@mui/material";
 import FormInput from "../../shared/ui/input/form-input";
+
+import { Box, Typography } from "@mui/material";
 import { useCallback, useEffect, useState } from "react";
 import { useCustomerStore } from "../../app/store/customers/customers-store";
 import { VIEWS } from "../../shared/const/leads";
+import { useTranslation } from "react-i18next";
 
 const Customers = () => {
   const { t } = useTranslation();
+
   const [open, setOpen] = useState(false);
   const [view, setView] = useState(VIEWS.table);
   const [inputValue, setInputValue] = useState("");
@@ -50,11 +52,14 @@ const Customers = () => {
   useEffect(() => {
     if (searchValue.length === 1) return;
 
-    const timer = setTimeout(() => {
-      setQuery(searchValue);
-      setPage(1);
-      loadCustomers(searchValue, 1);
-    }, searchValue ? 1000 : 0);
+    const timer = setTimeout(
+      () => {
+        setQuery(searchValue);
+        setPage(1);
+        loadCustomers(searchValue, 1);
+      },
+      searchValue ? 1000 : 0,
+    );
 
     return () => clearTimeout(timer);
   }, [searchValue, loadCustomers]);
@@ -77,9 +82,13 @@ const Customers = () => {
             fontSize: { xs: 22, sm: 24 },
             color: "font_color.heading",
           }}
-        >{t("ui.customers")}</Typography>
+        >
+          {t("ui.customers")}
+        </Typography>
 
-        <Typography color="text.secondary" fontSize={14}>{t("ui.customer_list")}</Typography>
+        <Typography color="text.secondary" fontSize={14}>
+          {t("ui.customer_list")}
+        </Typography>
       </Box>
 
       <Box

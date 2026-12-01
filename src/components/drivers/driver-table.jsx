@@ -79,7 +79,9 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
       try {
         await navigator.clipboard.writeText(link);
       } catch {
-        throw new Error("Ссылка перегенерирована, но не удалось её скопировать");
+        throw new Error(
+          "Ссылка перегенерирована, но не удалось её скопировать",
+        );
       }
       setCopyNotice({ severity: "success", message: t("ui.new_link_copied") });
     } catch (error) {
@@ -135,6 +137,20 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
           border: 0,
           boxShadow: 0,
           minHeight: "80vh",
+          minWidth: 0,
+          "& .MuiDataGrid-columnHeader": {
+            bgcolor: "background.default",
+            fontSize: 12,
+          },
+          "& .MuiDataGrid-columnHeaderTitle": { fontWeight: 600 },
+          "& .MuiDataGrid-cell": { fontSize: 13 },
+          "& .MuiDataGrid-row:nth-of-type(even)": {
+            backgroundColor: "#f5f7fa",
+          },
+
+          "& .MuiDataGrid-row:nth-of-type(odd)": {
+            backgroundColor: "#ffffff",
+          },
           "& .driver-actions-cell, & .driver-actions-header, & .driver-link-cell, & .driver-link-header":
             {
               position: "sticky",
@@ -151,21 +167,12 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
           "& .driver-link-cell, & .driver-link-header": {
             right: 110,
           },
-          "& .driver-actions-cell, & .driver-link-cell":
-            {
-              backgroundColor: "inherit",
-            },
-          "& .driver-actions-header, & .driver-link-header":
-            {
-              backgroundColor: "background.paper",
-              zIndex: 3,
-            },
-          "& .MuiDataGrid-row:nth-of-type(even)": {
-            backgroundColor: "#f5f7fa",
+          "& .driver-actions-cell, & .driver-link-cell": {
+            backgroundColor: "inherit",
           },
-
-          "& .MuiDataGrid-row:nth-of-type(odd)": {
-            backgroundColor: "#ffffff",
+          "& .driver-actions-header, & .driver-link-header": {
+            backgroundColor: "background.paper",
+            zIndex: 3,
           },
           "& .MuiDataGrid-row.driver-blocked": {
             backgroundColor: "#fff1f0",
@@ -174,6 +181,9 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
             },
           },
         }}
+        columnHeaderHeight={44}
+        rowHeight={56}
+        disableRowSelectionOnClick
         localeText={{
           noRowsLabel: t("ui.driver_list_empty"),
         }}

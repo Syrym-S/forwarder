@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import PropTypes from "prop-types";
 import {
   Box,
   Button,
@@ -75,7 +74,9 @@ export function CreateLeadResultModal({ open, type, title, message, onClose }) {
           variant="contained"
           onClick={onClose}
           color={type === "error" ? "error" : "success"}
-        >{t("lead_form.understood")}</Button>
+        >
+          {t("lead_form.understood")}
+        </Button>
       </DialogActions>
     </Dialog>
   );

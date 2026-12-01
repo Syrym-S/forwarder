@@ -63,20 +63,29 @@ const ViewTabs = ({
           }}
         >
           <ActionTooltip title={t("common.table_view")}>
-            <ToggleButton value={VIEWS.table} aria-label={t("common.table_view")}>
+            <ToggleButton
+              value={VIEWS.table}
+              aria-label={t("common.table_view")}
+            >
               <ViewListRoundedIcon fontSize="small" />
             </ToggleButton>
           </ActionTooltip>
 
           <ActionTooltip title={t("common.cards_view")}>
-            <ToggleButton value={VIEWS.cards} aria-label={t("common.cards_view")}>
+            <ToggleButton
+              value={VIEWS.cards}
+              aria-label={t("common.cards_view")}
+            >
               <GridViewRoundedIcon fontSize="small" />
             </ToggleButton>
           </ActionTooltip>
 
           {!withoutKanban && (
             <ActionTooltip title={t("common.kanban_view")}>
-              <ToggleButton value={VIEWS.kanban} aria-label={t("common.kanban_view")}>
+              <ToggleButton
+                value={VIEWS.kanban}
+                aria-label={t("common.kanban_view")}
+              >
                 <ViewKanbanOutlinedIcon fontSize="small" />
               </ToggleButton>
             </ActionTooltip>
@@ -99,7 +108,10 @@ const ViewTabs = ({
       )} */}
 
       {!withoutDataAdd && (
-        <PrimaryButton text={buttonText ?? t("common.add")} onClick={handleOpenForm} />
+        <PrimaryButton
+          text={buttonText ?? t("common.add")}
+          onClick={handleOpenForm}
+        />
       )}
     </Box>
   );

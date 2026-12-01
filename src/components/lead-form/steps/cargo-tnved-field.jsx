@@ -6,14 +6,43 @@ import { useController } from "react-hook-form";
 import { Alert, Autocomplete, Box, Button, TextField } from "@mui/material";
 
 const levels = [
-  { get label() { return appI18n.t("lead_form.select_commodity_section"); }, children: "groups" },
-  { get label() { return appI18n.t("lead_form.select_commodity_chapter"); }, children: "positions" },
-  { get label() { return appI18n.t("lead_form.select_commodity_heading"); }, children: "subpositions" },
-  { get label() { return appI18n.t("lead_form.select_commodity_subheading"); }, children: "codes" },
+  {
+    get label() {
+      return appI18n.t("lead_form.select_commodity_section");
+    },
+    children: "groups",
+  },
+  {
+    get label() {
+      return appI18n.t("lead_form.select_commodity_chapter");
+    },
+    children: "positions",
+  },
+  {
+    get label() {
+      return appI18n.t("lead_form.select_commodity_heading");
+    },
+    children: "subpositions",
+  },
+  {
+    get label() {
+      return appI18n.t("lead_form.select_commodity_subheading");
+    },
+    children: "codes",
+  },
 ];
-const optionLabel = (option) => option.back ? option.name : `${option.code} — ${option.name}`;
+const optionLabel = (option) =>
+  option.back ? option.name : `${option.code} — ${option.name}`;
 
-export default function CargoTnvedField({ control, index, sections, loading, error, onRetry, disabled = false }) {
+export default function CargoTnvedField({
+  control,
+  index,
+  sections,
+  loading,
+  error,
+  onRetry,
+  disabled = false,
+}) {
   const { t } = useTranslation();
   const [chosenPath, setChosenPath] = useState(null);
   const [query, setQuery] = useState(null);
@@ -31,24 +60,38 @@ export default function CargoTnvedField({ control, index, sections, loading, err
       setSearchLoading(true);
       setSearchError(null);
       try {
-        const response = await getTNVEDApi(search.trim() ? { q: search.trim() } : {});
+        const response = await getTNVEDApi(
+          search.trim() ? { q: search.trim() } : {},
+        );
         const data = response.data;
-        const items = Array.isArray(data) ? data : data?.results ?? data?.items ?? data?.data ?? [];
+        const items = Array.isArray(data)
+          ? data
+          : (data?.results ?? data?.items ?? data?.data ?? []);
         if (!cancelled) setSearchResult({ query: search, items });
       } catch (failure) {
-        if (!cancelled) setSearchError(failure.message || appI18n.t("lead_form.commodity_search_failed"));
+        if (!cancelled)
+          setSearchError(
+            failure.message || appI18n.t("lead_form.commodity_search_failed"),
+          );
       } finally {
         if (!cancelled) setSearchLoading(false);
       }
     }, 400);
-    return () => { cancelled = true; clearTimeout(timer); };
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [search, disabled, retry]);
-  const displayedSections = searchResult?.query === search ? searchResult.items : sections;
+  const displayedSections =
+    searchResult?.query === search ? searchResult.items : sections;
   const codes = useMemo(() => {
     const result = [];
     function visit(items, path = []) {
       for (const item of items) {
-        if (path.length === levels.length || /^\d{10}$/.test(String(item.code))) {
+        if (
+          path.length === levels.length ||
+          /^\d{10}$/.test(String(item.code))
+        ) {
           result.push({ ...item, path });
         } else {
           visit(item[levels[path.length].children] ?? [], [...path, item]);
@@ -66,23 +109,36 @@ export default function CargoTnvedField({ control, index, sections, loading, err
       validate: (value) => {
         if (disabled) return true;
         if (!value) {
-          return (!query && !chosenPath?.length) || t("lead_form.select_complete_commodity_code");
+          return (
+            (!query && !chosenPath?.length) ||
+            t("lead_form.select_complete_commodity_code")
+          );
         }
-        return selectedCode?.code === value || codes.some((item) => item.code === value) || t("lead_form.select_code_from_directory");
+        return (
+          selectedCode?.code === value ||
+          codes.some((item) => item.code === value) ||
+          t("lead_form.select_code_from_directory")
+        );
       },
     },
   });
   const value = String(field.value ?? "");
-  const match = codes.find((item) => item.code === value) ?? (selectedCode?.code === value ? selectedCode : null);
+  const match =
+    codes.find((item) => item.code === value) ??
+    (selectedCode?.code === value ? selectedCode : null);
   const path = chosenPath ?? match?.path ?? [];
   const inputValue = query ?? value;
   const normalizedInput = inputValue.replace(/\s/g, "");
   const isFullCode = /^\d{10}$/.test(normalizedInput);
   const childOptions = path.length
-    ? path[path.length - 1][levels[path.length - 1].children] ?? []
+    ? (path[path.length - 1][levels[path.length - 1].children] ?? [])
     : displayedSections;
   const options = isFullCode ? codes : childOptions;
-  const backOption = { back: true, code: "back", name: t("lead_form.up_one_level") };
+  const backOption = {
+    back: true,
+    code: "back",
+    name: t("lead_form.up_one_level"),
+  };
 
   function clearSelection() {
     setChosenPath(null);
@@ -95,7 +151,20 @@ export default function CargoTnvedField({ control, index, sections, loading, err
   return (
     <Box sx={{ gridColumn: "1 / -1" }}>
       {(searchError || error) && !disabled && (
-        <Alert severity="error" sx={{ mb: 1 }} action={<Button onClick={() => { if (search !== null) setRetry((value) => value + 1); else onRetry(); }}>{t("ui.retry")}</Button>}>
+        <Alert
+          severity="error"
+          sx={{ mb: 1 }}
+          action={
+            <Button
+              onClick={() => {
+                if (search !== null) setRetry((value) => value + 1);
+                else onRetry();
+              }}
+            >
+              {t("ui.retry")}
+            </Button>
+          }
+        >
           {searchError || error}
         </Alert>
       )}
@@ -103,7 +172,9 @@ export default function CargoTnvedField({ control, index, sections, loading, err
         disabled={disabled}
         open={open && !disabled}
         onOpen={() => setOpen(true)}
-        onClose={(_, reason) => { if (reason !== "selectOption") setOpen(false); }}
+        onClose={(_, reason) => {
+          if (reason !== "selectOption") setOpen(false);
+        }}
         disableCloseOnSelect
         clearOnBlur={false}
         options={path.length ? [backOption, ...options] : options}
@@ -113,7 +184,9 @@ export default function CargoTnvedField({ control, index, sections, loading, err
         loadingText={t("lead_form.loading_directory")}
         noOptionsText={t("lead_form.code_not_found")}
         getOptionLabel={optionLabel}
-        isOptionEqualToValue={(option, selected) => option.code === selected.code}
+        isOptionEqualToValue={(option, selected) =>
+          option.code === selected.code
+        }
         filterOptions={(items) => items}
         onInputChange={(_, input, reason) => {
           if (reason === "input") {
@@ -166,14 +239,31 @@ export default function CargoTnvedField({ control, index, sections, loading, err
             inputRef={field.ref}
             name={field.name}
             label={t("lead_form.commodity_code")}
-            placeholder={levels[path.length]?.label ?? t("lead_form.select_full_ten_digit_code")}
+            placeholder={
+              levels[path.length]?.label ??
+              t("lead_form.select_full_ten_digit_code")
+            }
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                borderRadius: 2,
+              },
+            }}
             size="small"
             error={!disabled && !!fieldState.error}
-            helperText={disabled ? t("lead_form.commodity_code_international_only") : fieldState.error?.message ?? (
-              isFullCode && !match && !loading && !error
-                ? t("lead_form.code_not_found_in_directory")
-                : [path.map((item) => item.code).join(" → "), match?.name ?? t("lead_form.select_next_level_or_full_code")].filter(Boolean).join(" · ")
-            )}
+            helperText={
+              disabled
+                ? t("lead_form.commodity_code_international_only")
+                : (fieldState.error?.message ??
+                  (isFullCode && !match && !loading && !error
+                    ? t("lead_form.code_not_found_in_directory")
+                    : [
+                        path.map((item) => item.code).join(" → "),
+                        match?.name ??
+                          t("lead_form.select_next_level_or_full_code"),
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")))
+            }
           />
         )}
       />

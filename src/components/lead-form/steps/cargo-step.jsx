@@ -26,6 +26,7 @@ const getCargoTypeLabel = (option) => option?.translation || option?.name || "";
 
 const CargoStep = ({ control, errors, leadStatus }) => {
   const { t } = useTranslation();
+
   const form = useWatch({ control });
   const isInternational = isInternationalLead(form);
   const tnvedOptions = useOptionsStore((state) => state.tnvedOptions);

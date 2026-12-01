@@ -5,19 +5,17 @@ import AddLeadForm from "../../features/leads/add-lead-form";
 import ViewTabs from "../../shared/ui/view-tabs";
 import LeadListContainer from "../../components/leads/lead-list-container";
 import RenderErrorContext from "../../shared/ui/errors/render-error-context";
+import SearchRounded from "@mui/icons-material/SearchRounded";
 
 import { useEffect, useState } from "react";
 import {
   Alert,
   Box,
-  Button,
   Chip,
   InputAdornment,
   Paper,
   Typography,
 } from "@mui/material";
-import AddRounded from "@mui/icons-material/AddRounded";
-import SearchRounded from "@mui/icons-material/SearchRounded";
 import { DRAFT_OPTION, STATUS_OPTIONS, VIEWS } from "../../shared/const/leads";
 import { useFormDefaultValues } from "../../shared/hooks/leads/use-form-default-values";
 import { useLeadsStore } from "../../app/store/leads/leads-store";
