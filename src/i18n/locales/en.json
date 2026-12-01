@@ -56,7 +56,7 @@
   "webPush": {
     "nativeLabel": "Push notifications",
     "nativeDescription": "Receive notifications while the app is in the background or closed. Disabling applies to all your devices.",
-    "nativeBlocked": "Notifications are blocked. Allow them in Android Settings → Apps → Forwarder → Notifications.",
+    "nativeBlocked": "Notifications are blocked. Allow notifications for Forwarder in your device settings.",
     "label": "Browser push notifications",
     "description": "Receive notifications while the site tab is inactive. Disabling applies to all your devices.",
     "saving": "Saving notification settings",

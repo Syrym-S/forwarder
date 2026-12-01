@@ -38,5 +38,17 @@ Swift Package Manager. Каталог иконок Xcode содержит фир
 `ios:sync:prod`, `ios:open:prod` и `ios:archive:prod`. Staging собирается без
 обфускации. Нативный Swift-код эта настройка не обфусцирует.
 
-Push-уведомления в приложении подключены для Android. Для iOS потребуется
-настроить APNs и добавить обработку регистрации и токена в приложении.
+Для push-уведомлений включите **Push Notifications** для App ID
+`kz.logistics.forwarder` в Apple Developer и загрузите ключ APNs в настройках
+Cloud Messaging соответствующего iOS-приложения в Firebase. Debug использует
+среду APNs development, Release использует production.
+
+Приложение получает FCM-токен через `@capacitor-firebase/messaging`
+и регистрирует его в сервисе уведомлений с `device: "ios"`.
+Для видимых уведомлений в фоне сервис должен отправлять для таких токенов
+FCM `notification` или APNs `aps.alert`. Ссылка для перехода передаётся
+в `data.link`. Web и Android продолжают получать data-only сообщения.
+
+Проверяйте доставку на подписанной сборке на iPhone. Включите уведомления,
+сверните приложение, отправьте видимое уведомление на его FCM-токен
+и проверьте переход по нажатию.
