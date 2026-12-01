@@ -1,5 +1,5 @@
 // Injectable so registration, permission and timeout behavior can be checked without FCM.
-export function createNativePushClient({ push, settings, rememberToken, timeoutMs = 20000 }) {
+export function createNativePushClient({ push, settings, rememberToken, getToken, timeoutMs = 20000 }) {
   let permission = "default";
   let registration;
   return {
@@ -11,7 +11,9 @@ export function createNativePushClient({ push, settings, rememberToken, timeoutM
       return permission;
     },
     async register({ requestPermission = true } = {}) {
-      if (!(await settings.getStatus()).configured) throw new Error("web_push_not_configured");
+      if (settings.getStatus && !(await settings.getStatus()).configured) {
+        throw new Error("web_push_not_configured");
+      }
       await this.refresh();
       if (permission === "default" && requestPermission) {
         const result = await push.requestPermissions();
@@ -21,6 +23,12 @@ export function createNativePushClient({ push, settings, rememberToken, timeoutM
       if (permission !== "granted") return null;
       if (registration) return registration;
       registration = (async () => {
+        if (getToken) {
+          const token = await getToken();
+          if (!token) throw new Error("web_push_token_failed");
+          rememberToken(token);
+          return token;
+        }
         const listeners = [];
         let timer;
         try {
@@ -47,7 +55,6 @@ export function createNativePushClient({ push, settings, rememberToken, timeoutM
     },
     async setEnabled(enabled) {
       await settings.setDeliveryEnabled({ enabled });
-      if (!enabled) await push.removeAllDeliveredNotifications();
     },
   };
 }

@@ -33,7 +33,7 @@ export async function savePushToken(token) {
   const { url, role, headers } = await pushAuthorization();
   // Separate client: never send WordPress cookies or its nonce to the notification service.
   const response = await atWebPushStage("push-register", () =>
-    axios.post(url, { role, token, device: Capacitor.getPlatform() === "android" ? "android" : "web" }, { headers, timeout: 15000 }));
+    axios.post(url, { role, token, device: Capacitor.getPlatform() }, { headers, timeout: 15000 }));
   return response.data;
 }
 

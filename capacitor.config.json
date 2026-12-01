@@ -4,7 +4,11 @@
   "webDir": "dist-mobile",
   "loggingBehavior": "none",
   "android": {
+    "includePlugins": ["@capacitor/push-notifications"],
     "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "includePlugins": ["@capacitor-firebase/messaging"]
   },
   "plugins": {
     "CapacitorHttp": {
