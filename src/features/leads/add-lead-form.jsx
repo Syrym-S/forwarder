@@ -407,12 +407,10 @@ const AddLeadForm = ({
               maxHeight: isCompactScreen ? "100dvh" : "calc(100dvh - 48px)",
               height: isCompactScreen ? "100dvh" : undefined,
               overflow: "hidden",
-              ...(isCompactScreen && {
-                pt: "env(safe-area-inset-top, 0px)",
-                pb: "env(safe-area-inset-bottom, 0px)",
-                pl: "env(safe-area-inset-left, 0px)",
-                pr: "env(safe-area-inset-right, 0px)",
-              }),
+              pt: {
+                xs: 5,
+                sm: 0,
+              },
             },
           },
         }}
