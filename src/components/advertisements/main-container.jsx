@@ -15,6 +15,7 @@ import {
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { VIEWS } from "../../shared/const/leads";
+import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
 import {
   getAdvertisementAccess,
   getAvailableAdvertisementType,
@@ -26,7 +27,7 @@ import AdvertisementsTable from "./advertisements-table";
 const MainContainer = () => {
   const { t } = useTranslation();
 
-  const [view, setView] = useState(VIEWS.cards);
+  const [view, setView] = useState(getDefaultListView);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const selectedType = useAdvertisementsStore((state) => state.type);
   const page = useAdvertisementsStore((state) => state.page);

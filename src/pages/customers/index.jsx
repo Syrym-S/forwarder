@@ -9,13 +9,14 @@ import { Box, Typography } from "@mui/material";
 import { useCallback, useEffect, useState } from "react";
 import { useCustomerStore } from "../../app/store/customers/customers-store";
 import { VIEWS } from "../../shared/const/leads";
+import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
 import { useTranslation } from "react-i18next";
 
 const Customers = () => {
   const { t } = useTranslation();
 
   const [open, setOpen] = useState(false);
-  const [view, setView] = useState(VIEWS.table);
+  const [view, setView] = useState(getDefaultListView);
   const [inputValue, setInputValue] = useState("");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);

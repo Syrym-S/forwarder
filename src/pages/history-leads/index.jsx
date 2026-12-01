@@ -6,7 +6,7 @@ import LeadListContainer from "../../components/leads/lead-list-container";
 import LeadsExportButton from "../../components/leads/leads-export-button";
 import { useEffect, useState } from "react";
 import { Box, Paper, Typography } from "@mui/material";
-import { VIEWS } from "../../shared/const/leads";
+import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
 import { useLeadsStore } from "../../app/store/leads/leads-store";
 import { HISTORY_LEAD_STATUS_OPTIONS } from "../../shared/const/tenders";
 import FormInput from "../../shared/ui/input/form-input";
@@ -46,7 +46,7 @@ const HistoryLeads = () => {
   const [search, setSearch] = useState("");
 
   const [page, setPage] = useState(1);
-  const [view, setSelectedView] = useState(VIEWS.table);
+  const [view, setSelectedView] = useState(getDefaultListView);
 
   const clearCurrentLead = useLeadsStore((state) => state.clearCurrentLead);
   const historyLeads = useLeadsStore((state) => state.historyLeads);

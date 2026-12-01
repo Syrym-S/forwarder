@@ -13,6 +13,7 @@ import { Box, Pagination, Typography } from "@mui/material";
 import FormInput from "../../shared/ui/input/form-input";
 import { useTendersStore } from "../../app/store/tenders/tender-store";
 import { VIEWS } from "../../shared/const/leads";
+import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
 
 const defaultValues = {
   lead: null,
@@ -25,7 +26,7 @@ const defaultValues = {
 
 const TenderForwarders = () => {
   const { t } = useTranslation();
-  const [view, setView] = useState(VIEWS.table);
+  const [view, setView] = useState(getDefaultListView);
   const [openForm, setOpenForm] = useState(false);
   const [page, setPage] = useState(1);
   const [inputValue, setInputValue] = useState("");

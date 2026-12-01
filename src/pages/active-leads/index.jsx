@@ -16,7 +16,8 @@ import {
   Paper,
   Typography,
 } from "@mui/material";
-import { DRAFT_OPTION, STATUS_OPTIONS, VIEWS } from "../../shared/const/leads";
+import { DRAFT_OPTION, STATUS_OPTIONS } from "../../shared/const/leads";
+import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
 import { useFormDefaultValues } from "../../shared/hooks/leads/use-form-default-values";
 import { useLeadsStore } from "../../app/store/leads/leads-store";
 import { useNotificationsStore } from "../../app/store/notifications/noti-store";
@@ -29,7 +30,7 @@ const ActiveLeads = () => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [openForm, setOpenForm] = useState(false);
-  const [view, setSelectedView] = useState(VIEWS.table);
+  const [view, setSelectedView] = useState(getDefaultListView);
 
   const leads = useLeadsStore((state) => state.leads);
   const fetchLeads = useLeadsStore((state) => state.fetchLeads);

@@ -6,6 +6,7 @@ import FormInput from "../../shared/ui/input/form-input";
 import { Alert, Box, Pagination, Typography } from "@mui/material";
 import { useTendersStore } from "../../app/store/tenders/tender-store";
 import { VIEWS } from "../../shared/const/leads";
+import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
 import ApplicationsTenderCard from "../../components/tenders/applications-tender-card";
 import { useNotificationsStore } from "../../app/store/notifications/noti-store";
 import { NOTIFICATION_TYPE } from "../../shared/const/notification-types";
@@ -20,7 +21,7 @@ import CardListSkeleton from "../../shared/ui/card-list-skeleton";
 
 const TenderHistory = () => {
   const { t } = useTranslation();
-  const [view, setView] = useState(VIEWS.table);
+  const [view, setView] = useState(getDefaultListView);
   const [page, setPage] = useState(1);
   const [inputValue, setInputValue] = useState("");
 

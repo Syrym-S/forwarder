@@ -36,3 +36,7 @@ dist-mobile
 .env.ftp.example
 
 upload-keystore.jks
+
+# Private Apple push and signing keys stay local; never bundle them in an app.
+*.p8
+*.p12

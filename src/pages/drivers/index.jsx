@@ -8,11 +8,12 @@ import { useEffect, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import FormInput from "../../shared/ui/input/form-input";
 import { VIEWS } from "../../shared/const/leads";
+import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
 
 const Drivers = () => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const [view, setView] = useState(VIEWS.table);
+  const [view, setView] = useState(getDefaultListView);
   const [inputValue, setInputValue] = useState("");
   const [query, setQuery] = useState("");
   const [savedData, setSavedData] = useState(null);

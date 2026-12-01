@@ -17,6 +17,7 @@ import { NOTIFICATION_TYPE } from "../../shared/const/notification-types";
 import { useEffect, useState } from "react";
 import { useFactoringStore } from "../../app/store/factoring/factoring-store";
 import { VIEWS } from "../../shared/const/leads";
+import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
 import { useLeadsStore } from "../../app/store/leads/leads-store";
 
 const Factoring = () => {
@@ -39,7 +40,7 @@ const Factoring = () => {
   const [openFormModal, setOpenFormModal] = useState(false);
   const [openFactoringLineForm, setOpenFactoringLineForm] = useState(false);
   const [successModal, setSuccessModal] = useState(false);
-  const [view, setView] = useState(VIEWS.table);
+  const [view, setView] = useState(getDefaultListView);
   const [page, setPage] = useState(1);
 
   const PAGE_COUNT = Math.ceil(count / perPage);

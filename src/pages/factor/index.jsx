@@ -6,7 +6,7 @@ import FactorLineContainer from "../../components/factor-line/factor-line-contai
 import SuccessModal from "../../components/factoring/factoring-form/success-modal";
 import { useEffect, useState } from "react";
 import { Box, Typography } from "@mui/material";
-import { VIEWS } from "../../shared/const/leads";
+import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
 import { useFactorStore } from "../../app/store/factor/factor-store";
 import { useNotificationsStore } from "../../app/store/notifications/noti-store";
 import { parserNotificationType } from "../../shared/helpers/notifications/parse-notification-type";
@@ -22,7 +22,7 @@ const FactoringLines = () => {
   const isLoading = useFactorStore((state) => state.isLoading);
   const error = useFactorStore((state) => state.linesError);
 
-  const [view, setView] = useState(VIEWS.table);
+  const [view, setView] = useState(getDefaultListView);
   const [openForm, setOpenForm] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
 

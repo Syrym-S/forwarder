@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { Alert, Box, Pagination, Typography } from "@mui/material";
 import { useTendersStore } from "../../app/store/tenders/tender-store";
 import { VIEWS } from "../../shared/const/leads";
+import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
 import { useNotificationsStore } from "../../app/store/notifications/noti-store";
 import { NOTIFICATION_TYPE } from "../../shared/const/notification-types";
 import { parserNotificationType } from "../../shared/helpers/notifications/parse-notification-type";
@@ -20,7 +21,7 @@ import { useNavigate } from "react-router-dom";
 
 const TenderApplications = () => {
   const { t } = useTranslation();
-  const [view, setView] = useState(VIEWS.table);
+  const [view, setView] = useState(getDefaultListView);
   const [page, setPage] = useState(1);
   const [inputValue, setInputValue] = useState("");
 
