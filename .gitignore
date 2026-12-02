@@ -30,3 +30,4 @@ dist-ssr
 !.env.example
 .env.ftp.example
 upload-keystore.jks
+AuthKey_595F59F6MP.p8
