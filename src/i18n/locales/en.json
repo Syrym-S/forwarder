@@ -522,6 +522,9 @@
     "statistics_description": "Leads, auctions and factoring in one place"
   },
   "menu": {
+    "more": "More",
+    "all_sections": "All sections",
+    "navigation": "Main navigation",
     "home_page": "Home",
     "leads": "Leads",
     "active_leads": "Active leads",

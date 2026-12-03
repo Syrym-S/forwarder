@@ -1,8 +1,6 @@
-import TooltipIconButton from "../../shared/ui/tooltip-icon-button";
 import ActionTooltip from "../../shared/ui/action-tooltip";
 import { useEffect, useState } from "react";
 import LogoutModal from "./logout-modal";
-import MenuIcon from "@mui/icons-material/Menu";
 import "./style.css";
 import Box from "@mui/material/Box";
 import {
@@ -22,7 +20,7 @@ import LanguageSelect from "./language-select";
 import { useTranslation } from "react-i18next";
 import { useOptionsStore } from "../../app/store/options";
 
-const Header = ({ openMenu, setOpenMenu }) => {
+const Header = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -36,10 +34,6 @@ const Header = ({ openMenu, setOpenMenu }) => {
 
   const isProfileMenuOpen = Boolean(profileAnchorEl);
   const userEmail = window?.APP_DATA?.user_email || t("ui.user");
-
-  const handleToggleMenu = () => {
-    setOpenMenu((prev) => !prev);
-  };
 
   const handleOpenProfileMenu = (event) => {
     setProfileMenuWidth(event.currentTarget.getBoundingClientRect().width);
@@ -112,30 +106,6 @@ const Header = ({ openMenu, setOpenMenu }) => {
           gap: 1,
         }}
       >
-        <TooltipIconButton
-          title={t(openMenu ? "ui.close_menu" : "ui.open_menu")}
-          aria-label={t(openMenu ? "ui.close_menu" : "ui.open_menu")}
-          aria-expanded={openMenu}
-          onClick={handleToggleMenu}
-          sx={{
-            p: 0,
-            color: "inherit",
-            display: { xs: "inline-flex", sm: "none" },
-          }}
-        >
-          <MenuIcon
-            sx={{
-              transform: openMenu ? "rotate(90deg)" : "rotate(0)",
-              transition: "0.2s",
-              fontSize: "2rem",
-              display: {
-                xs: "block",
-                sm: "none",
-              },
-              cursor: "pointer",
-            }}
-          />
-        </TooltipIconButton>
         <Box
           component="img"
           src={logo}

@@ -480,6 +480,9 @@
     "statistics_description": "Remessas, leilões e factoring em um só lugar"
   },
   "menu": {
+    "more": "Mais",
+    "all_sections": "Todas as seções",
+    "navigation": "Navegação principal",
     "home_page": "Página inicial",
     "leads": "Remessas",
     "active_leads": "Remessas ativas",

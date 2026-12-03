@@ -23,6 +23,7 @@ import Complaints from "../../pages/complaints";
 import Settings from "../../pages/settings";
 import Advertisements from "../../pages/advertisements";
 import AdvertisementItem from "../../pages/advertisements/advertisement-item";
+import MobileMenuPage from "../../pages/mobile-menu";
 
 import { createBrowserRouter } from "react-router-dom";
 import { isStaging } from "../client";
@@ -40,6 +41,16 @@ export const router = createBrowserRouter(
         breadcrumbKey: "menu.home_page",
       },
       children: [
+        {
+          path: "/menu",
+          element: <MobileMenuPage />,
+          handle: {
+            get breadcrumb() {
+              return appI18n.t("menu.more");
+            },
+            breadcrumbKey: "menu.more",
+          },
+        },
         {
           path: "/advertisements",
           handle: {

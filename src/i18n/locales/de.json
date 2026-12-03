@@ -519,6 +519,9 @@
     "statistics_description": "Sendungen, Auktionen und Factoring an einem Ort"
   },
   "menu": {
+    "more": "Mehr",
+    "all_sections": "Alle Bereiche",
+    "navigation": "Hauptnavigation",
     "home_page": "Startseite",
     "leads": "Sendungen",
     "active_leads": "Aktive Sendungen",

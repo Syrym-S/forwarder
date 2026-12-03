@@ -480,6 +480,9 @@
     "statistics_description": "Yuk tashish, auktsion va faktoring bir joyda"
   },
   "menu": {
+    "more": "Yana",
+    "all_sections": "Barcha bo'limlar",
+    "navigation": "Asosiy navigatsiya",
     "home_page": "Bosh sahifa",
     "leads": "Yuk tashish",
     "active_leads": "Faol yuklar",

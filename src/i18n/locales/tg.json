@@ -480,6 +480,9 @@
     "statistics_description": "Интиқол, музояда ва факторинг дар як ҷо"
   },
   "menu": {
+    "more": "Бештар",
+    "all_sections": "Ҳамаи бахшҳо",
+    "navigation": "Паймоиши асосӣ",
     "home_page": "Саҳифаи асосӣ",
     "leads": "Интиқол",
     "active_leads": "Интиқоли фаъол",

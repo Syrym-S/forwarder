@@ -480,6 +480,9 @@
     "statistics_description": "在一处运输、拍卖和保理"
   },
   "menu": {
+    "more": "更多",
+    "all_sections": "所有板块",
+    "navigation": "主导航",
     "home_page": "首页",
     "leads": "运输订单",
     "active_leads": "进行中的运输订单",

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import Header from "../../components/layout/header";
 import SideBar from "../../components/layout/menu";
+import MobileNavigation from "../../components/layout/mobile-navigation";
 import NotificationPopup from "../../components/layout/notifications/notification-popup";
 import RenderNotificationIcon from "../../shared/ui/render-notification-icon";
 import { useEffect, useState } from "react";
@@ -20,7 +21,6 @@ import { useAppDataFeaturesStore } from "../store/app-data-features/app-data-fea
 
 const AppContentContainer = () => {
   const { t, i18n } = useTranslation();
-  const [openMenu, setOpenMenu] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -116,17 +116,32 @@ const AppContentContainer = () => {
 
   return (
     <>
-      <Header openMenu={openMenu} setOpenMenu={setOpenMenu} />
+      <Header />
 
       <Box style={{ display: "flex", width: "100%" }}>
-        <SideBar openMenu={openMenu} setOpenMenu={setOpenMenu} />
+        <SideBar />
       </Box>
 
-      <Box flex={1}>
+      <Box
+        flex={1}
+        sx={{
+          pb: {
+            xs: "calc(var(--mobile-navigation-height) + var(--safe-bottom, 0px) + 12px)",
+            sm: 0,
+          },
+        }}
+      >
         <Outlet />
       </Box>
 
+      <MobileNavigation />
+
       <Snackbar
+        sx={{
+          bottom: {
+            xs: "calc(var(--mobile-navigation-height) + var(--safe-bottom, 0px) + 12px)",
+          },
+        }}
         open={!!newNotification}
         onClose={clearNewNotificationValue}
         onClick={handleOpenPopUp}

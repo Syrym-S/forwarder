@@ -486,6 +486,9 @@
     "auction_count_two": "مزادان"
   },
   "menu": {
+    "more": "المزيد",
+    "all_sections": "جميع الأقسام",
+    "navigation": "التنقل الرئيسي",
     "home_page": "الصفحة الرئيسية",
     "leads": "الشحنات",
     "active_leads": "الشحنات النشطة",

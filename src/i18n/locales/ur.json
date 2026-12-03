@@ -480,6 +480,9 @@
     "statistics_description": "کھیپ، نیلامی اور فیکٹرنگ ایک جگہ"
   },
   "menu": {
+    "more": "مزید",
+    "all_sections": "تمام حصے",
+    "navigation": "مرکزی نیویگیشن",
     "home_page": "ہوم پیج",
     "leads": "ترسیل",
     "active_leads": "فعال ترسیل",
