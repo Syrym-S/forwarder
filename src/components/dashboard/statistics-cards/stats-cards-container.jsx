@@ -3,6 +3,9 @@ import Tooltip from "../../../shared/ui/action-tooltip";
 import {
   Box,
   Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
   IconButton,
   Popover,
   Skeleton,
@@ -21,6 +24,7 @@ import LocalShippingOutlined from "@mui/icons-material/LocalShippingOutlined";
 import AccountBalanceWalletOutlined from "@mui/icons-material/AccountBalanceWalletOutlined";
 import GavelOutlined from "@mui/icons-material/GavelOutlined";
 import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
+import CloseOutlined from "@mui/icons-material/CloseOutlined";
 
 const formatMoney = (value, language) => {
   if (value === null || value === undefined) return null;
@@ -69,6 +73,8 @@ const StatCard = ({
   const [calendarAnchor, setCalendarAnchor] = useState(null);
   const [draftFilter, setDraftFilter] = useState(filter ?? {});
   const calendarId = useId();
+  const comparisonId = useId();
+  const comparisonTitleId = useId();
   const isCalendarOpen = Boolean(calendarAnchor);
   const { period, from, to } = draftFilter;
   const dateRange = { from, to };
@@ -100,12 +106,14 @@ const StatCard = ({
   const comparisonAction = canBeFiltered && filterKey === "leads" && (
     <PrimaryButton
       size="small"
-      text={isComparing ? t("dashboard.back_to_statistics") : t("dashboard.compare")}
+      text={t("dashboard.compare")}
       startIcon={<BarChartOutlined sx={{ fontSize: 18 }} />}
-      variant={isComparing ? "contained" : "outlined"}
+      variant="outlined"
       disableElevation
-      aria-pressed={isComparing}
-      onClick={() => setIsComparing((previous) => !previous)}
+      aria-haspopup="dialog"
+      aria-expanded={isComparing}
+      aria-controls={isComparing ? comparisonId : undefined}
+      onClick={() => setIsComparing(true)}
       sx={{
         minHeight: 36,
         px: 1,
@@ -120,9 +128,10 @@ const StatCard = ({
 
   return (
     <Box
-      aria-busy={!isComparing && isLoading}
+      aria-busy={isLoading}
       sx={{
         minWidth: 0,
+        minHeight: 190,
         p: { xs: 1.5, sm: 1.75 },
         bgcolor: "background.paper",
         border: "1px solid",
@@ -173,7 +182,7 @@ const StatCard = ({
             {title}
           </Typography>
         </Box>
-        {canBeFiltered && !isComparing && (
+        {canBeFiltered && (
           <Tooltip title={t("dashboard.select_period")}>
             <IconButton
               aria-label={`${t("dashboard.select_period")}: ${title}`}
@@ -327,130 +336,151 @@ const StatCard = ({
         </Popover>
       )}
 
-      {isComparing ? (
-        <>
-          <Box sx={{ mb: 1.5 }}>{comparisonAction}</Box>
-          <StatsComparison
-            metric={filterKey}
-            title={title}
-            countLabelKey={countLabelKey}
-          />
-        </>
-      ) : (
-        <>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "baseline",
-              gap: 0.75,
-              mb: 0.75,
-              flexWrap: "wrap",
-            }}
-          >
-            <Typography
-              sx={{
-                fontSize: 26,
-                lineHeight: 1.1,
-                letterSpacing: "-0.035em",
-                fontVariantNumeric: "tabular-nums",
-                fontWeight: 700,
-                color: "font_color.heading",
-                maxWidth: "100%",
-                overflowWrap: "anywhere",
-              }}
-            >
-              {isLoading ? <Skeleton width={50} /> : count}
-            </Typography>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "baseline",
+          gap: 0.75,
+          mb: 0.75,
+          flexWrap: "wrap",
+        }}
+      >
+        <Typography
+          sx={{
+            fontSize: 26,
+            lineHeight: 1.1,
+            letterSpacing: "-0.035em",
+            fontVariantNumeric: "tabular-nums",
+            fontWeight: 700,
+            color: "font_color.heading",
+            maxWidth: "100%",
+            overflowWrap: "anywhere",
+          }}
+        >
+          {isLoading ? <Skeleton width={50} /> : count}
+        </Typography>
 
-            <Typography
-              sx={{
-                fontSize: 12,
-                color: "text.secondary",
-              }}
-            >
-              {t(countLabelKey, { count })}
-            </Typography>
-          </Box>
+        <Typography
+          sx={{
+            fontSize: 12,
+            color: "text.secondary",
+          }}
+        >
+          {t(countLabelKey, { count })}
+        </Typography>
+      </Box>
 
-          {isLoading ? (
-            <Skeleton width="45%" />
-          ) : currencies?.length > 0 ? (
-            <Box
-              sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, mb: "auto" }}
-            >
-              {currencies.map((item) => {
-                const value = valueKey ? item[valueKey] : null;
+      {isLoading ? (
+        <Skeleton width="45%" />
+      ) : currencies?.length > 0 ? (
+        <Box
+          sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, mb: "auto" }}
+        >
+          {currencies.map((item) => {
+            const value = valueKey ? item[valueKey] : null;
 
-                if (value === null || value === undefined) {
-                  return null;
-                }
+            if (value === null || value === undefined) {
+              return null;
+            }
 
-                return (
-                  <Typography
-                    key={item.currency}
-                    sx={{
-                      fontSize: 12,
-                      fontWeight: 600,
-                      color: "color.slate_2",
-                      bgcolor: "background.default",
-                      borderRadius: 1.5,
-                      px: 0.75,
-                      py: 0.25,
-                      maxWidth: "100%",
-                      overflowWrap: "anywhere",
-                      fontVariantNumeric: "tabular-nums",
-                      lineHeight: 1.4,
-                    }}
-                  >
-                    {formatMoney(value, i18n.resolvedLanguage)} {item.currency}
-                  </Typography>
-                );
-              })}
-            </Box>
-          ) : (
-            emptyText && (
+            return (
               <Typography
+                key={item.currency}
                 sx={{
                   fontSize: 12,
-                  color: "text.secondary",
-                }}
-              >
-                {emptyText}
-              </Typography>
-            )
-          )}
-
-          {canBeFiltered && (
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                flexWrap: "wrap",
-                gap: 0.75,
-                mt: 1,
-              }}
-            >
-              <Typography
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  flex: "1 1 120px",
-                  minWidth: 0,
-                  gap: 0.5,
-                  fontSize: 11,
-                  lineHeight: 1.4,
-                  color: "text.secondary",
+                  fontWeight: 600,
+                  color: "color.slate_2",
+                  bgcolor: "background.default",
+                  borderRadius: 1.5,
+                  px: 0.75,
+                  py: 0.25,
+                  maxWidth: "100%",
                   overflowWrap: "anywhere",
+                  fontVariantNumeric: "tabular-nums",
+                  lineHeight: 1.4,
                 }}
               >
-                <CalendarMonthOutlined sx={{ fontSize: 14, flexShrink: 0 }} />
-                {t("dashboard.for_period")}: {periodLabel}
+                {formatMoney(value, i18n.resolvedLanguage)} {item.currency}
               </Typography>
-              {comparisonAction}
-            </Box>
-          )}
-        </>
+            );
+          })}
+        </Box>
+      ) : (
+        emptyText && (
+          <Typography
+            sx={{
+              fontSize: 12,
+              color: "text.secondary",
+            }}
+          >
+            {emptyText}
+          </Typography>
+        )
+      )}
+
+      {canBeFiltered && (
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 0.75,
+            mt: "auto",
+            pt: 1,
+          }}
+        >
+          <Typography
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              flex: "1 1 120px",
+              minWidth: 0,
+              gap: 0.5,
+              fontSize: 11,
+              lineHeight: 1.4,
+              color: "text.secondary",
+              overflowWrap: "anywhere",
+            }}
+          >
+            <CalendarMonthOutlined sx={{ fontSize: 14, flexShrink: 0 }} />
+            {t("dashboard.for_period")}: {periodLabel}
+          </Typography>
+          {comparisonAction}
+        </Box>
+      )}
+
+      {canBeFiltered && filterKey === "leads" && (
+        <Dialog
+          open={isComparing}
+          onClose={() => setIsComparing(false)}
+          fullWidth
+          maxWidth="lg"
+          aria-labelledby={comparisonTitleId}
+          slotProps={{
+            paper: {
+              id: comparisonId,
+              sx: { borderRadius: 3 },
+            },
+          }}
+        >
+          <Box sx={{ display: "flex", alignItems: "center", pr: 1 }}>
+            <DialogTitle id={comparisonTitleId} sx={{ flex: 1 }}>
+              {t("dashboard.compare")}: {title}
+            </DialogTitle>
+            <IconButton
+              aria-label={t("ui.close")}
+              onClick={() => setIsComparing(false)}
+            >
+              <CloseOutlined />
+            </IconButton>
+          </Box>
+          <DialogContent dividers>
+            {isComparing && (
+              <StatsComparison title={title} countLabelKey={countLabelKey} />
+            )}
+          </DialogContent>
+        </Dialog>
       )}
     </Box>
   );
@@ -489,7 +519,6 @@ const DashboardStats = ({ data }) => {
 
   if (!data) return null;
 
-  // Меняются при изменении периода
   const periodCards = [
     {
       title: t("dashboard.completed_leads"),
@@ -510,7 +539,6 @@ const DashboardStats = ({ data }) => {
     },
   ].filter((card) => card.filterKey !== "factorings" || showFactorings);
 
-  // Не зависят от периода
   const activeCards = [
     {
       id: "leads",
@@ -552,29 +580,36 @@ const DashboardStats = ({ data }) => {
         </Typography>
       )}
 
-      {/* За выбранный период */}
-      <Box sx={{ mt: 1.5 }}>
-        <Typography
-          sx={{
-            fontSize: 12,
-            color: "color.slate_2",
-            fontWeight: 600,
-            mb: 1,
-          }}
-        >
-          {t("dashboard.for_selected_period")}
-        </Typography>
-
+      <Box sx={{ mt: 1.5, overflowX: "auto", pb: 0.5 }}>
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              sm: `repeat(${periodCards.length}, minmax(0, 1fr))`,
-            },
+            gridTemplateColumns: `repeat(${periodCards.length + activeCards.length}, minmax(220px, 1fr))`,
             gap: 1.25,
+            alignItems: "stretch",
           }}
         >
+          <Typography
+            sx={{
+              gridColumn: `span ${periodCards.length}`,
+              fontSize: 12,
+              color: "color.slate_2",
+              fontWeight: 600,
+            }}
+          >
+            {t("dashboard.for_selected_period")}
+          </Typography>
+
+          <Typography
+            sx={{
+              gridColumn: `span ${activeCards.length}`,
+              fontSize: 12,
+              color: "color.slate_2",
+              fontWeight: 600,
+            }}
+          >
+            {t("dashboard.active_section")}
+          </Typography>
           {periodCards.map((card) => (
             <StatCard
               key={card.filterKey}
@@ -590,32 +625,6 @@ const DashboardStats = ({ data }) => {
               }
             />
           ))}
-        </Box>
-      </Box>
-
-      <Box sx={{ mt: 1.5 }}>
-        <Typography
-          sx={{
-            fontSize: 12,
-            color: "color.slate_2",
-            fontWeight: 600,
-            mb: 1,
-          }}
-        >
-          {t("dashboard.active_section")}
-        </Typography>
-
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              sm: `repeat(${Math.min(2, activeCards.length)}, minmax(0, 1fr))`,
-              md: `repeat(${activeCards.length}, minmax(0, 1fr))`,
-            },
-            gap: 1.25,
-          }}
-        >
           {activeCards.map((card) => (
             <StatCard key={card.id} {...card} isLoading={isLoading} />
           ))}
