@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import Tooltip from "../../../shared/ui/action-tooltip";
 import {
   Box,
   Button,
@@ -10,13 +11,12 @@ import {
   Skeleton,
   Typography,
 } from "@mui/material";
-import { useEffect, useId, useState } from "react";
-import { useStatsStore } from "../../../app/store/stats/use-stats-store";
-
 import StatsHeader from "./stats-header";
 import StatsComparison from "./stats-comparison";
 import BarChartOutlined from "@mui/icons-material/BarChartOutlined";
+import { useEffect, useId, useState } from "react";
 import dayjs from "dayjs";
+import { useStatsStore } from "../../../app/store/stats/use-stats-store";
 import CustomSelect from "../../../shared/ui/input/custom-select";
 import FormInput from "../../../shared/ui/input/form-input";
 import PrimaryButton from "../../../shared/ui/button/primary-button";
@@ -25,7 +25,6 @@ import AccountBalanceWalletOutlined from "@mui/icons-material/AccountBalanceWall
 import GavelOutlined from "@mui/icons-material/GavelOutlined";
 import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
 import CloseOutlined from "@mui/icons-material/CloseOutlined";
-import Tooltip from "../../../shared/ui/action-tooltip";
 
 const formatMoney = (value, language) => {
   if (value === null || value === undefined) return null;
@@ -67,7 +66,6 @@ const StatCard = ({
   filter,
   onFilterChange,
   isLoading,
-  featured = false,
   icon: Icon = LocalShippingOutlined,
 }) => {
   const { t, i18n } = useTranslation();
@@ -117,8 +115,7 @@ const StatCard = ({
       aria-controls={isComparing ? comparisonId : undefined}
       onClick={() => setIsComparing(true)}
       sx={{
-        width: { xs: "100%", sm: "auto" },
-        minHeight: { xs: 34, sm: 36 },
+        minHeight: 36,
         px: 1,
         py: 0.5,
         fontSize: 12,
@@ -130,409 +127,362 @@ const StatCard = ({
   );
 
   return (
-    <>
+    <Box
+      aria-busy={isLoading}
+      sx={{
+        minWidth: 0,
+        minHeight: 190,
+        p: { xs: 1.5, sm: 1.75 },
+        bgcolor: "background.paper",
+        border: "1px solid",
+        borderColor: "divider",
+        borderRadius: 2.5,
+        boxShadow: "none",
+        boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
       <Box
-        aria-busy={isLoading}
         sx={{
-          minWidth: 0,
-          position: "relative",
-          minHeight: { xs: featured ? 80 : 100, sm: 190 },
-          p: { xs: 1.25, sm: 1.75 },
-          bgcolor: {
-            xs: featured ? "background.main" : "background.paper",
-            sm: "background.paper",
-          },
-          border: "1px solid",
-          borderColor: "divider",
-          borderRadius: 2.5,
-          boxShadow: "none",
-          boxSizing: "border-box",
-          display: { xs: featured ? "grid" : "flex", sm: "flex" },
-          flexDirection: "column",
-          gridTemplateColumns: "24px minmax(0, 1fr)",
-          columnGap: 1,
-          alignContent: "center",
-          gridColumn: { xs: featured ? "1 / -1" : "auto", sm: "auto" },
-          order: { xs: canBeFiltered ? 0 : 3, sm: 0 },
+          display: "flex",
+          justifyContent: "space-between",
+          gap: 1,
+          alignItems: "center",
+          mb: 1,
         }}
       >
         <Box
-          sx={{
-            display: { xs: featured ? "contents" : "flex", sm: "flex" },
-            justifyContent: "space-between",
-            gap: 1,
-            alignItems: "center",
-            mb: { xs: 0.5, sm: 1 },
-            pr: { xs: 0, sm: canBeFiltered ? 5.5 : 0 },
-          }}
+          sx={{ display: "flex", alignItems: "center", gap: 1, minWidth: 0 }}
         >
           <Box
             sx={{
-              display: { xs: featured ? "contents" : "flex", sm: "flex" },
-              alignItems: "center",
-              gap: { xs: 0.5, sm: 1 },
-              minWidth: 0,
+              display: "grid",
+              placeItems: "center",
+              width: 32,
+              height: 32,
+              flexShrink: 0,
+              borderRadius: 2,
+              bgcolor: "background.main",
+              color: "primary.main",
             }}
           >
-            <Box
-              sx={{
-                display: "grid",
-                placeItems: "center",
-                width: { xs: 24, sm: 32 },
-                height: { xs: 24, sm: 32 },
-                flexShrink: 0,
-                borderRadius: 2,
-                bgcolor: "background.main",
-                color: "primary.main",
-                gridColumn: 1,
-                gridRow: "1 / span 3",
-                alignSelf: "center",
-              }}
-            >
-              <Box component={Icon} sx={{ fontSize: { xs: 16, sm: 19 } }} />
-            </Box>
-            <Typography
-              title={title}
-              sx={{
-                fontSize: { xs: 11, sm: 13 },
-                fontWeight: 600,
-                color: "font_color.heading",
-                lineHeight: 1.35,
-                overflowWrap: "anywhere",
-                gridColumn: 2,
-              }}
-            >
-              {title}
-            </Typography>
+            <Box component={Icon} sx={{ fontSize: 19 }} />
           </Box>
-        </Box>
-
-        {canBeFiltered && (
-          <Popover
-            open={isCalendarOpen}
-            anchorEl={calendarAnchor}
-            onClose={() => setCalendarAnchor(null)}
-            anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-            transformOrigin={{ vertical: "top", horizontal: "right" }}
-            slotProps={{
-              paper: {
-                id: calendarId,
-                role: "dialog",
-                "aria-label": `${t("dashboard.period")}: ${title}`,
-                sx: {
-                  mt: 1,
-                  width: 300,
-                  maxWidth: "calc(100vw - 32px)",
-                  borderRadius: 3,
-                  border: "1px solid #E3E8EF",
-                  boxShadow: "0 8px 32px rgba(22, 36, 62, 0.12)",
-                },
-              },
-            }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 2,
-                p: 2,
-                "& .MuiTextField-root": { width: "100%", minWidth: 0 },
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 2,
-                  fontSize: "0.85rem",
-                  bgcolor: "#FAFBFD",
-                },
-              }}
-            >
-              <Typography
-                sx={{
-                  fontSize: 14,
-                  fontWeight: 600,
-                  color: "font_color.heading",
-                }}
-              >
-                {t("dashboard.period_selection")}
-              </Typography>
-              <CustomSelect
-                options={PERIOD_OPTIONS.map((option) => ({
-                  ...option,
-                  label: t(option.label),
-                }))}
-                value={period}
-                label={t("dashboard.period")}
-                onChange={handlePeriodChange}
-              />
-
-              {period === "custom" && (
-                <>
-                  <FormInput
-                    type="date"
-                    size="small"
-                    label={t("dashboard.from")}
-                    value={dateRange.from}
-                    error={Boolean(from && to && from > to)}
-                    onChange={(event) =>
-                      setDateRange((prev) => ({
-                        ...prev,
-                        from: event.target.value,
-                      }))
-                    }
-                    slotProps={{
-                      inputLabel: {
-                        shrink: true,
-                      },
-                    }}
-                  />
-
-                  <FormInput
-                    type="date"
-                    size="small"
-                    label={t("dashboard.to")}
-                    value={dateRange.to}
-                    onChange={(event) =>
-                      setDateRange((prev) => ({
-                        ...prev,
-                        to: event.target.value,
-                      }))
-                    }
-                    slotProps={{
-                      inputLabel: {
-                        shrink: true,
-                      },
-                      htmlInput: {
-                        min: dateRange.from,
-                      },
-                    }}
-                  />
-                </>
-              )}
-              <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1 }}>
-                <Button
-                  onClick={() => setCalendarAnchor(null)}
-                  sx={{ textTransform: "none" }}
-                >
-                  {t("dashboard.cancel")}
-                </Button>
-                <Button
-                  variant="contained"
-                  disableElevation
-                  disabled={isRangeInvalid}
-                  onClick={applyFilter}
-                  sx={{ borderRadius: 2, textTransform: "none" }}
-                >
-                  {t("dashboard.apply")}
-                </Button>
-              </Box>
-            </Box>
-          </Popover>
-        )}
-
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "baseline",
-            gap: 0.75,
-            mb: 0.75,
-            flexWrap: "wrap",
-            gridColumn: 2,
-          }}
-        >
           <Typography
+            title={title}
             sx={{
-              fontSize: { xs: 24, sm: 26 },
-              lineHeight: 1.1,
-              letterSpacing: "-0.035em",
-              fontVariantNumeric: "tabular-nums",
-              fontWeight: 700,
+              fontSize: 13,
+              fontWeight: 600,
               color: "font_color.heading",
-              maxWidth: "100%",
+              lineHeight: 1.35,
               overflowWrap: "anywhere",
             }}
           >
-            {isLoading ? <Skeleton width={50} /> : count}
-          </Typography>
-
-          <Typography
-            sx={{
-              fontSize: { xs: 10, sm: 12 },
-              color: "text.secondary",
-            }}
-          >
-            {t(countLabelKey, { count })}
+            {title}
           </Typography>
         </Box>
-
-        {isLoading ? (
-          <Skeleton width="45%" sx={{ gridColumn: 2 }} />
-        ) : currencies?.length > 0 ? (
-          <Box
-            sx={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 0.75,
-              mb: { xs: 0, sm: "auto" },
-              gridColumn: 2,
-            }}
-          >
-            {currencies.map((item) => {
-              const value = valueKey ? item[valueKey] : null;
-
-              if (value === null || value === undefined) {
-                return null;
-              }
-
-              return (
-                <Typography
-                  key={item.currency}
-                  sx={{
-                    fontSize: { xs: 10, sm: 12 },
-                    fontWeight: 600,
-                    color: "color.slate_2",
-                    bgcolor: "background.default",
-                    borderRadius: 1.5,
-                    px: 0.75,
-                    py: 0.25,
-                    maxWidth: "100%",
-                    overflowWrap: "anywhere",
-                    fontVariantNumeric: "tabular-nums",
-                    lineHeight: 1.4,
-                  }}
-                >
-                  {formatMoney(value, i18n.resolvedLanguage)} {item.currency}
-                </Typography>
-              );
-            })}
-          </Box>
-        ) : (
-          emptyText && (
-            <Typography
-              sx={{
-                fontSize: 12,
-                color: "text.secondary",
-                gridColumn: 2,
-              }}
-            >
-              {emptyText}
-            </Typography>
-          )
-        )}
-
         {canBeFiltered && (
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              flexWrap: { xs: "nowrap", sm: "wrap" },
-              gap: 0.75,
-              mt: "auto",
-              pt: { xs: 0.5, sm: 1 },
-            }}
-          >
-            <Typography
+          <Tooltip title={t("dashboard.select_period")}>
+            <IconButton
+              aria-label={`${t("dashboard.select_period")}: ${title}`}
+              aria-haspopup="dialog"
+              aria-expanded={isCalendarOpen}
+              aria-controls={isCalendarOpen ? calendarId : undefined}
+              onClick={(event) => {
+                setDraftFilter({ ...filter });
+                setCalendarAnchor(event.currentTarget);
+              }}
               sx={{
-                display: "flex",
-                alignItems: "center",
-                flex: { xs: "1 1 0", sm: "1 1 120px" },
-                minWidth: 0,
-                gap: 0.5,
-                fontSize: { xs: 10, sm: 11 },
-                lineHeight: 1.4,
-                color: "text.secondary",
-                overflowWrap: "anywhere",
+                flexShrink: 0,
+                width: 36,
+                height: 36,
+                borderRadius: 2,
+                border: "1px solid",
+                borderColor: isCalendarOpen ? "primary.main" : "#E3E8EF",
+                color: isCalendarOpen ? "primary.main" : "color.slate_2",
+                bgcolor: isCalendarOpen
+                  ? "background.main"
+                  : "background.paper",
+                "&:hover": {
+                  bgcolor: "background.main",
+                  color: "primary.main",
+                },
               }}
             >
-              <CalendarMonthOutlined sx={{ fontSize: 14, flexShrink: 0 }} />
-              {t("dashboard.for_period")}: {periodLabel}
-            </Typography>
-            <Tooltip title={t("dashboard.select_period")}>
-              <IconButton
-                aria-label={`${t("dashboard.select_period")}: ${title}`}
-                aria-haspopup="dialog"
-                aria-expanded={isCalendarOpen}
-                aria-controls={isCalendarOpen ? calendarId : undefined}
-                onClick={(event) => {
-                  setDraftFilter({ ...filter });
-                  setCalendarAnchor(event.currentTarget);
-                }}
-                sx={{
-                  position: { xs: "static", sm: "absolute" },
-                  top: 15,
-                  right: 15,
-                  flexShrink: 0,
-                  width: { xs: 28, sm: 36 },
-                  height: { xs: 28, sm: 36 },
-                  borderRadius: 2,
-                  border: "1px solid",
-                  borderColor: isCalendarOpen ? "primary.main" : "#E3E8EF",
-                  color: isCalendarOpen ? "primary.main" : "color.slate_2",
-                  bgcolor: isCalendarOpen
-                    ? "background.main"
-                    : "background.paper",
-                  "&:hover": {
-                    bgcolor: "background.main",
-                    color: "primary.main",
-                  },
-                }}
-              >
-                <CalendarMonthOutlined sx={{ fontSize: 18 }} />
-              </IconButton>
-            </Tooltip>
-            <Box sx={{ display: { xs: "none", sm: "contents" } }}>
-              {comparisonAction}
-            </Box>
-          </Box>
-        )}
-
-        {canBeFiltered && filterKey === "leads" && (
-          <Dialog
-            open={isComparing}
-            onClose={() => setIsComparing(false)}
-            fullWidth
-            maxWidth="lg"
-            aria-labelledby={comparisonTitleId}
-            slotProps={{
-              paper: {
-                id: comparisonId,
-                sx: { borderRadius: 3 },
-              },
-            }}
-          >
-            <Box sx={{ display: "flex", alignItems: "center", pr: 1 }}>
-              <DialogTitle id={comparisonTitleId} sx={{ flex: 1 }}>
-                {t("dashboard.compare")}: {title}
-              </DialogTitle>
-              <IconButton
-                aria-label={t("ui.close")}
-                onClick={() => setIsComparing(false)}
-              >
-                <CloseOutlined />
-              </IconButton>
-            </Box>
-            <DialogContent dividers>
-              {isComparing && (
-                <StatsComparison title={title} countLabelKey={countLabelKey} />
-              )}
-            </DialogContent>
-          </Dialog>
+              <CalendarMonthOutlined sx={{ fontSize: 18 }} />
+            </IconButton>
+          </Tooltip>
         )}
       </Box>
-      {comparisonAction && (
-        <Box
-          sx={{
-            display: { xs: "block", sm: "none" },
-            gridColumn: "1 / -1",
-            order: 1,
-            "& .MuiButton-root": {
-              bgcolor: "background.paper",
-              borderColor: "divider",
+
+      {canBeFiltered && (
+        <Popover
+          open={isCalendarOpen}
+          anchorEl={calendarAnchor}
+          onClose={() => setCalendarAnchor(null)}
+          anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+          transformOrigin={{ vertical: "top", horizontal: "right" }}
+          slotProps={{
+            paper: {
+              id: calendarId,
+              role: "dialog",
+              "aria-label": `${t("dashboard.period")}: ${title}`,
+              sx: {
+                mt: 1,
+                width: 300,
+                maxWidth: "calc(100vw - 32px)",
+                borderRadius: 3,
+                border: "1px solid #E3E8EF",
+                boxShadow: "0 8px 32px rgba(22, 36, 62, 0.12)",
+              },
             },
           }}
         >
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              p: 2,
+              "& .MuiTextField-root": { width: "100%", minWidth: 0 },
+              "& .MuiOutlinedInput-root": {
+                borderRadius: 2,
+                fontSize: "0.85rem",
+                bgcolor: "#FAFBFD",
+              },
+            }}
+          >
+            <Typography
+              sx={{
+                fontSize: 14,
+                fontWeight: 600,
+                color: "font_color.heading",
+              }}
+            >
+              {t("dashboard.period_selection")}
+            </Typography>
+            <CustomSelect
+              options={PERIOD_OPTIONS.map((option) => ({
+                ...option,
+                label: t(option.label),
+              }))}
+              value={period}
+              label={t("dashboard.period")}
+              onChange={handlePeriodChange}
+            />
+
+            {period === "custom" && (
+              <>
+                <FormInput
+                  type="date"
+                  size="small"
+                  label={t("dashboard.from")}
+                  value={dateRange.from}
+                  error={Boolean(from && to && from > to)}
+                  onChange={(event) =>
+                    setDateRange((prev) => ({
+                      ...prev,
+                      from: event.target.value,
+                    }))
+                  }
+                  slotProps={{
+                    inputLabel: {
+                      shrink: true,
+                    },
+                  }}
+                />
+
+                <FormInput
+                  type="date"
+                  size="small"
+                  label={t("dashboard.to")}
+                  value={dateRange.to}
+                  onChange={(event) =>
+                    setDateRange((prev) => ({
+                      ...prev,
+                      to: event.target.value,
+                    }))
+                  }
+                  slotProps={{
+                    inputLabel: {
+                      shrink: true,
+                    },
+                    htmlInput: {
+                      min: dateRange.from,
+                    },
+                  }}
+                />
+              </>
+            )}
+            <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1 }}>
+              <Button
+                onClick={() => setCalendarAnchor(null)}
+                sx={{ textTransform: "none" }}
+              >
+                {t("dashboard.cancel")}
+              </Button>
+              <Button
+                variant="contained"
+                disableElevation
+                disabled={isRangeInvalid}
+                onClick={applyFilter}
+                sx={{ borderRadius: 2, textTransform: "none" }}
+              >
+                {t("dashboard.apply")}
+              </Button>
+            </Box>
+          </Box>
+        </Popover>
+      )}
+
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "baseline",
+          gap: 0.75,
+          mb: 0.75,
+          flexWrap: "wrap",
+        }}
+      >
+        <Typography
+          sx={{
+            fontSize: 26,
+            lineHeight: 1.1,
+            letterSpacing: "-0.035em",
+            fontVariantNumeric: "tabular-nums",
+            fontWeight: 700,
+            color: "font_color.heading",
+            maxWidth: "100%",
+            overflowWrap: "anywhere",
+          }}
+        >
+          {isLoading ? <Skeleton width={50} /> : count}
+        </Typography>
+
+        <Typography
+          sx={{
+            fontSize: 12,
+            color: "text.secondary",
+          }}
+        >
+          {t(countLabelKey, { count })}
+        </Typography>
+      </Box>
+
+      {isLoading ? (
+        <Skeleton width="45%" />
+      ) : currencies?.length > 0 ? (
+        <Box
+          sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, mb: "auto" }}
+        >
+          {currencies.map((item) => {
+            const value = valueKey ? item[valueKey] : null;
+
+            if (value === null || value === undefined) {
+              return null;
+            }
+
+            return (
+              <Typography
+                key={item.currency}
+                sx={{
+                  fontSize: 12,
+                  fontWeight: 600,
+                  color: "color.slate_2",
+                  bgcolor: "background.default",
+                  borderRadius: 1.5,
+                  px: 0.75,
+                  py: 0.25,
+                  maxWidth: "100%",
+                  overflowWrap: "anywhere",
+                  fontVariantNumeric: "tabular-nums",
+                  lineHeight: 1.4,
+                }}
+              >
+                {formatMoney(value, i18n.resolvedLanguage)} {item.currency}
+              </Typography>
+            );
+          })}
+        </Box>
+      ) : (
+        emptyText && (
+          <Typography
+            sx={{
+              fontSize: 12,
+              color: "text.secondary",
+            }}
+          >
+            {emptyText}
+          </Typography>
+        )
+      )}
+
+      {canBeFiltered && (
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 0.75,
+            mt: "auto",
+            pt: 1,
+          }}
+        >
+          <Typography
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              flex: "1 1 120px",
+              minWidth: 0,
+              gap: 0.5,
+              fontSize: 11,
+              lineHeight: 1.4,
+              color: "text.secondary",
+              overflowWrap: "anywhere",
+            }}
+          >
+            <CalendarMonthOutlined sx={{ fontSize: 14, flexShrink: 0 }} />
+            {t("dashboard.for_period")}: {periodLabel}
+          </Typography>
           {comparisonAction}
         </Box>
       )}
-    </>
+
+      {canBeFiltered && filterKey === "leads" && (
+        <Dialog
+          open={isComparing}
+          onClose={() => setIsComparing(false)}
+          fullWidth
+          maxWidth="lg"
+          aria-labelledby={comparisonTitleId}
+          slotProps={{
+            paper: {
+              id: comparisonId,
+              sx: { borderRadius: 3 },
+            },
+          }}
+        >
+          <Box sx={{ display: "flex", alignItems: "center", pr: 1 }}>
+            <DialogTitle id={comparisonTitleId} sx={{ flex: 1 }}>
+              {t("dashboard.compare")}: {title}
+            </DialogTitle>
+            <IconButton
+              aria-label={t("ui.close")}
+              onClick={() => setIsComparing(false)}
+            >
+              <CloseOutlined />
+            </IconButton>
+          </Box>
+          <DialogContent dividers>
+            {isComparing && (
+              <StatsComparison title={title} countLabelKey={countLabelKey} />
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
+    </Box>
   );
 };
 
@@ -592,7 +542,6 @@ const DashboardStats = ({ data }) => {
   const activeCards = [
     {
       id: "leads",
-      featured: true,
       title: t("dashboard.active_leads"),
       count: data.leads_active?.count ?? 0,
       countLabelKey: "dashboard.lead_count",
@@ -631,21 +580,18 @@ const DashboardStats = ({ data }) => {
         </Typography>
       )}
 
-      <Box sx={{ mt: 1.5, overflowX: { xs: "visible", sm: "auto" }, pb: 0.5 }}>
+      <Box sx={{ mt: 1.5, overflowX: "auto", pb: 0.5 }}>
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: {
-              xs: `repeat(${periodCards.length}, minmax(0, 1fr))`,
-              sm: `repeat(${periodCards.length + activeCards.length}, minmax(220px, 1fr))`,
-            },
-            gap: { xs: 1, sm: 1.25 },
+            gridTemplateColumns: `repeat(${periodCards.length + activeCards.length}, minmax(220px, 1fr))`,
+            gap: 1.25,
             alignItems: "stretch",
           }}
         >
           <Typography
             sx={{
-              gridColumn: { xs: "1 / -1", sm: `span ${periodCards.length}` },
+              gridColumn: `span ${periodCards.length}`,
               fontSize: 12,
               color: "color.slate_2",
               fontWeight: 600,
@@ -656,9 +602,7 @@ const DashboardStats = ({ data }) => {
 
           <Typography
             sx={{
-              gridColumn: { xs: "1 / -1", sm: `span ${activeCards.length}` },
-              order: { xs: 2, sm: 0 },
-              mt: { xs: 0.5, sm: 0 },
+              gridColumn: `span ${activeCards.length}`,
               fontSize: 12,
               color: "color.slate_2",
               fontWeight: 600,
