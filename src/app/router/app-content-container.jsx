@@ -18,6 +18,7 @@ import { isNativePush, listenWebPush } from "../../services/push-notifications";
 import { nativePushPath } from "../../services/native-push-navigation.js";
 import { waitForPageConfig } from "../../services/web-push-api";
 import { useAppDataFeaturesStore } from "../store/app-data-features/app-data-features-store.js";
+import MobilePageTransition from "./mobile-page-transition";
 
 const AppContentContainer = () => {
   const { t, i18n } = useTranslation();
@@ -131,7 +132,9 @@ const AppContentContainer = () => {
           },
         }}
       >
-        <Outlet />
+        <MobilePageTransition>
+          <Outlet />
+        </MobilePageTransition>
       </Box>
 
       <MobileNavigation />

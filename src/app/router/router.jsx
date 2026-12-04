@@ -45,6 +45,7 @@ export const router = createBrowserRouter(
           path: "/menu",
           element: <MobileMenuPage />,
           handle: {
+            mobilePageTransition: "bottom",
             get breadcrumb() {
               return appI18n.t("menu.more");
             },
@@ -87,6 +88,7 @@ export const router = createBrowserRouter(
           path: "/settings",
           element: <Settings />,
           handle: {
+            mobilePageTransition: "bottom",
             get breadcrumb() {
               return appI18n.t("menu.settings");
             },
@@ -97,6 +99,7 @@ export const router = createBrowserRouter(
           path: "/complaints",
           element: <Complaints />,
           handle: {
+            mobilePageTransition: "bottom",
             get breadcrumb() {
               return appI18n.t("ui.complaints");
             },
@@ -185,6 +188,7 @@ export const router = createBrowserRouter(
           path: "/profile",
           element: <Profile />,
           handle: {
+            mobilePageTransition: "bottom",
             get breadcrumb() {
               return appI18n.t("ui.profile");
             },
