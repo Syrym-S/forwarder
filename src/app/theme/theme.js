@@ -1,6 +1,8 @@
 import { createTheme } from "@mui/material/styles";
+import { modalComponents } from "./modal-components";
 
 export const theme = createTheme({
+  components: modalComponents,
   palette: {
     mode: "light",
 

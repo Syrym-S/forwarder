@@ -6,6 +6,7 @@ import { createTheme, ThemeProvider } from "@mui/material/styles";
 import rtlPlugin from "@mui/stylis-plugin-rtl";
 import { prefixer } from "stylis";
 import i18n from "./index";
+import { modalComponents } from "../../app/theme/modal-components";
 
 const caches = {
   ltr: createCache({ key: "auth-ltr" }),
@@ -13,8 +14,8 @@ const caches = {
 };
 
 const themes = {
-  ltr: createTheme({ direction: "ltr" }),
-  rtl: createTheme({ direction: "rtl" }),
+  ltr: createTheme({ direction: "ltr", components: modalComponents }),
+  rtl: createTheme({ direction: "rtl", components: modalComponents }),
 };
 
 export default function AuthDirectionProvider({ children }) {
