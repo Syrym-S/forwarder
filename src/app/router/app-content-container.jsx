@@ -16,6 +16,7 @@ import {
 import { useWebPushStore } from "../store/notifications/web-push-store";
 import { listenWebPush } from "../../services/firebase";
 import { waitForPageConfig } from "../../services/web-push-api";
+import MobilePageTransition from "./mobile-page-transition";
 
 const AppContentContainer = () => {
   const { t, i18n } = useTranslation();
@@ -109,7 +110,9 @@ const AppContentContainer = () => {
           },
         }}
       >
-        <Outlet />
+        <MobilePageTransition>
+          <Outlet />
+        </MobilePageTransition>
       </Box>
 
       <MobileNavigation />
