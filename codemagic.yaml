@@ -3,6 +3,8 @@ workflows:
     name: 360Logistics Forwarder iOS Release
     instance_type: mac_mini_m2
     max_build_duration: 60
+    integrations:
+      app_store_connect: "360Logistics CodeMagic"
     environment:
       node: 24.12.0
       xcode: latest
@@ -25,6 +27,10 @@ workflows:
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_app_store: false
 
   android-release:
     name: 360Logistics Forwarder Android Release
