@@ -6,6 +6,8 @@ workflows:
     environment:
       node: 24.12.0
       xcode: latest
+      vars:
+        VITE_API_URL_PROD: "https://forwarder.360logistics.kz/wp-json"
       groups:
         - forwarder_mobile
       ios_signing:
@@ -31,6 +33,8 @@ workflows:
     environment:
       node: 24.12.0
       java: 21
+      vars:
+        VITE_API_URL_PROD: "https://forwarder.360logistics.kz/wp-json"
       groups:
         - forwarder_mobile
       android_signing:
