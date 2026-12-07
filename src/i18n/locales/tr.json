@@ -480,6 +480,9 @@
     "statistics_description": "Sevkiyatlar, açık artırmalar ve faktoring tek bir yerde"
   },
   "menu": {
+    "more": "Diğer",
+    "all_sections": "Tüm bölümler",
+    "navigation": "Ana gezinme",
     "home_page": "Ana sayfa",
     "leads": "Gönderiler",
     "active_leads": "Aktif gönderiler",

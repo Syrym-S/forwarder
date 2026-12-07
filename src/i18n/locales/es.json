@@ -480,6 +480,9 @@
     "statistics_description": "Envíos, subastas y factoring en un solo lugar"
   },
   "menu": {
+    "more": "Más",
+    "all_sections": "Todas las secciones",
+    "navigation": "Navegación principal",
     "home_page": "Inicio",
     "leads": "Envíos",
     "active_leads": "Envíos activos",

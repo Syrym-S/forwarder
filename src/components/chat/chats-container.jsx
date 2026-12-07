@@ -24,7 +24,17 @@ const ChatsContainer = () => {
 
   return (
     <ClickAwayListener onClickAway={() => setIsOpen(false)}>
-      <Box sx={{ position: "fixed", bottom: 16, right: 16, zIndex: 1300 }}>
+      <Box
+        sx={{
+          position: "fixed",
+          bottom: {
+            xs: "calc(var(--mobile-navigation-height) + var(--safe-bottom, 0px) + 16px)",
+            sm: 16,
+          },
+          right: 16,
+          zIndex: 1300,
+        }}
+      >
         {isOpen ? (
           <Paper
             elevation={6}
@@ -35,7 +45,10 @@ const ChatsContainer = () => {
             }}
             sx={{
               width: { xs: "calc(100vw - 32px)", sm: 480 },
-              height: "min(480px, calc(100dvh - 88px))",
+              height: {
+                xs: "min(480px, calc(100dvh - var(--mobile-navigation-height) - var(--safe-bottom, 0px) - var(--safe-top, 0px) - 32px))",
+                sm: "min(480px, calc(100dvh - 88px))",
+              },
               display: "flex",
               flexDirection: "column",
               borderRadius: 2,

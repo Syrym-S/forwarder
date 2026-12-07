@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import Header from "../../components/layout/header";
 import SideBar from "../../components/layout/menu";
+import MobileNavigation from "../../components/layout/mobile-navigation";
 import NotificationPopup from "../../components/layout/notifications/notification-popup";
 import RenderNotificationIcon from "../../shared/ui/render-notification-icon";
 import { useEffect, useState } from "react";
@@ -8,24 +9,31 @@ import { Outlet, useMatches } from "react-router-dom";
 import { Box, Slide, Snackbar, Typography } from "@mui/material";
 import { useNotificationsStore } from "../store/notifications/noti-store";
 import { useLeadsStore } from "../store/leads/leads-store";
-import { getNotificationMessage, getNotificationTheme } from "../../shared/helpers/notifications/get-notification-message";
+import {
+  getNotificationMessage,
+  getNotificationTheme,
+} from "../../shared/helpers/notifications/get-notification-message";
 import { useWebPushStore } from "../store/notifications/web-push-store";
 import { listenWebPush } from "../../services/firebase";
 import { waitForPageConfig } from "../../services/web-push-api";
 
 const AppContentContainer = () => {
   const { t, i18n } = useTranslation();
-  const [openMenu, setOpenMenu] = useState(false);
+  // const [openMenu, setOpenMenu] = useState(false);
+  // const navigate = useNavigate();
 
   useEffect(() => {
     useWebPushStore.getState().initialize();
     let disposed = false;
     let unsubscribe;
     // WebSocket already displays foreground messages; consume FCM without another popup.
-    waitForPageConfig().then(() => listenWebPush()).then((stop) => {
-      if (disposed) stop();
-      else unsubscribe = stop;
-    }).catch((error) => useWebPushStore.setState({ error: error.message }));
+    waitForPageConfig()
+      .then(() => listenWebPush())
+      .then((stop) => {
+        if (disposed) stop();
+        else unsubscribe = stop;
+      })
+      .catch((error) => useWebPushStore.setState({ error: error.message }));
     return () => {
       disposed = true;
       unsubscribe?.();
@@ -86,17 +94,32 @@ const AppContentContainer = () => {
 
   return (
     <>
-      <Header openMenu={openMenu} setOpenMenu={setOpenMenu} />
+      <Header />
 
       <Box style={{ display: "flex", width: "100%" }}>
-        <SideBar openMenu={openMenu} setOpenMenu={setOpenMenu} />
+        <SideBar />
       </Box>
 
-      <Box flex={1}>
+      <Box
+        flex={1}
+        sx={{
+          pb: {
+            xs: "calc(var(--mobile-navigation-height) + var(--safe-bottom, 0px) + 12px)",
+            sm: 0,
+          },
+        }}
+      >
         <Outlet />
       </Box>
 
+      <MobileNavigation />
+
       <Snackbar
+        sx={{
+          bottom: {
+            xs: "calc(var(--mobile-navigation-height) + var(--safe-bottom, 0px) + 12px)",
+          },
+        }}
         open={!!newNotification}
         onClose={clearNewNotificationValue}
         onClick={handleOpenPopUp}

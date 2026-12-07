@@ -480,6 +480,9 @@
     "statistics_description": "Expéditions, enchères et affacturage en un seul endroit"
   },
   "menu": {
+    "more": "Plus",
+    "all_sections": "Toutes les rubriques",
+    "navigation": "Navigation principale",
     "home_page": "Page d'accueil",
     "leads": "Expéditions",
     "active_leads": "Expéditions actives",

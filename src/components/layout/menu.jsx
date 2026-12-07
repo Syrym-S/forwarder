@@ -1,20 +1,9 @@
 import { useState } from "react";
 import { Box, Button, Tooltip, Typography } from "@mui/material";
 import { NavLink } from "react-router-dom";
-import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
-import HistoryOutlined from "@mui/icons-material/HistoryOutlined";
-import AccountBalanceOutlined from "@mui/icons-material/AccountBalanceOutlined";
-import HandshakeOutlined from "@mui/icons-material/HandshakeOutlined";
-import GroupsOutlined from "@mui/icons-material/GroupsOutlined";
-import DriveEtaOutlined from "@mui/icons-material/DriveEtaOutlined";
-import AssignmentOutlined from "@mui/icons-material/AssignmentOutlined";
-import RequestQuoteOutlined from "@mui/icons-material/RequestQuoteOutlined";
-import RouteOutlined from "@mui/icons-material/RouteOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import MarkunreadOutlinedIcon from "@mui/icons-material/MarkunreadOutlined";
-import LibraryBooksOutlinedIcon from "@mui/icons-material/LibraryBooksOutlined";
-import CampaignOutlinedIcon from "@mui/icons-material/CampaignOutlined";
-import { getAdvertisementAccess } from "../../shared/lib/advertisement-features";
+import { useNavigationItems } from "./use-navigation-items";
 import "./style.css";
 import { useTranslation } from "react-i18next";
 
@@ -119,205 +108,15 @@ export function SupportContacts() {
   );
 }
 
-const menuItems = [
-  {
-    id: 1,
-    label: null,
-    sub_items: [
-      {
-        id: 1,
-        path: "/",
-        lable: "menu.home_page",
-        icon: (
-          <RouteOutlined
-            sx={{
-              fontSize: "1.1rem",
-            }}
-          />
-        ),
-        tooltip_text: "ui.map_routes_tooltip",
-      },
-    ],
-  },
-  {
-    id: 2,
-    label: "menu.leads",
-    sub_items: [
-      {
-        id: 1,
-        path: "/active-leads",
-        lable: "menu.active_leads",
-        icon: (
-          <LocalShippingOutlinedIcon
-            sx={{
-              fontSize: "1.1rem",
-            }}
-          />
-        ),
-        tooltip_text: "ui.active_leads_tooltip",
-      },
-      {
-        id: 4,
-        path: "/history-leads",
-        lable: "menu.lead_history",
-        icon: (
-          <HistoryOutlined
-            sx={{
-              fontSize: "1.1rem",
-            }}
-          />
-        ),
-        tooltip_text: "ui.lead_history_tooltip",
-      },
-    ],
-  },
-  {
-    id: 3,
-    label: "menu.finances",
-    feature: "factoring",
-    sub_items: [
-      // {
-      //   id: 1,
-      //   path: "/account",
-      //   lable: "Счёт",
-      //   icon: (
-      //     <ReceiptLongOutlined
-      //       sx={{
-      //         fontSize: "1.1rem",
-      //       }}
-      //     />
-      //   ),
-      //   tooltip_text: "Скоро",
-      // },
-      {
-        id: 2,
-        path: "/factorings",
-        lable: "menu.factorings",
-        icon: (
-          <AccountBalanceOutlined
-            sx={{
-              fontSize: "1.1rem",
-            }}
-          />
-        ),
-        tooltip_text: "ui.factorings_tooltip",
-      },
-      {
-        id: 3,
-        path: "/factoring-lines",
-        lable: "menu.factoring_companies",
-        icon: (
-          <HandshakeOutlined
-            sx={{
-              fontSize: "1.1rem",
-            }}
-          />
-        ),
-        tooltip_text: "ui.factoring_lines_tooltip",
-      },
-    ],
-  },
-  {
-    id: 4,
-    label: "menu.catalog",
-    sub_items: [
-      {
-        id: 1,
-        path: "/customers",
-        lable: "menu.customers",
-        icon: (
-          <GroupsOutlined
-            sx={{
-              fontSize: "1.1rem",
-            }}
-          />
-        ),
-        tooltip_text: "ui.customers_tooltip",
-      },
-      {
-        id: 2,
-        path: "/drivers",
-        lable: "menu.drivers",
-        icon: (
-          <DriveEtaOutlined
-            sx={{
-              fontSize: "1.1rem",
-            }}
-          />
-        ),
-        tooltip_text: "ui.drivers_tooltip",
-      },
-      {
-        id: 3,
-        path: "/handbook",
-        lable: "menu.commodity_directory",
-        icon: (
-          <LibraryBooksOutlinedIcon
-            sx={{
-              fontSize: "1.1rem",
-            }}
-          />
-        ),
-        tooltip_text: "menu.commodity_directory",
-      },
-    ],
-  },
-  {
-    id: 5,
-    label: "menu.auctions",
-    feature: "tender",
-    sub_items: [
-      {
-        id: 1,
-        path: "/tender-applications",
-        lable: "menu.auction_requests",
-        icon: (
-          <AssignmentOutlined
-            sx={{
-              fontSize: "1.1rem",
-            }}
-          />
-        ),
-        tooltip_text: "ui.customer_auctions_tooltip",
-      },
-      {
-        id: 2,
-        path: "/tender-forwarders",
-        lable: "menu.carrier_auctions",
-        icon: (
-          <RequestQuoteOutlined
-            sx={{
-              fontSize: "1.1rem",
-            }}
-          />
-        ),
-        tooltip_text: "ui.your_auctions_tooltip",
-      },
-    ],
-  },
-  {
-    id: 6,
-    label: null,
-    isVisible: (features) => getAdvertisementAccess(features).enabled,
-    sub_items: [
-      {
-        id: 1,
-        path: "/advertisements",
-        lable: "advertisements.heading",
-        icon: <CampaignOutlinedIcon sx={{ fontSize: "1.1rem" }} />,
-        tooltip_text: "advertisements.description",
-      },
-    ],
-  },
-];
-
-const SideBar = ({ openMenu, setOpenMenu }) => {
+const SideBar = () => {
   const { t } = useTranslation();
   const features = window.APP_DATA?.features || {};
-  const visibleMenuItems = menuItems.filter(
-    (item) => (!item.feature || features[item.feature] !== false)
-      && (!item.isVisible || item.isVisible(features)),
-  );
+  // const visibleMenuItems = menuItems.filter(
+  //   (item) =>
+  //     (!item.feature || features[item.feature] !== false) &&
+  //     (!item.isVisible || item.isVisible(features)),
+  // );
+  const visibleMenuItems = useNavigationItems();
 
   return (
     <Box
@@ -328,11 +127,11 @@ const SideBar = ({ openMenu, setOpenMenu }) => {
         transition: "0.2s",
         overflowY: "auto",
         width: {
-          xs: openMenu ? "100%" : "0",
+          xs: "0",
           sm: "20vw",
         },
         display: {
-          xs: openMenu ? "flex" : "none",
+          xs: "none",
           sm: "flex",
         },
         position: "fixed",
@@ -347,7 +146,7 @@ const SideBar = ({ openMenu, setOpenMenu }) => {
     >
       <Box>
         {visibleMenuItems.map((item) => (
-          <Box key={item.id} onClick={() => setOpenMenu(false)}>
+          <Box key={item.id}>
             {item.label && (
               <Typography
                 component="p"
@@ -362,10 +161,10 @@ const SideBar = ({ openMenu, setOpenMenu }) => {
                 {t(item.label)}
               </Typography>
             )}
-            {item.sub_items.map((sub_item) => (
+            {item.items.map((sub_item) => (
               <Tooltip
-                key={sub_item.id}
-                title={t(sub_item.tooltip_text)}
+                key={sub_item.path}
+                title={t(sub_item.tooltip)}
                 placement="right"
                 arrow
                 slotProps={{
@@ -404,7 +203,8 @@ const SideBar = ({ openMenu, setOpenMenu }) => {
                     fontSize: "0.9em",
                   })}
                 >
-                  {sub_item.icon} {t(sub_item.lable)}
+                  <sub_item.icon sx={{ fontSize: "1.1rem" }} />{" "}
+                  {t(sub_item.label)}
                 </NavLink>
               </Tooltip>
             ))}
