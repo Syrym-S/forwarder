@@ -17,10 +17,12 @@ const gradleJavaConfig = join(android, ".gradle", "config.properties");
 const configuredJavaHome = existsSync(gradleJavaConfig)
   ? /^java\.home=(.+)$/m.exec(readFileSync(gradleJavaConfig, "utf8"))?.[1]?.trim()
   : undefined;
+const userJdks = join(homedir(), ".jdks");
 const candidates = [
   process.env.JAVA_HOME,
   configuredJavaHome,
   ...(existsSync(tools) ? readdirSync(tools).map((entry) => join(tools, entry)) : []),
+  ...(existsSync(userJdks) ? readdirSync(userJdks).map((entry) => join(userJdks, entry)) : []),
 ];
 const javaHome = candidates.find((candidate) => {
   if (!candidate || !existsSync(join(candidate, "release"))) return false;

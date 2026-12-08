@@ -315,25 +315,14 @@ const Map = ({
 
     async function connect() {
       try {
-        const BASE_URL = isStaging
-          ? "/staging/wp-json/geows/v1/token"
-          : "/wp-json/geows/v1/token";
-
-        const addRes = await fetch(BASE_URL, {
-          method: "POST",
-          signal: controller.signal,
-          headers: {
-            "Content-Type": "application/json",
-            "X-WP-Nonce": window.GeoWS_Config?.nonce,
-          },
-          body: JSON.stringify({
+        const { data: addRes } = await api.post(
+          "/geows/v1/token",
+          {
             lead_id: selectedLeadId,
             type: "read",
-          }),
-        }).then((r) => {
-          if (!r.ok) throw new Error("Не удалось получить токен геотрекинга");
-          return r.json();
-        });
+          },
+          { signal: controller.signal },
+        );
 
         if (!isActive) return;
         if (!addRes.token || !addRes.url) {

@@ -195,7 +195,13 @@ export default function LeadMap({
     return () => {
       cancelled = true;
     };
-  }, [coordinates, leadId, hasProvidedRoute, fallbackRoutes, hasFallbackRoutes]);
+  }, [
+    coordinates,
+    leadId,
+    hasProvidedRoute,
+    fallbackRoutes,
+    hasFallbackRoutes,
+  ]);
 
   useEffect(() => {
     if (!leadId && !(trackingToken && trackingUrl)) return;
@@ -207,10 +213,6 @@ export default function LeadMap({
 
     async function connect() {
       try {
-        const BASE_URL = isStaging
-          ? "/staging/wp-json/geows/v1/token"
-          : "/wp-json/geows/v1/token";
-
         const { access: addRes, response } = await loadLeadTracking({
           tracking: { token: trackingToken, url: trackingUrl },
           signal: controller.signal,
@@ -218,18 +220,12 @@ export default function LeadMap({
             if (hasFallbackRoutes)
               throw new Error("Запрос токена геотрекинга отключён");
             if (!leadId) throw new Error("Не указан ID лида для геотрекинга");
-            const result = await fetch(BASE_URL, {
-              method: "POST",
-              signal: controller.signal,
-              headers: {
-                "Content-Type": "application/json",
-                "X-WP-Nonce": window.GeoWS_Config?.nonce,
-              },
-              body: JSON.stringify({ lead_id: leadId, type: "read" }),
-            });
-            if (!result.ok)
-              throw new Error("Не удалось получить токен геотрекинга");
-            return result.json();
+            const { data } = await api.post(
+              "/geows/v1/token",
+              { lead_id: leadId, type: "read" },
+              { signal: controller.signal },
+            );
+            return data;
           },
           requestTracking: async (access) => {
             const result = await api.get(access.url, {
@@ -376,7 +372,11 @@ export default function LeadMap({
       component={MapContainer}
       center={routePoints[0] || [43.241141, 76.871399]}
       zoom={13}
-      sx={{ height: "var(--lead-detail-map-height, 400px)", width: "100%", zIndex: 0 }}
+      sx={{
+        height: "var(--lead-detail-map-height, 400px)",
+        width: "100%",
+        zIndex: 0,
+      }}
     >
       {isRouteLoading && !hasProvidedRoute && !hasFallbackRoutes && (
         <Box
