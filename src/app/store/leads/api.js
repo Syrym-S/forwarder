@@ -3,6 +3,7 @@ import { api } from "../../client";
 export const getLeads = async (params = {}) => {
   const data = await api.get(`/forwarder/v1/leads`, {
     params,
+    paramsSerializer: { indexes: false },
     headers: {
       // eslint-disable-next-line no-undef
       "X-WP-Nonce": APP_DATA.nonce,
@@ -15,6 +16,7 @@ export const getLeads = async (params = {}) => {
 export const searchLeadsApi = async (params = {}) => {
   const data = await api.get(`/forwarder/v1/leads/search`, {
     params,
+    paramsSerializer: { indexes: false },
     headers: {
       // eslint-disable-next-line no-undef
       "X-WP-Nonce": APP_DATA.nonce,
