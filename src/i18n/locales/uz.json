@@ -249,7 +249,16 @@
     "customer_price": "mijoz narxi",
     "your_lead_price": "Sizning yetkazib berish narxi",
     "empty_list": "Yetkazib berish roʻyxati boʻsh",
-    "empty_status": "“{{status}}” holatiga ega faol jo‘natmalar yo‘q.",
+    "empty_status": "«{{status}}» holatidagi tashuvlar topilmadi.",
+    "empty_status_title": "Tanlangan holatdagi tashuvlar topilmadi",
+    "empty_statuses_title": "Tanlangan holatlardagi tashuvlar topilmadi",
+    "empty_statuses": "{{statuses}} holatlaridagi tashuvlar topilmadi.",
+    "empty_search_title": "Tashuvlar topilmadi",
+    "empty_search": "«{{query}}» so‘rovi bo‘yicha tashuvlar topilmadi.",
+    "empty_filters_hint": "Boshqa tashuvlarni ko‘rish uchun qidiruv shartlarini o‘zgartiring yoki filtrlarni tiklang.",
+    "empty_list_hint": "Tashuvlaringiz yaratilgandan keyin shu yerda ko‘rinadi.",
+    "reset_filters": "Filtrlarni tiklash",
+    "remove_status": "Filtrdan «{{status}}» holatini olib tashlash",
     "pagination": {
       "label": "Yuklarni sahifalash",
       "page": "{{page}} sahifasiga o'ting",
@@ -477,6 +486,7 @@
     "route_completed": "Marshrut tugallandi",
     "driver_current_position": "Yuk mashinasi haydovchisining hozirgi holati",
     "statistics": "Statistika",
+    "open_stat_list": "Ro‘yxatni ochish: {{title}}",
     "statistics_description": "Yuk tashish, auktsion va faktoring bir joyda"
   },
   "menu": {

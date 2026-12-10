@@ -26,6 +26,10 @@ import GavelOutlined from "@mui/icons-material/GavelOutlined";
 import CalendarMonthOutlined from "@mui/icons-material/CalendarMonthOutlined";
 import CloseOutlined from "@mui/icons-material/CloseOutlined";
 import Tooltip from "../../../shared/ui/action-tooltip";
+import SectionArrowLink from "../../../shared/ui/button/section-arrow-link";
+import { ACTIVE_LEAD_STATUS_OPTIONS } from "../../../shared/const/leads";
+import { buildStatusListPath } from "../../../shared/lib/list-url-filters.js";
+import { getCompletedLeadsPath } from "./stats-navigation.js";
 
 const formatMoney = (value, language) => {
   if (value === null || value === undefined) return null;
@@ -68,6 +72,7 @@ const StatCard = ({
   onFilterChange,
   isLoading,
   featured = false,
+  detailsPath,
   icon: Icon = LocalShippingOutlined,
 }) => {
   const { t, i18n } = useTranslation();
@@ -330,36 +335,41 @@ const StatCard = ({
         <Box
           sx={{
             display: "flex",
-            alignItems: "baseline",
-            gap: 0.75,
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 1,
             mb: 0.75,
-            flexWrap: "wrap",
             gridColumn: 2,
           }}
         >
-          <Typography
-            sx={{
-              fontSize: { xs: 24, sm: 26 },
-              lineHeight: 1.1,
-              letterSpacing: "-0.035em",
-              fontVariantNumeric: "tabular-nums",
-              fontWeight: 700,
-              color: "font_color.heading",
-              maxWidth: "100%",
-              overflowWrap: "anywhere",
-            }}
-          >
-            {isLoading ? <Skeleton width={50} /> : count}
-          </Typography>
+          <Box sx={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: 0.75, minWidth: 0 }}>
+            <Typography
+              sx={{
+                fontSize: { xs: 24, sm: 26 },
+                lineHeight: 1.1,
+                letterSpacing: "-0.035em",
+                fontVariantNumeric: "tabular-nums",
+                fontWeight: 700,
+                color: "font_color.heading",
+                maxWidth: "100%",
+                overflowWrap: "anywhere",
+              }}
+            >
+              {isLoading ? <Skeleton width={50} /> : count}
+            </Typography>
 
-          <Typography
-            sx={{
-              fontSize: { xs: 10, sm: 12 },
-              color: "text.secondary",
-            }}
-          >
-            {t(countLabelKey, { count })}
-          </Typography>
+            <Typography
+              sx={{
+                fontSize: { xs: 10, sm: 12 },
+                color: "text.secondary",
+              }}
+            >
+              {t(countLabelKey, { count })}
+            </Typography>
+          </Box>
+          {detailsPath && (
+            <SectionArrowLink to={detailsPath} label={t("dashboard.open_stat_list", { title })} />
+          )}
         </Box>
 
         {isLoading ? (
@@ -572,6 +582,7 @@ const DashboardStats = ({ data }) => {
   const periodCards = [
     {
       title: t("dashboard.completed_leads"),
+      detailsPath: getCompletedLeadsPath(filters.leads),
       filterKey: "leads",
       count: data.leads_period?.count ?? 0,
       countLabelKey: "dashboard.lead_count",
@@ -594,6 +605,7 @@ const DashboardStats = ({ data }) => {
       id: "leads",
       featured: true,
       title: t("dashboard.active_leads"),
+      detailsPath: buildStatusListPath("/active-leads", ACTIVE_LEAD_STATUS_OPTIONS.map((option) => option.value)),
       count: data.leads_active?.count ?? 0,
       countLabelKey: "dashboard.lead_count",
       currencies: data.leads_active?.currencies,
@@ -603,6 +615,7 @@ const DashboardStats = ({ data }) => {
     {
       id: "auctions",
       title: t("dashboard.active_auctions"),
+      detailsPath: buildStatusListPath("/tender-forwarders", ["active"]),
       icon: GavelOutlined,
       count: data.tenders_forwarder_active?.count ?? 0,
       countLabelKey: "dashboard.auction_count",

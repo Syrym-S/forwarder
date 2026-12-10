@@ -17,16 +17,23 @@ import ContentPasteOutlinedIcon from "@mui/icons-material/ContentPasteOutlined";
 import DataContainer from "../../shared/ui/data-container";
 import TableSkeleton from "../../shared/ui/table-skeleton";
 import CardListSkeleton from "../../shared/ui/card-list-skeleton";
+import { useStatusUrlFilter } from "../../shared/hooks/use-status-url-filter.js";
+import { TENDER_STATUS_OPTIONS } from "../../shared/const/tenders";
+import CustomSelect from "../../shared/ui/input/custom-select";
 
 const TenderHistory = () => {
   const { t } = useTranslation();
   const [view, setView] = useState(VIEWS.table);
-  const [page, setPage] = useState(1);
+  // const [page, setPage] = useState(1);
+  // const [view, setView] = useState(getDefaultListView);
+  const { statuses, setStatuses, page, setPage } = useStatusUrlFilter(
+    TENDER_STATUS_OPTIONS,
+  );
+  const status = statuses[0];
   const [inputValue, setInputValue] = useState("");
 
   const navigate = useNavigate();
   const [refresh, setRefresh] = useState(0);
-
 
   const tendersHistory = useTendersStore((state) => state.tendersHistory);
   const clearCurrentTender = useTendersStore(
@@ -40,8 +47,6 @@ const TenderHistory = () => {
   const PAGE_COUNT = Math.ceil(historyCount / historyPerPage);
   const isCardsView = view === VIEWS.cards;
 
-
-
   const handleNavigateToTenders = () => {
     navigate("/tender-applications");
   };
@@ -49,8 +54,6 @@ const TenderHistory = () => {
   const handlePageChange = (_, value) => {
     setPage(value);
   };
-
-
 
   useEffect(() => {
     clearCurrentTender();
@@ -74,12 +77,19 @@ const TenderHistory = () => {
     const value = inputValue.trim();
     if (value && value.length < 2) return;
 
-    const timer = setTimeout(() => {
-      getTendersHistory({ page, ...(value ? { q: value } : {}) });
-    }, value ? 1000 : 0);
+    const timer = setTimeout(
+      () => {
+        getTendersHistory({
+          page,
+          ...(status ? { status } : {}),
+          ...(value ? { q: value } : {}),
+        });
+      },
+      value ? 1000 : 0,
+    );
 
     return () => clearTimeout(timer);
-  }, [page, inputValue, getTendersHistory, refresh]);
+  }, [page, status, inputValue, getTendersHistory, refresh]);
 
   return (
     <RootLayout withoutDataCheck>
@@ -90,9 +100,13 @@ const TenderHistory = () => {
             fontSize: "1.5rem",
             сolor: "font_color.heading",
           }}
-        >{t("ui.auction_history")}</Typography>
+        >
+          {t("ui.auction_history")}
+        </Typography>
 
-        <Typography color="text.secondary" fontSize={14}>{t("ui.customer_auction_participation_history")}</Typography>
+        <Typography color="text.secondary" fontSize={14}>
+          {t("ui.customer_auction_participation_history")}
+        </Typography>
       </Box>
 
       <Box
@@ -100,7 +114,7 @@ const TenderHistory = () => {
           mb: 1,
           display: "flex",
           alignItems: "center",
-          flexWrap: { xs: "wrap", sm: "nowrap" },
+          flexWrap: "wrap",
           gap: 2,
           justifyContent: "space-between",
           mx: "auto",
@@ -140,6 +154,27 @@ const TenderHistory = () => {
           }}
         />
 
+        <CustomSelect
+          id="history-tenders-status"
+          label={t("ui.status")}
+          value={status ?? ""}
+          options={[
+            { value: "", label: t("ui.all_statuses") },
+            ...TENDER_STATUS_OPTIONS.map((option) => ({
+              ...option,
+              label: t(option.label),
+            })),
+          ]}
+          onChange={(event) =>
+            setStatuses(event.target.value ? [event.target.value] : [])
+          }
+          slotProps={{
+            inputLabel: { shrink: true },
+            select: { displayEmpty: true },
+          }}
+          sx={{ width: { xs: "100%", sm: 220 }, minWidth: 0 }}
+        />
+
         <FormInput
           onChange={(e) => {
             setInputValue(e.target.value);
@@ -172,7 +207,9 @@ const TenderHistory = () => {
                 sm: isCardsView ? "60%" : "100%",
               },
             }}
-          >{t("ui.no_auctions_available")}</Alert>
+          >
+            {t("ui.no_auctions_available")}
+          </Alert>
         )}
 
         {isCardsView && view === VIEWS.cards && (

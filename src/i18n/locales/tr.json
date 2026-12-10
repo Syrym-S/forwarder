@@ -249,7 +249,16 @@
     "customer_price": "Müşteri fiyatı",
     "your_lead_price": "Gönderim fiyatınız",
     "empty_list": "Gönderi listesi boş",
-    "empty_status": "“{{status}}” durumuna sahip aktif gönderi yok.",
+    "empty_status": "«{{status}}» durumunda sevkiyat bulunamadı.",
+    "empty_status_title": "Seçilen durumda sevkiyat bulunamadı",
+    "empty_statuses_title": "Seçilen durumlarda sevkiyat bulunamadı",
+    "empty_statuses": "{{statuses}} durumlarında sevkiyat bulunamadı.",
+    "empty_search_title": "Sevkiyat bulunamadı",
+    "empty_search": "«{{query}}» araması için sevkiyat bulunamadı.",
+    "empty_filters_hint": "Diğer sevkiyatları görmek için arama koşullarını değiştirin veya filtreleri sıfırlayın.",
+    "empty_list_hint": "Sevkiyatlarınız oluşturulduktan sonra burada görünecek.",
+    "reset_filters": "Filtreleri sıfırla",
+    "remove_status": "«{{status}}» durumunu filtreden kaldır",
     "pagination": {
       "label": "Gönderi sayfalandırması",
       "page": "{{page}} sayfasına git",
@@ -477,6 +486,7 @@
     "route_completed": "Rota tamamlandı",
     "driver_current_position": "Kamyon sürücüsünün mevcut konumu",
     "statistics": "İstatistikler",
+    "open_stat_list": "Listeyi aç: {{title}}",
     "statistics_description": "Sevkiyatlar, açık artırmalar ve faktoring tek bir yerde"
   },
   "menu": {

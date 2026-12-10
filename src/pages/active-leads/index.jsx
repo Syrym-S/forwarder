@@ -25,11 +25,13 @@ import { useNotificationsStore } from "../../app/store/notifications/noti-store"
 import { NOTIFICATION_TYPE } from "../../shared/const/notification-types";
 import { parserNotificationType } from "../../shared/helpers/notifications/parse-notification-type";
 import { useTranslation } from "react-i18next";
+import { useStatusUrlFilter } from "../../shared/hooks/use-status-url-filter.js";
 
 const ActiveLeads = () => {
-  const [selectedStatuses, setSelectedStatuses] = useState([]);
+  const { statuses: selectedStatuses, setStatuses: setSelectedStatuses, page, setPage } = useStatusUrlFilter(
+    STATUS_OPTIONS, { multiple: true, exclusiveValue: DRAFT_OPTION.value },
+  );
   const [search, setSearch] = useState("");
-  const [page, setPage] = useState(1);
   const [openForm, setOpenForm] = useState(false);
   const [view, setSelectedView] = useState(VIEWS.table);
 
@@ -77,7 +79,6 @@ const ActiveLeads = () => {
         ? statuses.filter((status) => status !== value)
         : [...statuses, value];
     });
-    setPage(1);
   };
 
   useEffect(() => {
@@ -250,7 +251,6 @@ const ActiveLeads = () => {
         onResetFilters={() => {
           setSelectedStatuses([]);
           setSearch("");
-          setPage(1);
         }}
         page={page}
         count={count}
@@ -265,7 +265,6 @@ const ActiveLeads = () => {
           setOpenForm={setOpenForm}
           initialValues={deafultValues}
           onSaved={({ isDraft }) => {
-            setPage(1);
             setSelectedStatuses(isDraft ? [DRAFT_OPTION.value] : []);
             setSearch("");
           }}

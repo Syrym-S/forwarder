@@ -249,7 +249,16 @@
     "customer_price": "Prix client",
     "your_lead_price": "Votre prix d'expédition",
     "empty_list": "La liste des expéditions est vide",
-    "empty_status": "Aucune expédition active avec le statut « {{status}} ».",
+    "empty_status": "Aucune expédition trouvée avec le statut « {{status}} ».",
+    "empty_status_title": "Aucune expédition trouvée avec le statut sélectionné",
+    "empty_statuses_title": "Aucune expédition trouvée avec les statuts sélectionnés",
+    "empty_statuses": "Aucune expédition trouvée avec les statuts {{statuses}}.",
+    "empty_search_title": "Aucune expédition trouvée",
+    "empty_search": "Aucune expédition trouvée pour la recherche « {{query}} ».",
+    "empty_filters_hint": "Modifiez les critères de recherche ou réinitialisez les filtres pour afficher d’autres expéditions.",
+    "empty_list_hint": "Vos expéditions apparaîtront ici après leur création.",
+    "reset_filters": "Réinitialiser les filtres",
+    "remove_status": "Retirer le statut « {{status}} » du filtre",
     "pagination": {
       "label": "Pagination de l'envoi",
       "page": "Aller à la page {{page}}",
@@ -477,6 +486,7 @@
     "route_completed": "itinéraire terminé",
     "driver_current_position": "Poste actuel du conducteur de camion",
     "statistics": "Statistiques",
+    "open_stat_list": "Ouvrir la liste : {{title}}",
     "statistics_description": "Expéditions, enchères et affacturage en un seul endroit"
   },
   "menu": {

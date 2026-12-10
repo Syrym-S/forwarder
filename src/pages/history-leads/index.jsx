@@ -10,6 +10,8 @@ import { VIEWS } from "../../shared/const/leads";
 import { useLeadsStore } from "../../app/store/leads/leads-store";
 import { HISTORY_LEAD_STATUS_OPTIONS } from "../../shared/const/tenders";
 import FormInput from "../../shared/ui/input/form-input";
+import { useStatusUrlFilter } from "../../shared/hooks/use-status-url-filter.js";
+import { parseDateRange } from "../../shared/lib/list-url-filters.js";
 
 const filterInputStyles = {
   width: "100%",
@@ -40,12 +42,26 @@ const filterInputStyles = {
 
 const HistoryLeads = () => {
   const { t } = useTranslation();
-  const [filterStatus, setFilterStatus] = useState(null);
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
+  const {
+    statuses,
+    setStatuses,
+    page,
+    setPage,
+    searchParams,
+    setQueryFilters,
+  } = useStatusUrlFilter(HISTORY_LEAD_STATUS_OPTIONS);
+  const filterStatus =
+    HISTORY_LEAD_STATUS_OPTIONS.find(
+      (option) => option.value === statuses[0],
+    ) ?? null;
+  const {
+    from: dateFrom,
+    to: dateTo,
+    valid: isDateRangeValid,
+  } = parseDateRange(searchParams);
   const [search, setSearch] = useState("");
 
-  const [page, setPage] = useState(1);
+  // const [page, setPage] = useState(1);
   const [view, setSelectedView] = useState(VIEWS.table);
 
   const clearCurrentLead = useLeadsStore((state) => state.clearCurrentLead);
@@ -62,20 +78,32 @@ const HistoryLeads = () => {
   };
 
   useEffect(() => {
+    if (!isDateRangeValid) return;
     const value = search.trim();
-    const timer = setTimeout(() => {
-      getHistoryLeads({
-        page,
-        per_page: 10,
-        ...(filterStatus ? { status: filterStatus.value } : {}),
-        ...(value ? { [/^\d+$/.test(value) ? "num" : "q"]: value } : {}),
-        ...(dateFrom ? { date_from: dateFrom } : {}),
-        ...(dateTo ? { date_to: dateTo } : {}),
-      });
-    }, value ? 300 : 0);
+    const timer = setTimeout(
+      () => {
+        getHistoryLeads({
+          page,
+          per_page: 10,
+          ...(filterStatus ? { status: filterStatus.value } : {}),
+          ...(value ? { [/^\d+$/.test(value) ? "num" : "q"]: value } : {}),
+          ...(dateFrom ? { date_from: dateFrom } : {}),
+          ...(dateTo ? { date_to: dateTo } : {}),
+        });
+      },
+      value ? 300 : 0,
+    );
 
     return () => clearTimeout(timer);
-  }, [page, filterStatus, search, dateFrom, dateTo, getHistoryLeads]);
+  }, [
+    page,
+    filterStatus,
+    search,
+    dateFrom,
+    dateTo,
+    isDateRangeValid,
+    getHistoryLeads,
+  ]);
 
   useEffect(() => {
     clearCurrentLead();
@@ -158,12 +186,7 @@ const HistoryLeads = () => {
             value={filterStatus?.value ?? ""}
             onChange={(event) => {
               const value = event.target.value;
-              const selected = HISTORY_LEAD_STATUS_OPTIONS.find(
-                (option) => option.value === value,
-              ) ?? null;
-
-              setFilterStatus(selected);
-              setPage(1);
+              setStatuses(value ? [value] : []);
             }}
             sx={{ width: "100%", minWidth: 0 }}
             slotProps={{
@@ -178,12 +201,15 @@ const HistoryLeads = () => {
           <FormInput
             size="small"
             id="history-leads-date-from"
+            error={!isDateRangeValid}
+            helperText={
+              !isDateRangeValid ? t("dashboard.enter_valid_period") : undefined
+            }
             label={t("ui.date_from")}
             type="date"
             value={dateFrom}
             onChange={(event) => {
-              setDateFrom(event.target.value);
-              setPage(1);
+              setQueryFilters({ date_from: event.target.value });
             }}
             sx={filterInputStyles}
           />
@@ -191,12 +217,15 @@ const HistoryLeads = () => {
           <FormInput
             size="small"
             id="history-leads-date-to"
+            error={!isDateRangeValid}
+            helperText={
+              !isDateRangeValid ? t("dashboard.enter_valid_period") : undefined
+            }
             label={t("ui.date_to")}
             type="date"
             value={dateTo}
             onChange={(event) => {
-              setDateTo(event.target.value);
-              setPage(1);
+              setQueryFilters({ date_to: event.target.value });
             }}
             sx={filterInputStyles}
           />

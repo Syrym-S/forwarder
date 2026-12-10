@@ -249,7 +249,16 @@
     "customer_price": "Preço do cliente",
     "your_lead_price": "Seu preço de envio",
     "empty_list": "A lista de remessas está vazia",
-    "empty_status": "Nenhuma remessa ativa com status “{{status}}”.",
+    "empty_status": "Nenhuma remessa encontrada com o status «{{status}}».",
+    "empty_status_title": "Nenhuma remessa encontrada com o status selecionado",
+    "empty_statuses_title": "Nenhuma remessa encontrada com os status selecionados",
+    "empty_statuses": "Nenhuma remessa encontrada com os status {{statuses}}.",
+    "empty_search_title": "Nenhuma remessa encontrada",
+    "empty_search": "Nenhuma remessa encontrada para a busca «{{query}}».",
+    "empty_filters_hint": "Altere os critérios de busca ou redefina os filtros para ver outras remessas.",
+    "empty_list_hint": "Suas remessas aparecerão aqui depois de serem criadas.",
+    "reset_filters": "Redefinir filtros",
+    "remove_status": "Remover o status «{{status}}» do filtro",
     "pagination": {
       "label": "Paginação de remessa",
       "page": "Vá para a página {{page}}",
@@ -477,6 +486,7 @@
     "route_completed": "Rota concluída",
     "driver_current_position": "Posição atual do caminhoneiro",
     "statistics": "Estatísticas",
+    "open_stat_list": "Abrir lista: {{title}}",
     "statistics_description": "Remessas, leilões e factoring em um só lugar"
   },
   "menu": {
