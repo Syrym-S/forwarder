@@ -22,6 +22,7 @@ import {
   Typography,
   InputAdornment,
   MenuItem,
+  Snackbar,
 } from "@mui/material";
 import { useDriverStore } from "../../app/store/drivers/driver-store";
 import { prepareDriverData } from "../../shared/helpers/prepare-driver-data";
@@ -67,7 +68,6 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
   const { t } = useTranslation();
   const getDrivers = useDriverStore((state) => state.getDrivers);
   const createDriver = useDriverStore((state) => state.createDriver);
-  const error = useDriverStore((state) => state.error);
 
   const hasToAddRegistrationDocuments =
     window.APP_DATA?.features?.registration_documents;
@@ -78,6 +78,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
   const maxIssueDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
   const [showPassword, setShowPassword] = useState(false);
+  const [requestError, setRequestError] = useState("");
 
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [registrationDocumentsToUpload, setRegistrationDocumentsToUpload] =
@@ -88,42 +89,64 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
     control,
     handleSubmit,
     setValue,
+    setError,
     formState: { isSubmitting },
   } = useForm({
     defaultValues,
+    shouldUnregister: true,
   });
 
   const formValues = useWatch({ control });
   const isForeigner = formValues.is_foreigner;
   const isIp = !canRegisterIndividual || formValues.is_ip !== false;
+  const requiredRules = {
+    required: t("ui.field_required"),
+    validate: (value) => Boolean(value?.trim()) || t("ui.field_required"),
+  };
+  const hasDriverData =
+    Object.entries(formValues).some(
+      ([name, value]) =>
+        typeof value === "string" &&
+        (name === "phone"
+          ? value.replace(/\D/g, "").length > 1
+          : value.trim().length > 0 && value.trim() !== defaultValues[name]),
+    ) ||
+    Boolean(
+      isIp &&
+      (registrationDocumentsToUpload?.length ||
+        employerDocumentToUpload?.length),
+    );
 
   const submitDriverCreate = async (data) => {
-    const preparedData = prepareDriverData({
-      ...data,
-      vehicle_number: normalizeCarNumber(data.vehicle_number),
-      is_ip: !canRegisterIndividual || data.is_ip !== false,
-      registration_document_name: t("ui.state_registration_certificate"),
-      employer_document_name: t("ui.appointment_order"),
-    });
+    if (!hasDriverData) return;
 
-    const formData = new FormData();
-
-    Object.entries(preparedData).forEach(([key, value]) => {
-      formData.append(key, value);
-    });
-
-    if (preparedData.is_ip && registrationDocumentsToUpload?.[0]) {
-      formData.append(
-        "registration_document",
-        registrationDocumentsToUpload[0],
-      );
-    }
-
-    if (preparedData.is_ip && employerDocumentToUpload?.[0]) {
-      formData.append("employer_document", employerDocumentToUpload[0]);
-    }
-
+    setRequestError("");
     try {
+      const preparedData = prepareDriverData({
+        ...data,
+        phone: data.phone.replace(/\D/g, ""),
+        vehicle_number: normalizeCarNumber(data.vehicle_number ?? ""),
+        is_ip: !canRegisterIndividual || data.is_ip !== false,
+        ...(hasToAddRegistrationDocuments && registrationDocumentsToUpload?.[0]
+          ? {
+              registration_document: registrationDocumentsToUpload[0],
+              registration_document_name: t(
+                "ui.state_registration_certificate",
+              ),
+            }
+          : {}),
+        ...(hasToAddRegistrationDocuments && employerDocumentToUpload?.[0]
+          ? {
+              employer_document: employerDocumentToUpload[0],
+              employer_document_name: t("ui.appointment_order"),
+            }
+          : {}),
+      });
+      const formData = new FormData();
+      Object.entries(preparedData).forEach(([key, value]) => {
+        formData.append(key, value);
+      });
+
       const response = await createDriver(formData);
       const credentials = response.data.credentials;
 
@@ -139,6 +162,35 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
       onClose();
     } catch (e) {
       console.error(e);
+      const responseData = e.response?.data;
+      const params =
+        responseData?.data?.params ??
+        responseData?.params ??
+        responseData?.errors;
+      const fieldErrors = Array.isArray(params)
+        ? params.map((name) => [name, null])
+        : Object.entries(params ?? {});
+      let inlineErrorCount = 0;
+      for (const [name, message] of fieldErrors) {
+        const field =
+          name === "bin" ? "company_bin" : name === "person_iin" ? "iin" : name;
+        if (field !== "company_bin" && field !== "iin") continue;
+        setError(field, {
+          type: "server",
+          message:
+            (Array.isArray(message) ? message.join(" ") : message) ||
+            t(
+              field === "company_bin"
+                ? "ui.bin_twelve_digits"
+                : "ui.iin_twelve_digits",
+            ),
+        });
+        inlineErrorCount++;
+      }
+      if (inlineErrorCount && inlineErrorCount === fieldErrors.length) return;
+      setRequestError(
+        responseData?.message || e.message || t("ui.request_failed"),
+      );
     }
   };
 
@@ -214,6 +266,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
         <Box
           component="form"
           id="driver-form"
+          noValidate
           onSubmit={handleSubmit(submitDriverCreate)}
           sx={{
             "& > .MuiGrid-container": {
@@ -225,16 +278,6 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
             },
           }}
         >
-          {error && (
-            <Alert
-              severity="error"
-              sx={{
-                my: 2,
-              }}
-            >
-              {error}
-            </Alert>
-          )}
           <Grid container spacing={2}>
             {canRegisterIndividual && (
               <Grid size={12}>
@@ -302,9 +345,14 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
               <Controller
                 name="fio"
                 control={control}
-                render={({ field }) => (
+                rules={requiredRules}
+                render={({ field: { ref, ...field }, fieldState }) => (
                   <TextField
                     {...field}
+                    inputRef={ref}
+                    required
+                    error={!!fieldState.error}
+                    helperText={fieldState.error?.message}
                     label={t("ui.full_name")}
                     fullWidth
                     size="small"
@@ -318,9 +366,20 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                 <Controller
                   name="iin"
                   control={control}
-                  render={({ field }) => (
+                  rules={{
+                    ...requiredRules,
+                    pattern: {
+                      value: /^\d{12}$/,
+                      message: t("ui.iin_twelve_digits"),
+                    },
+                  }}
+                  render={({ field: { ref, ...field }, fieldState }) => (
                     <TextField
                       {...field}
+                      inputRef={ref}
+                      required
+                      error={!!fieldState.error}
+                      helperText={fieldState.error?.message}
                       label={t("ui.iin")}
                       fullWidth
                       size="small"
@@ -334,9 +393,19 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
               <Controller
                 name="phone"
                 control={control}
-                render={({ field }) => (
+                rules={{
+                  required: t("ui.field_required"),
+                  validate: (value) =>
+                    value.replace(/\D/g, "").length > 1 ||
+                    t("ui.field_required"),
+                }}
+                render={({ field: { ref, ...field }, fieldState }) => (
                   <TextField
                     {...field}
+                    inputRef={ref}
+                    required
+                    error={!!fieldState.error}
+                    helperText={fieldState.error?.message}
                     label={t("ui.phone_2")}
                     fullWidth
                     size="small"
@@ -354,8 +423,25 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
               <Controller
                 name="email"
                 control={control}
-                render={({ field }) => (
-                  <TextField {...field} label="Email" fullWidth size="small" />
+                rules={{
+                  ...requiredRules,
+                  pattern: {
+                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    message: t("ui.invalid_email"),
+                  },
+                }}
+                render={({ field: { ref, ...field }, fieldState }) => (
+                  <TextField
+                    {...field}
+                    inputRef={ref}
+                    required
+                    type="email"
+                    label="Email"
+                    fullWidth
+                    size="small"
+                    error={!!fieldState.error}
+                    helperText={fieldState.error?.message}
+                  />
                 )}
               />
             </Grid>
@@ -365,8 +451,8 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                 name="vehicle_number"
                 control={control}
                 rules={{
-                  required: t("ui.vehicle_number_required"),
                   validate: (value) =>
+                    !value?.trim() ||
                     CAR_NUMBER_REGEX.test(normalizeCarNumber(value)) ||
                     t("ui.vehicle_number_invalid"),
                 }}
@@ -378,7 +464,6 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                       field.onBlur();
                     }}
                     label={t("ui.vehicle_number")}
-                    required
                     fullWidth
                     size="small"
                     disabled={isSubmitting}
@@ -425,9 +510,14 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                   <Controller
                     name="company_name"
                     control={control}
-                    render={({ field }) => (
+                    rules={requiredRules}
+                    render={({ field: { ref, ...field }, fieldState }) => (
                       <TextField
                         {...field}
+                        inputRef={ref}
+                        required
+                        error={!!fieldState.error}
+                        helperText={fieldState.error?.message}
                         label={t("ui.entrepreneur_name")}
                         slotProps={{ inputLabel: { required: true } }}
                         fullWidth
@@ -456,9 +546,20 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                   <Controller
                     name="company_bin"
                     control={control}
-                    render={({ field }) => (
+                    rules={{
+                      ...requiredRules,
+                      pattern: {
+                        value: /^\d{12}$/,
+                        message: t("ui.bin_twelve_digits"),
+                      },
+                    }}
+                    render={({ field: { ref, ...field }, fieldState }) => (
                       <TextField
                         {...field}
+                        inputRef={ref}
+                        required
+                        error={!!fieldState.error}
+                        helperText={fieldState.error?.message}
                         label={t("ui.company_bin")}
                         fullWidth
                         size="small"
@@ -471,9 +572,14 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                   <Controller
                     name="legal_address"
                     control={control}
-                    render={({ field }) => (
+                    rules={requiredRules}
+                    render={({ field: { ref, ...field }, fieldState }) => (
                       <TextField
                         {...field}
+                        inputRef={ref}
+                        required
+                        error={!!fieldState.error}
+                        helperText={fieldState.error?.message}
                         label={t("ui.registered_address")}
                         fullWidth
                         size="small"
@@ -569,37 +675,53 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
               </Box>
             </Grid>
 
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <Controller
-                name="document_number"
-                control={control}
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={t("ui.identity_document_number")}
-                    slotProps={{ inputLabel: { required: true, shrink: true } }}
-                    fullWidth
-                    size="small"
-                  />
-                )}
-              />
-            </Grid>
+            {isForeigner && (
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <Controller
+                  name="document_number"
+                  control={control}
+                  rules={requiredRules}
+                  render={({ field: { ref, ...field }, fieldState }) => (
+                    <TextField
+                      {...field}
+                      inputRef={ref}
+                      required
+                      error={!!fieldState.error}
+                      helperText={fieldState.error?.message}
+                      label={t("ui.identity_document_number")}
+                      slotProps={{
+                        inputLabel: { required: true, shrink: true },
+                      }}
+                      fullWidth
+                      size="small"
+                    />
+                  )}
+                />
+              </Grid>
+            )}
 
-            <Grid size={{ xs: 12, sm: 3 }}>
-              <Controller
-                name="issue_country"
-                control={control}
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={t("ui.issuing_country")}
-                    slotProps={{ inputLabel: { required: true } }}
-                    fullWidth
-                    size="small"
-                  />
-                )}
-              />
-            </Grid>
+            {isForeigner && (
+              <Grid size={{ xs: 12, sm: 3 }}>
+                <Controller
+                  name="issue_country"
+                  control={control}
+                  rules={requiredRules}
+                  render={({ field: { ref, ...field }, fieldState }) => (
+                    <TextField
+                      {...field}
+                      inputRef={ref}
+                      required
+                      error={!!fieldState.error}
+                      helperText={fieldState.error?.message}
+                      label={t("ui.issuing_country")}
+                      slotProps={{ inputLabel: { required: true } }}
+                      fullWidth
+                      size="small"
+                    />
+                  )}
+                />
+              </Grid>
+            )}
 
             {!isForeigner && (
               <>
@@ -607,15 +729,31 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                   <Controller
                     name="document_issue_date"
                     control={control}
-                    render={({ field }) => (
+                    rules={{
+                      required: requiredRules.required,
+                      validate: {
+                        filled: requiredRules.validate,
+                        notFuture: (value) =>
+                          !value ||
+                          value <= maxIssueDate ||
+                          t("ui.issue_date_not_in_future"),
+                      },
+                    }}
+                    render={({ field: { ref, ...field }, fieldState }) => (
                       <TextField
                         {...field}
+                        inputRef={ref}
+                        required
+                        error={!!fieldState.error}
                         label={t("ui.document_issue_date_2")}
                         type="date"
                         disabled={isForeigner}
                         fullWidth
                         size="small"
-                        helperText={t("ui.issue_date_not_in_future")}
+                        helperText={
+                          fieldState.error?.message ||
+                          t("ui.issue_date_not_in_future")
+                        }
                         slotProps={{
                           htmlInput: { max: maxIssueDate },
                           inputLabel: {
@@ -631,9 +769,12 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                   <Controller
                     name="document_issued_by"
                     control={control}
-                    render={({ field, fieldState }) => (
+                    rules={requiredRules}
+                    render={({ field: { ref, ...field }, fieldState }) => (
                       <TextField
                         {...field}
+                        inputRef={ref}
+                        required
                         select
                         label={t("ui.document_issued_by")}
                         fullWidth
@@ -728,9 +869,14 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                       return true;
                     },
                   }}
-                  render={({ field, fieldState: { error } }) => (
+                  render={({
+                    field: { ref, ...field },
+                    fieldState: { error },
+                  }) => (
                     <TextField
                       {...field}
+                      inputRef={ref}
+                      required
                       type={showPassword ? "text" : "password"}
                       label={t("ui.password")}
                       fullWidth
@@ -775,8 +921,8 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                   name="confirm_password"
                   control={control}
                   rules={{
-                    required: t("ui.confirm_password_prompt"),
                     validate: (value) =>
+                      !value ||
                       value === formValues.password ||
                       t("ui.passwords_do_not_match"),
                   }}
@@ -849,7 +995,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                   <Typography
                     sx={{ mt: 0.5, fontSize: 12, color: "text.secondary" }}
                   >
-                    {t("ui.required_document_upload")}
+                    {t("ui.optional_document_upload")}
                   </Typography>
                 </Grid>
                 <Box
@@ -894,7 +1040,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                             fontWeight: 500,
                           }}
                         >
-                          {t("ui.legal_entity_registration_document_required")}
+                          {t("ui.state_registration_certificate")}
                         </Typography>
 
                         <Button
@@ -1038,7 +1184,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                             fontWeight: 500,
                           }}
                         >
-                          {t("ui.employee_employment_document_required")}
+                          {t("ui.appointment_order")}
                         </Typography>
 
                         <Button
@@ -1176,10 +1322,27 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
         <PrimaryButton
           type="submit"
           form="driver-form"
+          disabled={!hasDriverData}
           isLoading={isSubmitting}
           text={isSubmitting ? t("ui.saving") : t("ui.add_driver")}
         />
       </DialogActions>
+      <Snackbar
+        open={Boolean(requestError)}
+        autoHideDuration={1000}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        onClose={(_, reason) => {
+          if (reason !== "clickaway") setRequestError("");
+        }}
+      >
+        <Alert
+          severity="error"
+          variant="filled"
+          onClose={() => setRequestError("")}
+        >
+          {requestError}
+        </Alert>
+      </Snackbar>
     </Dialog>
   );
 };

@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
-import DataGrid from "../../shared/ui/localized-data-grid";
+import DataGrid from "../../shared/ui/drilldown-data-grid";
 import Paper from "@mui/material/Paper";
 import useCustomersColumns from "../../shared/hooks/customers/use-customers-columns";
 
 const CustomersTable = ({ customers, setSelectedCustomer }) => {
   const { t } = useTranslation();
-  const columns = useCustomersColumns(setSelectedCustomer);
+  const columns = useCustomersColumns();
 
   return (
     <Paper
@@ -22,6 +22,7 @@ const CustomersTable = ({ customers, setSelectedCustomer }) => {
       <DataGrid
         hideFooter
         rows={customers}
+        onOpenRow={setSelectedCustomer}
         getRowId={(row) => row.id}
         columns={columns}
         columnHeaderHeight={44}

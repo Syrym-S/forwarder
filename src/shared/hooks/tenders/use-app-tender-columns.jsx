@@ -11,16 +11,6 @@ const useAppTenederColumns = () => {
       headerName: t("ui.auction_name"),
       valueGetter: (_, row) => row?.name?.trim() || t("ui.auction_name_not_set"),
       width: 200,
-      renderCell: ({ row, value }) => (
-        <NavLink
-          to={`/tenders/${row.id}`}
-          style={{
-            textDecoration: "none",
-          }}
-        >
-          {value}
-        </NavLink>
-      ),
     },
     {
       field: "status",

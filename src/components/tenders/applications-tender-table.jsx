@@ -1,8 +1,10 @@
-import DataGrid from "../../shared/ui/localized-data-grid";
+import DataGrid from "../../shared/ui/drilldown-data-grid";
+import { useNavigate } from "react-router-dom";
 import Paper from "@mui/material/Paper";
 import useAppTenederColumns from "../../shared/hooks/tenders/use-app-tender-columns";
 
 const ApplicationsTenderTable = (tenders) => {
+  const navigate = useNavigate();
   const columns = useAppTenederColumns(tenders);
 
   return (
@@ -10,6 +12,7 @@ const ApplicationsTenderTable = (tenders) => {
       <DataGrid
         hideFooter
         rows={tenders.tenders}
+        onOpenRow={(row) => navigate(`/tenders/${row.id}`)}
         getRowId={(row) => row.id}
         columns={columns}
         sx={{

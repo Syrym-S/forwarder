@@ -1,12 +1,11 @@
 import { useTranslation } from "react-i18next";
 import Tooltip from "../../ui/action-tooltip";
 import TooltipIconButton from "../../ui/tooltip-icon-button";
-import { Box, Chip, IconButton } from "@mui/material";
+import { Chip, IconButton } from "@mui/material";
 import BlockOutlinedIcon from "@mui/icons-material/BlockOutlined";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 
 const useDriversColumns = (
-  setSelectedDriver,
   onBlockDriver,
   onCopyLink,
   isLinkLoading,
@@ -19,16 +18,6 @@ const useDriversColumns = (
       field: "id",
       headerName: "ID",
       width: 200,
-      renderCell: (row) => (
-        <Box
-          sx={{
-            cursor: "pointer",
-          }}
-          onClick={() => setSelectedDriver(row.row)}
-        >
-          {row.id}
-        </Box>
-      ),
     },
     {
       field: "fio",
@@ -93,7 +82,7 @@ const useDriversColumns = (
       sortable: false,
       filterable: false,
       disableColumnMenu: true,
-      cellClassName: "driver-link-cell",
+      cellClassName: "driver-link-cell row-action-cell",
       headerClassName: "driver-link-header",
       renderCell: ({ row, hasFocus }) => (
         <TooltipIconButton
@@ -118,7 +107,7 @@ const useDriversColumns = (
       align: "center",
       headerAlign: "center",
       resizable: false,
-      cellClassName: "driver-actions-cell",
+      cellClassName: "driver-actions-cell row-action-cell",
       headerClassName: "driver-actions-header",
       sortable: false,
       filterable: false,

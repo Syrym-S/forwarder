@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { Box, Typography } from "@mui/material";
 import RenderStatus, { RenderStatusContent } from "../../ui/render-status";
 import dayjs from "dayjs";
-import CustomNavLink from "../../ui/custom-nav-link";
 import { moneySpacingFormat } from "../../helpers/money-spacing";
 
 const useFactoringColumns = () => {
@@ -12,9 +11,6 @@ const useFactoringColumns = () => {
       field: "id",
       headerName: "№",
       width: 200,
-      renderCell: ({ row }) => (
-        <CustomNavLink label={row?.id} path={`/factoring/${row?.id}`} />
-      ),
     },
     {
       field: "status",

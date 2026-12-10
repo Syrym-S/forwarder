@@ -91,11 +91,13 @@ export const useCustomerStore = create((set) => ({
         inviteLink: response.data.invite_link,
         isLoading: false,
       });
+      return response;
     } catch (e) {
       set({
-        error: e.message,
+        error: e.response?.data?.message || e.message,
         isLoading: false,
       });
+      throw e;
     }
   },
 

@@ -1,23 +1,13 @@
 import { useTranslation } from "react-i18next";
-import { Box, Tooltip, Typography } from "@mui/material";
+import { Tooltip, Typography } from "@mui/material";
 
-const useCustomersColumns = (setSelectedCustomer) => {
+const useCustomersColumns = () => {
   const { t } = useTranslation();
   const columns = [
     {
       field: "id",
       headerName: "ID",
       width: 80,
-      renderCell: (row) => (
-        <Box
-          sx={{
-            cursor: "pointer",
-          }}
-          onClick={() => setSelectedCustomer(row.row)}
-        >
-          {row.id}
-        </Box>
-      ),
     },
     {
       field: "name",
@@ -39,12 +29,14 @@ const useCustomersColumns = (setSelectedCustomer) => {
     },
     {
       field: "invite_link",
+      cellClassName: "row-action-cell",
       headerName: t("ui.invitation_link_2"),
       width: 220,
       renderCell: ({ value }) => (
         <Tooltip title={t("ui.click_to_copy")}>
           <Typography
             component="span"
+            data-no-row-open
             onClick={() => navigator.clipboard.writeText(value)}
             sx={{
               cursor: "pointer",

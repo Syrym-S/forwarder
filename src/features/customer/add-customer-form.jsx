@@ -1,18 +1,21 @@
 import Dialog from "../../shared/ui/creation-dialog";
 import appI18n from "../../i18n/index.js";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 import {
+  Alert,
   Autocomplete,
   Box,
   DialogActions,
   DialogContent,
   DialogTitle,
   Grid,
+  Snackbar,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { useCustomerStore } from "../../app/store/customers/customers-store";
 import PhoneMaskInput from "../../shared/ui/input/phone-mask-input";
 import PrimaryButton from "../../shared/ui/button/primary-button";
@@ -40,6 +43,16 @@ const defaultValues = {
   person_document_issued_by: "",
 };
 
+const OPTIONAL_FIELDS = new Set([
+  "type",
+  "bin",
+  "legal_address",
+  "bik",
+  "account_number",
+  "person_document_issue_date",
+  "person_document_issued_by",
+]);
+
 const sectionSx = {
   p: { xs: 1.5, sm: 2.5 },
   bgcolor: "background.paper",
@@ -61,18 +74,65 @@ const sectionTitleSx = {
 const AddCustomerForm = ({ open, handleClose }) => {
   const { t } = useTranslation();
   const createCustomer = useCustomerStore((state) => state.createCustomer);
+  const [requestError, setRequestError] = useState("");
+  const requiredRules = {
+    required: t("ui.field_required"),
+    validate: (value) => Boolean(value?.trim()) || t("ui.field_required"),
+  };
 
-  const { control, handleSubmit, formState: { isSubmitting } } = useForm({
+  const { control, handleSubmit, setError, formState: { isSubmitting } } = useForm({
     defaultValues,
   });
+  const formValues = useWatch({ control });
+  const hasCustomerData = Object.entries(formValues).some(([name, value]) =>
+    typeof value === "string" && (
+      name === "person_phone"
+        ? value.replace(/\D/g, "").length > 1
+        : value.trim().length > 0
+    ),
+  );
 
   const submitCustomerHandle = async (data) => {
-    await createCustomer({
-      ...data,
-      person_phone: data.person_phone.replace(/\D/g, ""),
-    });
+    if (!hasCustomerData) return;
 
-    handleClose();
+    setRequestError("");
+    try {
+      const payload = Object.fromEntries(Object.entries(data).filter(([name, value]) =>
+        !OPTIONAL_FIELDS.has(name)
+          || (value != null && (typeof value !== "string" || value.trim() !== "")),
+      ));
+      await createCustomer({
+        ...payload,
+        person_phone: data.person_phone.replace(/\D/g, ""),
+      });
+
+      handleClose();
+    } catch (error) {
+      const responseData = error.response?.data;
+      const params = responseData?.data?.params ?? responseData?.params ?? responseData?.errors;
+      const fieldErrors = Array.isArray(params)
+        ? params.map((name) => [name, null])
+        : Object.entries(params ?? {});
+      let inlineErrorCount = 0;
+
+      for (const [name, message] of fieldErrors) {
+        const field = name === "iin" ? "person_iin" : name;
+        if (field !== "bin" && field !== "person_iin") continue;
+
+        setError(field, {
+          type: "server",
+          message: (Array.isArray(message) ? message.join(" ") : message)
+            || t(field === "bin" ? "ui.bin_twelve_digits" : "ui.iin_twelve_digits"),
+        });
+        inlineErrorCount++;
+      }
+
+      if (inlineErrorCount && inlineErrorCount === fieldErrors.length) return;
+
+      setRequestError(
+        error.response?.data?.message || error.message || t("ui.request_failed"),
+      );
+    }
   };
 
   return (
@@ -112,7 +172,7 @@ const AddCustomerForm = ({ open, handleClose }) => {
       </DialogTitle>
 
       <DialogContent dividers sx={{ p: { xs: 2, sm: 3 }, bgcolor: "background.default" }}>
-        <Stack component="form" id="customer-form" onSubmit={handleSubmit(submitCustomerHandle)} spacing={2.5}>
+        <Stack component="form" id="customer-form" noValidate onSubmit={handleSubmit(submitCustomerHandle)} spacing={2.5}>
           <Box
             sx={{
               ...sectionSx,
@@ -126,9 +186,12 @@ const AddCustomerForm = ({ open, handleClose }) => {
             <Controller
               name="full_name"
               control={control}
-              render={({ field, fieldState }) => (
+              rules={requiredRules}
+              render={({ field: { ref, ...field }, fieldState }) => (
                 <TextField
                   {...field}
+                  inputRef={ref}
+                  required
                   size="small"
                   fullWidth
                   label={t("ui.company_name")}
@@ -165,9 +228,13 @@ const AddCustomerForm = ({ open, handleClose }) => {
             <Controller
               name="bin"
               control={control}
-              render={({ field, fieldState }) => (
+              rules={{
+                validate: (value) => !value?.trim() || /^\d{12}$/.test(value) || t("ui.bin_twelve_digits"),
+              }}
+              render={({ field: { ref, ...field }, fieldState }) => (
                 <TextField
                   {...field}
+                  inputRef={ref}
                   size="small"
                   fullWidth
                   label={t("ui.bin")}
@@ -232,10 +299,13 @@ const AddCustomerForm = ({ open, handleClose }) => {
                 <Controller
                   name="person_fio"
                   control={control}
-                  render={({ field, fieldState }) => (
+                  rules={requiredRules}
+                  render={({ field: { ref, ...field }, fieldState }) => (
                     <TextField
                       size="small"
                       {...field}
+                      inputRef={ref}
+                      required
                       fullWidth
                       label={t("ui.full_name")}
                       error={!!fieldState.error}
@@ -249,9 +319,15 @@ const AddCustomerForm = ({ open, handleClose }) => {
                 <Controller
                   name="person_phone"
                   control={control}
-                  render={({ field, fieldState }) => (
+                  rules={{
+                    required: t("ui.field_required"),
+                    validate: (value) => value.replace(/\D/g, "").length > 1 || t("ui.field_required"),
+                  }}
+                  render={({ field: { ref, ...field }, fieldState }) => (
                     <TextField
                       {...field}
+                      inputRef={ref}
+                      required
                       fullWidth
                       size="small"
                       label={t("ui.phone")}
@@ -271,9 +347,16 @@ const AddCustomerForm = ({ open, handleClose }) => {
                 <Controller
                   name="person_email"
                   control={control}
-                  render={({ field, fieldState }) => (
+                  rules={{
+                    ...requiredRules,
+                    pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t("ui.invalid_email") },
+                  }}
+                  render={({ field: { ref, ...field }, fieldState }) => (
                     <TextField
                       {...field}
+                      inputRef={ref}
+                      required
+                      type="email"
                       fullWidth
                       size="small"
                       label="Email"
@@ -288,9 +371,15 @@ const AddCustomerForm = ({ open, handleClose }) => {
                 <Controller
                   name="person_iin"
                   control={control}
-                  render={({ field, fieldState }) => (
+                  rules={{
+                    ...requiredRules,
+                    pattern: { value: /^\d{12}$/, message: t("ui.iin_twelve_digits") },
+                  }}
+                  render={({ field: { ref, ...field }, fieldState }) => (
                     <TextField
                       {...field}
+                      inputRef={ref}
+                      required
                       fullWidth
                       size="small"
                       label={t("ui.iin")}
@@ -345,10 +434,24 @@ const AddCustomerForm = ({ open, handleClose }) => {
         <PrimaryButton
           type="submit"
           form="customer-form"
-          disabled={isSubmitting}
+          isLoading={isSubmitting}
+          disabled={isSubmitting || !hasCustomerData}
           text={isSubmitting ? t("ui.creating") : t("ui.create_invitation")}
         />
       </DialogActions>
+
+      <Snackbar
+        open={Boolean(requestError)}
+        autoHideDuration={1000}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        onClose={(_, reason) => {
+          if (reason !== "clickaway") setRequestError("");
+        }}
+      >
+        <Alert severity="error" variant="filled" onClose={() => setRequestError("")}>
+          {requestError}
+        </Alert>
+      </Snackbar>
     </Dialog>
   );
 };

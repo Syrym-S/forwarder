@@ -1,11 +1,12 @@
 import { useTranslation } from "react-i18next";
-import React from "react";
 import useFactoringColumns from "../../shared/hooks/fatorings/use-factoring-columns";
-import { DataGrid } from "@mui/x-data-grid";
+import DataGrid from "../../shared/ui/drilldown-data-grid";
+import { useNavigate } from "react-router-dom";
 import { CircularProgress, Paper } from "@mui/material";
 import { useFactoringStore } from "../../app/store/factoring/factoring-store";
 
 const FactoringTable = ({ factorings }) => {
+  const navigate = useNavigate();
   const { t } = useTranslation();
   const columns = useFactoringColumns(factorings);
 
@@ -15,6 +16,7 @@ const FactoringTable = ({ factorings }) => {
     <Paper sx={{ height: "70vh", my: "10px" }}>
       <DataGrid
         rows={factorings}
+        onOpenRow={(row) => navigate(`/factoring/${row.id}`)}
         getRowId={(row) => row.id}
         columns={columns}
         rowHeight={64}

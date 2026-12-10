@@ -1,7 +1,7 @@
-import { Box, Button, Paper } from "@mui/material";
+import { Box, Paper } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
-import DataGrid from "../../shared/ui/localized-data-grid";
+import { useNavigate } from "react-router-dom";
+import DataGrid from "../../shared/ui/drilldown-data-grid";
 import ContactValue from "../../shared/ui/contact-value";
 import {
   formatAdvertisementDate,
@@ -21,15 +21,7 @@ const AdvertisementsTable = ({ advertisements, source = "my" }) => {
       headerName: t("ui.lead_number_column"),
       width: 170,
       valueGetter: (_, row) => row.lead?.num ?? "",
-      renderCell: ({ row, value }) => (
-        <Button
-          component={Link}
-          to={getAdvertisementDetailsPath(row.id, source)}
-          size="small"
-        >
-          №{value || "—"}
-        </Button>
-      ),
+      renderCell: ({ value }) => `№${value || "—"}`,
     },
     {
       field: "status",
@@ -43,11 +35,13 @@ const AdvertisementsTable = ({ advertisements, source = "my" }) => {
     },
     ...(source === "customer" ? [{
       field: "customer_phone",
+      cellClassName: "row-action-cell",
       headerName: `${t("ui.customer")}: ${t("ui.phone_2")}`,
       width: 260,
       valueGetter: (_, row) => String(row.lead?.customer?.tel ?? "").trim(),
       renderCell: ({ value }) => value ? (
         <Box
+          data-no-row-open
           sx={{ width: "100%", lineHeight: 1.3 }}
           onClick={(event) => event.stopPropagation()}
           onDoubleClick={(event) => event.stopPropagation()}
@@ -111,23 +105,6 @@ const AdvertisementsTable = ({ advertisements, source = "my" }) => {
       width: 180,
       valueFormatter: (value) => formatAdvertisementDate(value),
     },
-    {
-      field: "details",
-      headerName: "",
-      width: 120,
-      sortable: false,
-      filterable: false,
-      renderCell: ({ row }) => (
-        <Button
-          component={Link}
-          to={getAdvertisementDetailsPath(row.id, source)}
-          size="small"
-          sx={{ textTransform: "none" }}
-        >
-          {t("ui.details")}
-        </Button>
-      ),
-    },
   ];
 
   return (
@@ -138,7 +115,7 @@ const AdvertisementsTable = ({ advertisements, source = "my" }) => {
           columns={columns}
           hideFooter
           disableRowSelectionOnClick
-          onRowDoubleClick={({ row }) =>
+          onOpenRow={(row) =>
             navigate(getAdvertisementDetailsPath(row.id, source))
           }
           sx={{

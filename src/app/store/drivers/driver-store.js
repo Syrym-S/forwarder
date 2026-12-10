@@ -96,7 +96,7 @@ export const useDriverStore = create((set) => ({
       return response;
     } catch (e) {
       set({
-        error: e.response.data.message,
+        error: e.response?.data?.message || e.message,
         isLoading: false,
       });
 

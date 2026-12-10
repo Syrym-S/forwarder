@@ -1,11 +1,14 @@
 import { Paper } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import DataGrid from "../../shared/ui/localized-data-grid";
+import DataGrid from "../../shared/ui/drilldown-data-grid";
+import { useNavigate } from "react-router-dom";
+import { getFactoringLinePath } from "../../shared/helpers/factoring/factoring-line";
 import useFactoringLineColumns from "../../shared/hooks/factor-line";
 
 const getRowHeight = () => "auto";
 
 const FactorLineTable = ({ lines }) => {
+  const navigate = useNavigate();
   const { t } = useTranslation();
   const columns = useFactoringLineColumns();
 
@@ -24,6 +27,7 @@ const FactorLineTable = ({ lines }) => {
       <DataGrid
         hideFooter
         rows={lines}
+        onOpenRow={(row) => navigate(getFactoringLinePath(row))}
         columns={columns}
         getRowHeight={getRowHeight}
         getEstimatedRowHeight={() => 64}
