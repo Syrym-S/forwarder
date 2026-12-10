@@ -3,16 +3,20 @@ import LeadsTable from "./leads-table";
 import LeadKanbanTable from "./lead-kanban-table";
 import TableSkeleton from "../../shared/ui/table-skeleton";
 import CardListSkeleton from "../../shared/ui/card-list-skeleton";
+import ManageSearchRounded from "@mui/icons-material/ManageSearchRounded";
 
 import { useTranslation } from "react-i18next";
 import { VIEWS } from "../../shared/const/leads";
-import { Alert, Box, Pagination, useMediaQuery } from "@mui/material";
+import { Box, Button, Pagination, Paper, Typography, useMediaQuery } from "@mui/material";
 
 const LeadListContainer = ({
   leads,
   view,
   isLeadsEmpty,
   filterStatus,
+  filterStatuses,
+  searchQuery = "",
+  onResetFilters,
   page,
   count,
   perPage,
@@ -20,7 +24,14 @@ const LeadListContainer = ({
   handlePageChange,
   responsive = false,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const statusLabels = (filterStatuses ?? (filterStatus ? [filterStatus] : []))
+    .map((option) => t(option.label));
+  const query = searchQuery.trim();
+  const hasFilters = statusLabels.length > 0 || Boolean(query);
+  const formattedStatuses = new Intl.ListFormat(i18n.resolvedLanguage, {
+    style: "long", type: "conjunction",
+  }).format(statusLabels.map((label) => `«${label}»`));
 
   const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down("sm"));
 
@@ -44,8 +55,10 @@ const LeadListContainer = ({
   return (
     <>
       {!isLoading && isLeadsEmpty && (
-        <Alert
-          severity="info"
+        <Paper
+          variant="outlined"
+          role="status"
+          aria-live="polite"
           sx={{
             width: responsive
               ? "100%"
@@ -53,13 +66,51 @@ const LeadListContainer = ({
                   xs: "100%",
                   sm: "60%",
                 },
-            my: 1,
+            my: 2,
+            mx: "auto",
+            py: { xs: 4, sm: 6 },
+            px: { xs: 2, sm: 3 },
+            borderRadius: 3,
+            textAlign: "center",
           }}
         >
-          {filterStatus
-            ? t("active_leads.empty_status", { status: t(filterStatus.label) })
-            : t("active_leads.empty_list")}
-        </Alert>
+          <Box sx={{
+            width: 64, height: 64, mx: "auto", mb: 2,
+            display: "grid", placeItems: "center", borderRadius: "50%",
+            bgcolor: "action.hover", color: "primary.main",
+          }}>
+            <ManageSearchRounded sx={{ fontSize: 32 }} />
+          </Box>
+          <Typography component="h2" sx={{ fontSize: { xs: 18, sm: 20 }, fontWeight: 700, mb: 1 }}>
+            {t(statusLabels.length > 1
+              ? "active_leads.empty_statuses_title"
+              : statusLabels.length === 1
+                ? "active_leads.empty_status_title"
+                : query ? "active_leads.empty_search_title" : "active_leads.empty_list")}
+          </Typography>
+          <Box sx={{ maxWidth: 560, mx: "auto", color: "text.secondary", overflowWrap: "anywhere" }}>
+            {statusLabels.length > 0 && (
+              <Typography sx={{ fontSize: 14, lineHeight: 1.7 }}>
+                {statusLabels.length > 1
+                  ? t("active_leads.empty_statuses", { statuses: formattedStatuses })
+                  : t("active_leads.empty_status", { status: statusLabels[0] })}
+              </Typography>
+            )}
+            {query && (
+              <Typography sx={{ fontSize: 14, lineHeight: 1.7 }}>
+                {t("active_leads.empty_search", { query })}
+              </Typography>
+            )}
+            <Typography sx={{ fontSize: 14, lineHeight: 1.7, mt: hasFilters ? 0.75 : 0 }}>
+              {t(hasFilters ? "active_leads.empty_filters_hint" : "active_leads.empty_list_hint")}
+            </Typography>
+          </Box>
+          {hasFilters && onResetFilters && (
+            <Button variant="outlined" onClick={onResetFilters} sx={{ mt: 2.5, minHeight: 44, borderRadius: 2.5, textTransform: "none" }}>
+              {t("active_leads.reset_filters")}
+            </Button>
+          )}
+        </Paper>
       )}
 
       {isCardsView && !isLeadsEmpty && (
@@ -74,7 +125,7 @@ const LeadListContainer = ({
         <LeadsTable leads={leads} responsive={responsive} />
       )}
 
-      {isKanbanView && <LeadKanbanTable leads={leads} />}
+      {isKanbanView && !isLeadsEmpty && <LeadKanbanTable leads={leads} />}
 
       {!isLoading && !isLeadsEmpty && (
         <Pagination

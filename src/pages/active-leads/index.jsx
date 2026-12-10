@@ -1,9 +1,9 @@
-import CustomSelect from "../../shared/ui/input/custom-select";
 import FormInput from "../../shared/ui/input/form-input";
 import RootLayout from "../../components/layout/root-layout";
 import AddLeadForm from "../../features/leads/add-lead-form";
 import ViewTabs from "../../shared/ui/view-tabs";
 import LeadListContainer from "../../components/leads/lead-list-container";
+import LeadStatusFilter from "../../components/leads/lead-status-filter";
 import RenderErrorContext from "../../shared/ui/errors/render-error-context";
 
 import { useEffect, useState } from "react";
@@ -27,7 +27,7 @@ import { parserNotificationType } from "../../shared/helpers/notifications/parse
 import { useTranslation } from "react-i18next";
 
 const ActiveLeads = () => {
-  const [filterStatus, setFilterStatus] = useState(null);
+  const [selectedStatuses, setSelectedStatuses] = useState([]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [openForm, setOpenForm] = useState(false);
@@ -43,7 +43,6 @@ const ActiveLeads = () => {
   const perPage = useLeadsStore((state) => state.perPage);
   const isLoading = useLeadsStore((state) => state.isLoading);
   const error = useLeadsStore((state) => state.error);
-  const leadParams = useLeadsStore((state) => state.leadParams);
 
   const { t, i18n } = useTranslation();
   const { notification_type } = parserNotificationType(
@@ -52,7 +51,10 @@ const ActiveLeads = () => {
 
   const deafultValues = useFormDefaultValues();
 
-  const showDrafts = filterStatus?.value === DRAFT_OPTION.value;
+  const showDrafts = selectedStatuses.includes(DRAFT_OPTION.value);
+  const filterStatuses = STATUS_OPTIONS.filter((option) =>
+    selectedStatuses.includes(option.value),
+  );
   const isLeadsEmpty = leads?.length === 0;
 
   const handleOpenForm = () => {
@@ -63,15 +65,30 @@ const ActiveLeads = () => {
     setPage(value);
   };
 
+  const handleStatusClick = (value) => {
+    setSelectedStatuses((previous) => {
+      if (!value) return [];
+      if (value === DRAFT_OPTION.value) {
+        return previous.includes(value) ? [] : [value];
+      }
+
+      const statuses = previous.filter((status) => status !== DRAFT_OPTION.value);
+      return statuses.includes(value)
+        ? statuses.filter((status) => status !== value)
+        : [...statuses, value];
+    });
+    setPage(1);
+  };
+
   useEffect(() => {
     clearCurrentLead();
   }, [clearCurrentLead]);
 
   useEffect(() => {
     if (notification_type === NOTIFICATION_TYPE.lead) {
-      fetchLeads(leadParams);
+      fetchLeads(useLeadsStore.getState().leadsParams);
     }
-  }, [newNotification, notification_type, fetchLeads, leadParams]);
+  }, [newNotification, notification_type, fetchLeads]);
 
   useEffect(() => {
     const value = search.trim();
@@ -79,9 +96,10 @@ const ActiveLeads = () => {
       () => {
         fetchLeads({
           page,
-          ...(showDrafts
-            ? { is_draft: 0 }
-            : { status: filterStatus?.value, is_draft: 0 }),
+          is_draft: showDrafts ? 1 : 0,
+          ...(!showDrafts && selectedStatuses.length
+            ? { status: selectedStatuses }
+            : {}),
           ...(value ? { [/^\d+$/.test(value) ? "num" : "q"]: value } : {}),
         });
       },
@@ -89,7 +107,7 @@ const ActiveLeads = () => {
     );
 
     return () => clearTimeout(timer);
-  }, [page, filterStatus, showDrafts, search, fetchLeads]);
+  }, [page, selectedStatuses, showDrafts, search, fetchLeads]);
 
   return (
     <RootLayout
@@ -215,43 +233,9 @@ const ActiveLeads = () => {
             }}
           />
 
-          <CustomSelect
-            id="active-lead-status"
-            label={t("active_leads.status")}
-            options={[
-              { value: "", label: t("active_leads.all_statuses") },
-              ...STATUS_OPTIONS.map((option) => ({
-                ...option,
-                label: t(option.label),
-              })),
-            ]}
-            value={filterStatus?.value ?? ""}
-            onChange={(event) => {
-              const value = event.target.value;
-              const selected =
-                STATUS_OPTIONS.find((option) => option.value === value) ?? null;
-
-              setFilterStatus(selected);
-              setPage(1);
-            }}
-            fullWidth
-            sx={{ minWidth: 0, "& .MuiOutlinedInput-root": { minHeight: 44 } }}
-            slotProps={{
-              inputLabel: { shrink: true },
-              select: {
-                displayEmpty: true,
-                MenuProps: {
-                  slotProps: {
-                    paper: {
-                      sx: {
-                        maxHeight: "min(430px, 70dvh)",
-                        "& .MuiMenuItem-root": { minHeight: 44 },
-                      },
-                    },
-                  },
-                },
-              },
-            }}
+          <LeadStatusFilter
+            selectedStatuses={selectedStatuses}
+            onToggleStatus={handleStatusClick}
           />
         </Box>
       </Paper>
@@ -261,7 +245,13 @@ const ActiveLeads = () => {
         leads={leads}
         view={view}
         isLeadsEmpty={isLeadsEmpty}
-        filterStatus={filterStatus}
+        filterStatuses={filterStatuses}
+        searchQuery={search}
+        onResetFilters={() => {
+          setSelectedStatuses([]);
+          setSearch("");
+          setPage(1);
+        }}
         page={page}
         count={count}
         perPage={perPage}
@@ -276,7 +266,7 @@ const ActiveLeads = () => {
           initialValues={deafultValues}
           onSaved={({ isDraft }) => {
             setPage(1);
-            setFilterStatus(isDraft ? DRAFT_OPTION : null);
+            setSelectedStatuses(isDraft ? [DRAFT_OPTION.value] : []);
             setSearch("");
           }}
         />
