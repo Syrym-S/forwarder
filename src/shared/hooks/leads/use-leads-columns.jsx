@@ -1,5 +1,4 @@
 import { Box } from "@mui/material";
-import { NavLink } from "react-router-dom";
 import LeadStatus from "../../ui/lead-status";
 import { isDraftLead } from "../../lib/lead-draft";
 import { useTranslation } from "react-i18next";
@@ -11,20 +10,6 @@ const useLeadsColumns = () => {
       field: "num",
       headerName: t("active_leads.number"),
       width: 200,
-      renderCell: ({ row }) => (
-        <NavLink
-          to={`/leads/${row.id}`}
-          style={{
-            textDecoration: "none",
-            "&:hover": {
-              textDecoration: "underline",
-              color: "primary.main",
-            },
-          }}
-        >
-          {row.num}
-        </NavLink>
-      ),
     },
     {
       field: "status",

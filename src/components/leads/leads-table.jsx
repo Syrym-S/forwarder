@@ -1,13 +1,14 @@
 import Paper from "@mui/material/Paper";
 import useLeadsColumns from "../../shared/hooks/leads/use-leads-columns";
-
-import { DataGrid } from "@mui/x-data-grid";
+import DataGrid from "../../shared/ui/drilldown-data-grid";
 import { isDraftLead } from "../../shared/lib/lead-draft";
 import { useTranslation } from "react-i18next";
 import { enUS, ruRU } from "@mui/x-data-grid/locales";
+import { useNavigate } from "react-router-dom";
 
 const LeadsTable = ({ leads, responsive = false }) => {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
 
   const columns = useLeadsColumns();
 
@@ -32,6 +33,7 @@ const LeadsTable = ({ leads, responsive = false }) => {
       <DataGrid
         hideFooter
         rows={leads}
+        onOpenRow={(row) => navigate(`/leads/${row.id}`)}
         getRowId={(row) => row.id}
         getRowClassName={({ row }) => (isDraftLead(row) ? "lead-draft" : "")}
         columns={columns}

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import DataGrid from "../../shared/ui/localized-data-grid";
+import DataGrid from "../../shared/ui/drilldown-data-grid";
 import { useGridApiRef } from "@mui/x-data-grid";
 import Paper from "@mui/material/Paper";
 import { useEffect, useRef, useState } from "react";
@@ -99,7 +99,6 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
   };
 
   const columns = useDriversColumns(
-    setSelectedDriver,
     setDriverToBlock,
     handleCopyLink,
     isLinkLoading,
@@ -128,6 +127,7 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
         hideFooter
         apiRef={apiRef}
         rows={drivers}
+        onOpenRow={setSelectedDriver}
         getRowId={(row) => row.id}
         getRowClassName={({ row }) =>
           row.in_black_list === true ? "driver-blocked" : ""

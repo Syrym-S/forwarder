@@ -1,12 +1,10 @@
 import { Box, Typography } from "@mui/material";
-import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import RenderStatus from "../../ui/render-status";
 import FactoringLineProgress from "../../ui/factoring-line-progress";
 import {
   formatFactoringLineAmount,
   getFactoringLineDate,
-  getFactoringLinePath,
   getFactoringLineUsage,
 } from "../../helpers/factoring/factoring-line";
 
@@ -43,11 +41,6 @@ const useFactoringLineColumns = () => {
       headerName: "ID",
       flex: 1,
       minWidth: 160,
-      renderCell: ({ row }) => (
-        <NavLink to={getFactoringLinePath(row)} style={{ textDecoration: "none" }}>
-          {row.id}
-        </NavLink>
-      ),
     },
     {
       field: "status",
