@@ -14,6 +14,9 @@ import FormInput from "../../shared/ui/input/form-input";
 import { useTendersStore } from "../../app/store/tenders/tender-store";
 import { VIEWS } from "../../shared/const/leads";
 import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
+import { useStatusUrlFilter } from "../../shared/hooks/use-status-url-filter.js";
+import { TENDER_STATUS_OPTIONS } from "../../shared/const/tenders";
+import CustomSelect from "../../shared/ui/input/custom-select";
 
 const defaultValues = {
   lead: null,
@@ -28,7 +31,8 @@ const TenderForwarders = () => {
   const { t } = useTranslation();
   const [view, setView] = useState(getDefaultListView);
   const [openForm, setOpenForm] = useState(false);
-  const [page, setPage] = useState(1);
+  const { statuses, setStatuses, page, setPage } = useStatusUrlFilter(TENDER_STATUS_OPTIONS);
+  const status = statuses[0];
   const [inputValue, setInputValue] = useState("");
 
   const tenders = useTendersStore((state) => state.tenders);
@@ -67,11 +71,11 @@ const TenderForwarders = () => {
     if (value && value.length < 2) return;
 
     const timer = setTimeout(() => {
-      getTenders({ page, ...(value ? { q: value } : {}) });
+      getTenders({ page, ...(status ? { status } : {}), ...(value ? { q: value } : {}) });
     }, value ? 1000 : 0);
 
     return () => clearTimeout(timer);
-  }, [page, inputValue, getTenders]);
+  }, [page, status, inputValue, getTenders]);
 
   return (
     <RootLayout withoutDataCheck>
@@ -92,6 +96,7 @@ const TenderForwarders = () => {
             mx: "auto",
             display: "flex",
             alignItems: "center",
+            flexWrap: "wrap",
             gap: 1,
             width: {
               xs: "100%",
@@ -106,6 +111,19 @@ const TenderForwarders = () => {
             handleOpenForm={handleOpenForm}
           sx={{ width: { xs: "100%", sm: "auto" }, flex: { sm: 1 }, minWidth: 0, mx: 0, gap: 2 }}
         />
+
+          <CustomSelect
+            id="forwarder-tenders-status"
+            label={t("ui.status")}
+            value={status ?? ""}
+            options={[
+              { value: "", label: t("ui.all_statuses") },
+              ...TENDER_STATUS_OPTIONS.map((option) => ({ ...option, label: t(option.label) })),
+            ]}
+            onChange={(event) => setStatuses(event.target.value ? [event.target.value] : [])}
+            slotProps={{ inputLabel: { shrink: true }, select: { displayEmpty: true } }}
+            sx={{ width: { xs: "100%", sm: 220 }, minWidth: 0 }}
+          />
 
           <FormInput
             onChange={(e) => {

@@ -528,6 +528,7 @@
     "route_completed": "Route completed",
     "driver_current_position": "Driver's current position",
     "statistics": "Statistics",
+    "open_stat_list": "Open list: {{title}}",
     "statistics_description": "Leads, auctions and factoring in one place"
   },
   "menu": {

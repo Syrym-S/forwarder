@@ -48,9 +48,11 @@ export const STATUS_LABEL_KEYS = {
   new: "dashboard.new",
   add_driver: "dashboard.driver_added",
   start_driver: "dashboard.trip_started",
-  start_loading: "dashboard.loading_operation",
+  loading: "dashboard.loading_operation",
+  start_loading: "notifications.shipping.loading_started.theme",
   verification_loading: "dashboard.loading_confirmed",
-  start_unloading: "dashboard.unloading_operation",
+  unloading: "dashboard.unloading_operation",
+  start_unloading: "notifications.shipping.unloading_started.theme",
   verification_unloading: "dashboard.unloading_confirmed",
   sign_avr: "dashboard.awaiting_signatures",
   emergency_situation: "dashboard.emergency",
@@ -71,6 +73,10 @@ export const ACTIVE_LEAD_STATUS_OPTIONS = [
   },
   {
     label: appI18n.t("ui.loading_operation"),
+    value: "loading",
+  },
+  {
+    label: appI18n.t("notifications.shipping.loading_started.theme"),
     value: "start_loading",
   },
   {
@@ -79,6 +85,10 @@ export const ACTIVE_LEAD_STATUS_OPTIONS = [
   },
   {
     label: appI18n.t("ui.unloading_operation"),
+    value: "unloading",
+  },
+  {
+    label: appI18n.t("notifications.shipping.unloading_started.theme"),
     value: "start_unloading",
   },
   {

@@ -181,3 +181,10 @@ export const HISTORY_LEAD_STATUS_OPTIONS = [
     value: "finished_emergency_situation",
   },
 ];
+
+export const TENDER_STATUS_OPTIONS = [
+  { value: "new", label: "dashboard.new" },
+  { value: "active", label: "dashboard.active" },
+  { value: "closed", label: "ui.closed" },
+  { value: "cancelled", label: "dashboard.cancelled" },
+];

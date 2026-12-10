@@ -288,7 +288,16 @@
     "customer_price": "Kundenpreis",
     "your_lead_price": "Ihr Preis für den Transport",
     "empty_list": "Die Liste der Sendungen ist leer",
-    "empty_status": "Keine aktiven Sendungen mit Status „{{status}}“.",
+    "empty_status": "Keine Sendungen mit dem Status „{{status}}“ gefunden.",
+    "empty_status_title": "Keine Sendungen mit dem ausgewählten Status gefunden",
+    "empty_statuses_title": "Keine Sendungen mit den ausgewählten Statuswerten gefunden",
+    "empty_statuses": "Keine Sendungen mit den Statuswerten {{statuses}} gefunden.",
+    "empty_search_title": "Keine Sendungen gefunden",
+    "empty_search": "Keine Sendungen für die Suche nach „{{query}}“ gefunden.",
+    "empty_filters_hint": "Ändern Sie die Suchkriterien oder setzen Sie die Filter zurück, um andere Sendungen anzuzeigen.",
+    "empty_list_hint": "Ihre Sendungen erscheinen hier, nachdem sie erstellt wurden.",
+    "reset_filters": "Filter zurücksetzen",
+    "remove_status": "Status „{{status}}“ aus dem Filter entfernen",
     "pagination": {
       "label": "Versandlistenseiten",
       "page": "Gehen Sie zur Seite {{page}}",
@@ -516,6 +525,7 @@
     "route_completed": "Route abgeschlossen",
     "driver_current_position": "Aktuelle Position des Lkw-Fahrers",
     "statistics": "Statistik",
+    "open_stat_list": "Liste öffnen: {{title}}",
     "statistics_description": "Sendungen, Auktionen und Factoring an einem Ort"
   },
   "menu": {

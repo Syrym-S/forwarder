@@ -249,7 +249,16 @@
     "customer_price": "Precio al cliente",
     "your_lead_price": "Su precio de envío",
     "empty_list": "La lista de envíos está vacía.",
-    "empty_status": "No hay envíos activos con estado “{{status}}”.",
+    "empty_status": "No se encontraron envíos con el estado «{{status}}».",
+    "empty_status_title": "No se encontraron envíos con el estado seleccionado",
+    "empty_statuses_title": "No se encontraron envíos con los estados seleccionados",
+    "empty_statuses": "No se encontraron envíos con los estados {{statuses}}.",
+    "empty_search_title": "No se encontraron envíos",
+    "empty_search": "No se encontraron envíos para la búsqueda «{{query}}».",
+    "empty_filters_hint": "Cambia los criterios de búsqueda o restablece los filtros para ver otros envíos.",
+    "empty_list_hint": "Tus envíos aparecerán aquí después de crearlos.",
+    "reset_filters": "Restablecer filtros",
+    "remove_status": "Quitar el estado «{{status}}» del filtro",
     "pagination": {
       "label": "paginación de envío",
       "page": "Ir a la página {{page}}",
@@ -477,6 +486,7 @@
     "route_completed": "Ruta completada",
     "driver_current_position": "Puesto actual del camionero",
     "statistics": "Estadísticas",
+    "open_stat_list": "Abrir lista: {{title}}",
     "statistics_description": "Envíos, subastas y factoring en un solo lugar"
   },
   "menu": {

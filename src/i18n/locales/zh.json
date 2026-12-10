@@ -249,7 +249,16 @@
     "customer_price": "客户价格",
     "your_lead_price": "您的发货价格",
     "empty_list": "发货清单为空",
-    "empty_status": "没有状态为“{{status}}”的活动发货。",
+    "empty_status": "未找到状态为“{{status}}”的运输订单。",
+    "empty_status_title": "未找到符合所选状态的运输订单",
+    "empty_statuses_title": "未找到符合任一所选状态的运输订单",
+    "empty_statuses": "未找到状态为 {{statuses}} 的运输订单。",
+    "empty_search_title": "未找到运输订单",
+    "empty_search": "未找到与“{{query}}”匹配的运输订单。",
+    "empty_filters_hint": "请修改搜索条件或重置筛选，以查看其他运输订单。",
+    "empty_list_hint": "创建运输订单后，它们将显示在这里。",
+    "reset_filters": "重置筛选",
+    "remove_status": "从筛选中移除“{{status}}”状态",
     "pagination": {
       "label": "发货分页",
       "page": "转到页面 {{page}}",
@@ -477,6 +486,7 @@
     "route_completed": "路线完成",
     "driver_current_position": "卡车司机当前位置",
     "statistics": "统计",
+    "open_stat_list": "打开列表：{{title}}",
     "statistics_description": "在一处运输、拍卖和保理"
   },
   "menu": {

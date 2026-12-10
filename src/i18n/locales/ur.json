@@ -249,7 +249,16 @@
     "customer_price": "کسٹمر کی قیمت",
     "your_lead_price": "آپ کی کھیپ کی قیمت",
     "empty_list": "شپمنٹ کی فہرست خالی ہے۔",
-    "empty_status": "\"{{status}}\" اسٹیٹس کے ساتھ کوئی فعال ترسیل نہیں۔",
+    "empty_status": "«{{status}}» حیثیت والی کوئی ترسیل نہیں ملی۔",
+    "empty_status_title": "منتخب حیثیت والی کوئی ترسیل نہیں ملی",
+    "empty_statuses_title": "منتخب حیثیتوں والی کوئی ترسیل نہیں ملی",
+    "empty_statuses": "{{statuses}} حیثیتوں والی کوئی ترسیل نہیں ملی۔",
+    "empty_search_title": "کوئی ترسیل نہیں ملی",
+    "empty_search": "«{{query}}» کی تلاش میں کوئی ترسیل نہیں ملی۔",
+    "empty_filters_hint": "دیگر ترسیلات دیکھنے کے لیے تلاش کی شرائط تبدیل کریں یا فلٹرز ری سیٹ کریں۔",
+    "empty_list_hint": "آپ کی ترسیلات بنائے جانے کے بعد یہاں ظاہر ہوں گی۔",
+    "reset_filters": "فلٹرز ری سیٹ کریں",
+    "remove_status": "فلٹر سے «{{status}}» حیثیت ہٹائیں",
     "pagination": {
       "label": "شپمنٹ صفحہ بندی",
       "page": "صفحہ {{page}} پر جائیں۔",
@@ -477,6 +486,7 @@
     "route_completed": "راستہ مکمل ہو گیا۔",
     "driver_current_position": "ٹرک ڈرائیور کی موجودہ پوزیشن",
     "statistics": "شماریات",
+    "open_stat_list": "فہرست کھولیں: {{title}}",
     "statistics_description": "کھیپ، نیلامی اور فیکٹرنگ ایک جگہ"
   },
   "menu": {

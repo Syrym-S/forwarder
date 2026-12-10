@@ -18,11 +18,15 @@ import { useNotificationsStore } from "../../app/store/notifications/noti-store"
 import { NOTIFICATION_TYPE } from "../../shared/const/notification-types";
 import { parserNotificationType } from "../../shared/helpers/notifications/parse-notification-type";
 import { useNavigate } from "react-router-dom";
+import { useStatusUrlFilter } from "../../shared/hooks/use-status-url-filter.js";
+import { TENDER_STATUS_OPTIONS } from "../../shared/const/tenders";
+import CustomSelect from "../../shared/ui/input/custom-select";
 
 const TenderApplications = () => {
   const { t } = useTranslation();
   const [view, setView] = useState(getDefaultListView);
-  const [page, setPage] = useState(1);
+  const { statuses, setStatuses, page, setPage } = useStatusUrlFilter(TENDER_STATUS_OPTIONS);
+  const status = statuses[0];
   const [inputValue, setInputValue] = useState("");
 
   const navigate = useNavigate();
@@ -79,11 +83,11 @@ const TenderApplications = () => {
     if (value && value.length < 2) return;
 
     const timer = setTimeout(() => {
-      getCustomerTenders({ page, ...(value ? { q: value } : {}) });
+      getCustomerTenders({ page, ...(status ? { status } : {}), ...(value ? { q: value } : {}) });
     }, value ? 1000 : 0);
 
     return () => clearTimeout(timer);
-  }, [page, inputValue, getCustomerTenders, refresh]);
+  }, [page, status, inputValue, getCustomerTenders, refresh]);
 
   return (
     <RootLayout withoutDataCheck>
@@ -105,7 +109,7 @@ const TenderApplications = () => {
           mx: "auto",
           display: "flex",
           alignItems: "center",
-          flexWrap: { xs: "wrap", sm: "nowrap" },
+          flexWrap: "wrap",
           gap: 2,
           justifyContent: "space-between",
           width: {
@@ -136,6 +140,19 @@ const TenderApplications = () => {
             flexShrink: 0,
             width: { xs: "100%", sm: "auto" },
           }}
+        />
+
+        <CustomSelect
+          id="customer-tenders-status"
+          label={t("ui.status")}
+          value={status ?? ""}
+          options={[
+            { value: "", label: t("ui.all_statuses") },
+            ...TENDER_STATUS_OPTIONS.map((option) => ({ ...option, label: t(option.label) })),
+          ]}
+          onChange={(event) => setStatuses(event.target.value ? [event.target.value] : [])}
+          slotProps={{ inputLabel: { shrink: true }, select: { displayEmpty: true } }}
+          sx={{ width: { xs: "100%", sm: 220 }, minWidth: 0 }}
         />
 
         <FormInput

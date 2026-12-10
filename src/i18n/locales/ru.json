@@ -529,6 +529,7 @@
     "route_completed": "Маршрут пройден",
     "driver_current_position": "Текущая позиция водителя",
     "statistics": "Статистика",
+    "open_stat_list": "Открыть список: {{title}}",
     "statistics_description": "Перевозки, аукционы и факторинг в одном месте"
   },
   "menu": {
