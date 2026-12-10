@@ -1521,5 +1521,21 @@
     "international_lead": "This is an international lead",
     "automatically_assign_driver": "Automatically assign the lead to the driver",
     "not_added": "Not added"
+  },
+  "userAgreement": {
+    "title": "User agreement",
+    "checkbox": "I accept the user agreement",
+    "back": "Back",
+    "close": "Close",
+    "openDocument": "Open document",
+    "loading": "Loading user agreement...",
+    "loadFailed": "Unable to load the user agreement.",
+    "notFound": "Document not found",
+    "retry": "Try again",
+    "saving": "Saving acceptance...",
+    "saveFailed": "Unable to save agreement acceptance. Try again.",
+    "accepted": "User agreement accepted",
+    "requiredHint": "To continue, read the document and confirm that you accept the user agreement.",
+    "accept": "Accept agreement"
   }
 }

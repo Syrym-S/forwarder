@@ -1,5 +1,7 @@
 import { create } from "zustand";
 import appI18n from "../../../i18n/index.js";
+import { acceptUserAgreementApi } from "../agreement/user-agreement-api.js";
+import { createUserAgreementAcceptance, getProfileUserAgreement, getUserAgreementState } from "../../../services/user-agreement.js";
 import {
   deleteAvatarApi,
   editProfileApi,
@@ -8,6 +10,8 @@ import {
   uploadAvatarApi,
   uploadLegalDocumentsApi,
 } from "./api";
+
+let profileRequestId = 0;
 
 export const useProfileStore = create((set, get) => ({
   profileData: null,
@@ -20,6 +24,22 @@ export const useProfileStore = create((set, get) => ({
   languageSaveError: false,
   isAdvertisementPushSaving: false,
   advertisementPushSaveError: false,
+  isUserAgreementSaving: false,
+  userAgreementSaveError: false,
+
+  acceptUserAgreement: async (versionId) => {
+    if (get().isUserAgreementSaving) return false;
+    set({ isUserAgreementSaving: true, userAgreementSaveError: false });
+    try {
+      await saveUserAgreement(versionId);
+      return true;
+    } catch {
+      set({ userAgreementSaveError: true });
+      return false;
+    } finally {
+      set({ isUserAgreementSaving: false });
+    }
+  },
 
   setAdvertisementPushEnabled: async (enabled) => {
     if (!get().profileData || get().isAdvertisementPushSaving) return false;
@@ -60,19 +80,24 @@ export const useProfileStore = create((set, get) => ({
   },
 
   getProfileData: async () => {
+    const requestId = ++profileRequestId;
     try {
       set({ isProfileLoading: true, error: null });
 
       const response = await getProfileDataApi();
 
-      set({ profileData: response, isProfileLoading: false, error: null });
+      if (requestId === profileRequestId) {
+        set({ profileData: response, isProfileLoading: false, error: null });
+      }
 
       return response;
     } catch (e) {
-      set({
-        error: e.message,
-        isProfileLoading: false,
-      });
+      if (requestId === profileRequestId) {
+        set({
+          error: e.message,
+          isProfileLoading: false,
+        });
+      }
 
       throw e;
     }
@@ -186,3 +211,12 @@ export const useProfileStore = create((set, get) => ({
     }
   },
 }));
+
+const saveUserAgreement = createUserAgreementAcceptance({
+  save: acceptUserAgreementApi,
+  refresh: () => useProfileStore.getState().getProfileData(),
+  isActual: (profile, versionId) => {
+    const state = getUserAgreementState(getProfileUserAgreement(profile));
+    return state.isActual && state.versionId === versionId;
+  },
+});

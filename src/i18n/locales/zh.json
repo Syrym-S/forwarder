@@ -1477,5 +1477,21 @@
     "international_lead": "这是国际货运",
     "automatically_assign_driver": "自动将货物分配给卡车司机",
     "not_added": "未添加"
+  },
+  "userAgreement": {
+    "title": "用户协议",
+    "checkbox": "我接受用户协议",
+    "back": "返回",
+    "close": "关闭",
+    "openDocument": "打开文档",
+    "loading": "正在加载用户协议...",
+    "loadFailed": "无法加载用户协议。",
+    "notFound": "未找到文档",
+    "retry": "重试",
+    "saving": "正在保存同意记录...",
+    "saveFailed": "无法保存协议同意记录。请重试。",
+    "accepted": "已接受用户协议",
+    "requiredHint": "请阅读文件并确认接受用户协议以继续。",
+    "accept": "接受协议"
   }
 }

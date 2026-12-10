@@ -1477,5 +1477,21 @@
     "international_lead": "Este es un envío internacional",
     "automatically_assign_driver": "Asignar automáticamente el envío al conductor del camión",
     "not_added": "No agregado"
+  },
+  "userAgreement": {
+    "title": "Acuerdo de usuario",
+    "checkbox": "Acepto el acuerdo de usuario",
+    "back": "Volver",
+    "close": "Cerrar",
+    "openDocument": "Abrir documento",
+    "loading": "Cargando el acuerdo de usuario...",
+    "loadFailed": "No se pudo cargar el acuerdo de usuario.",
+    "notFound": "Documento no encontrado",
+    "retry": "Reintentar",
+    "saving": "Guardando la aceptación...",
+    "saveFailed": "No se pudo guardar la aceptación del acuerdo. Inténtalo de nuevo.",
+    "accepted": "Acuerdo de usuario aceptado",
+    "requiredHint": "Para continuar, lea el documento y confirme que acepta el acuerdo de usuario.",
+    "accept": "Aceptar el acuerdo"
   }
 }

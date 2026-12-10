@@ -1477,5 +1477,21 @@
     "international_lead": "Bu xalqaro yuk",
     "automatically_assign_driver": "Yukni yuk mashinasi haydovchisiga avtomatik ravishda tayinlash",
     "not_added": "qo'shilmagan"
+  },
+  "userAgreement": {
+    "title": "Foydalanuvchi kelishuvi",
+    "checkbox": "Foydalanuvchi kelishuvini qabul qilaman",
+    "back": "Orqaga",
+    "close": "Yopish",
+    "openDocument": "Hujjatni ochish",
+    "loading": "Foydalanuvchi kelishuvi yuklanmoqda...",
+    "loadFailed": "Foydalanuvchi kelishuvini yuklab bo‘lmadi.",
+    "notFound": "Hujjat topilmadi",
+    "retry": "Qayta urinish",
+    "saving": "Rozilik saqlanmoqda...",
+    "saveFailed": "Kelishuvni qabul qilishni saqlab bo‘lmadi. Qayta urinib ko‘ring.",
+    "accepted": "Foydalanuvchi kelishuvi qabul qilindi",
+    "requiredHint": "Davom etish uchun hujjatni o‘qing va foydalanuvchi kelishuvini qabul qilishingizni tasdiqlang.",
+    "accept": "Kelishuvni qabul qilish"
   }
 }

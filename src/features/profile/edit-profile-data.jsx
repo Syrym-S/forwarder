@@ -27,7 +27,7 @@ const EditProfileForm = ({ profileData, legalDocuments }) => {
     (state) => state.uploadLegalDocuments,
   );
 
-  const hasToAddRegistrationDocuments = features.registration_documents;
+  const hasToAddRegistrationDocuments = features?.registration_documents;
 
   const editProfileData = useProfileStore((state) => state.editProfileData);
   const getProfileData = useProfileStore((state) => state.getProfileData);

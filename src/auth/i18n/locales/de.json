@@ -146,5 +146,14 @@
   "Удалить файл": "Datei entfernen",
   "Загрузка языков...": "Sprachen werden geladen...",
   "Не удалось загрузить языки": "Sprachen konnten nicht geladen werden",
-  "Нет доступных языков": "Keine Sprachen verfügbar"
+  "Нет доступных языков": "Keine Sprachen verfügbar",
+  "Загрузка пользовательского соглашения...": "Nutzungsvereinbarung wird geladen...",
+  "Не удалось загрузить пользовательское соглашение.": "Die Nutzungsvereinbarung konnte nicht geladen werden.",
+  "Повторить попытку": "Erneut versuchen",
+  "Я принимаю пользовательское соглашение": "Ich akzeptiere die Nutzungsvereinbarung",
+  "Документ не найден": "Dokument nicht gefunden",
+  "Пользовательское соглашение": "Nutzungsvereinbarung",
+  "Открыть документ": "Dokument öffnen",
+  "Закрыть": "Schließen",
+  "Назад": "Zurück"
 }

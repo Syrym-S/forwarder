@@ -1,6 +1,8 @@
 import AuthHeader from "../../shared/AuthHeader";
 import { useAuthTranslation } from "../../i18n/useAuthTranslation";
 import FormButton from "../../shared/FormButton";
+import RegistrationAgreement from "../../shared/RegistrationAgreement";
+import { useRegistrationAgreement } from "../../shared/useRegistrationAgreement";
 import RegistrationLanguageSelect from "../../shared/RegistrationLanguageSelect";
 import i18n from "../../i18n";
 import {
@@ -90,6 +92,7 @@ function mapClaimInfoToForm(claimInfo) {
 
 export default function Register() {
   const { t } = useAuthTranslation();
+  const agreement = useRegistrationAgreement("forwarder");
   const [error, setErrorMessage] = useState("");
   const [isClaimLoading, setIsClaimLoading] = useState(false);
   const [isNotRegisteredOpen, setIsNotRegisteredOpen] = useState(false);
@@ -222,12 +225,17 @@ export default function Register() {
   }, [claim, reset]);
 
   const onSubmit = async (data) => {
+    if (!agreement.canSubmit) return;
+
     setErrorMessage("");
 
     console.log(data);
 
     try {
       const payload = new FormData();
+
+      payload.append("agreement_accepted", agreement.checked);
+      payload.append("agreement_version_id", agreement.version.id);
 
       payload.append("bin", data.bin);
       payload.append("company_name", data.companyName);
@@ -266,18 +274,24 @@ export default function Register() {
 
       const res = await registerRequest(payload, window?.APP_DATA?.nonce);
 
-      if (!getVerifyRegistered(res)) {
-        setSupport(getSupportContacts(res));
-        setIsNotRegisteredOpen(true);
-        return;
+      if (res.data?.error) {
+        throw new Error(res.data.error);
       }
 
-      const redirectUrl = res?.redirect_url || res?.data?.redirect_url;
+      await agreement.completeRegistration(res, () => {
+        if (!getVerifyRegistered(res)) {
+          setSupport(getSupportContacts(res));
+          setIsNotRegisteredOpen(true);
+          return;
+        }
 
-      window.location.href = getPostAuthRedirect(
-        redirectUrl,
-        isStaging ? "/staging/auth/login" : "/auth/login",
-      );
+        const redirectUrl = res?.redirect_url || res?.data?.redirect_url;
+
+        window.location.href = getPostAuthRedirect(
+          redirectUrl,
+          isStaging ? "/staging/auth/login" : "/auth/login",
+        );
+      });
     } catch (e) {
       const notVerifiedSupport = getRegistrationNotVerifiedError(e);
 
@@ -854,12 +868,17 @@ export default function Register() {
             })}
           />
 
+          <RegistrationAgreement
+            agreement={agreement}
+            disabled={isSubmitting}
+          />
+
           <FormButton
             fullWidth
             variant="contained"
             sx={{ mt: 2 }}
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || !agreement.canSubmit}
           >
             {isSubmitting ? t("Регистрация...") : t("Регистрация")}
           </FormButton>

@@ -1516,5 +1516,21 @@
     "international_lead": "Dies ist eine internationale Sendung",
     "automatically_assign_driver": "Die Sendung automatisch dem LKW-Fahrer zuweisen",
     "not_added": "Nicht hinzugefügt"
+  },
+  "userAgreement": {
+    "title": "Nutzungsvereinbarung",
+    "checkbox": "Ich akzeptiere die Nutzungsvereinbarung",
+    "back": "Zurück",
+    "close": "Schließen",
+    "openDocument": "Dokument öffnen",
+    "loading": "Nutzungsvereinbarung wird geladen...",
+    "loadFailed": "Die Nutzungsvereinbarung konnte nicht geladen werden.",
+    "notFound": "Dokument nicht gefunden",
+    "retry": "Erneut versuchen",
+    "saving": "Zustimmung wird gespeichert...",
+    "saveFailed": "Die Zustimmung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+    "accepted": "Nutzungsvereinbarung akzeptiert",
+    "requiredHint": "Lesen Sie das Dokument und bestätigen Sie die Nutzungsvereinbarung, um fortzufahren.",
+    "accept": "Vereinbarung akzeptieren"
   }
 }

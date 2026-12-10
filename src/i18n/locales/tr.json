@@ -1477,5 +1477,21 @@
     "international_lead": "Bu uluslararası bir gönderidir",
     "automatically_assign_driver": "Gönderiyi otomatik olarak kamyon sürücüsüne atayın",
     "not_added": "Eklenmedi"
+  },
+  "userAgreement": {
+    "title": "Kullanıcı sözleşmesi",
+    "checkbox": "Kullanıcı sözleşmesini kabul ediyorum",
+    "back": "Geri",
+    "close": "Kapat",
+    "openDocument": "Belgeyi aç",
+    "loading": "Kullanıcı sözleşmesi yükleniyor...",
+    "loadFailed": "Kullanıcı sözleşmesi yüklenemedi.",
+    "notFound": "Belge bulunamadı",
+    "retry": "Tekrar dene",
+    "saving": "Onay kaydediliyor...",
+    "saveFailed": "Sözleşme onayı kaydedilemedi. Tekrar deneyin.",
+    "accepted": "Kullanıcı sözleşmesi kabul edildi",
+    "requiredHint": "Devam etmek için belgeyi okuyun ve kullanıcı sözleşmesini kabul ettiğinizi onaylayın.",
+    "accept": "Sözleşmeyi kabul et"
   }
 }

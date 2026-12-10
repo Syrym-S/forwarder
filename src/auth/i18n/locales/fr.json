@@ -146,5 +146,14 @@
   "Удалить файл": "Supprimer le fichier",
   "Загрузка языков...": "Chargement des langues...",
   "Не удалось загрузить языки": "Impossible de charger les langues",
-  "Нет доступных языков": "Aucune langue disponible"
+  "Нет доступных языков": "Aucune langue disponible",
+  "Загрузка пользовательского соглашения...": "Chargement du contrat utilisateur...",
+  "Не удалось загрузить пользовательское соглашение.": "Impossible de charger le contrat utilisateur.",
+  "Повторить попытку": "Réessayer",
+  "Я принимаю пользовательское соглашение": "J’accepte le contrat utilisateur",
+  "Документ не найден": "Document introuvable",
+  "Пользовательское соглашение": "Contrat utilisateur",
+  "Открыть документ": "Ouvrir le document",
+  "Закрыть": "Fermer",
+  "Назад": "Retour"
 }

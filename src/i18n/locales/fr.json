@@ -1477,5 +1477,21 @@
     "international_lead": "Il s’agit d’un envoi international",
     "automatically_assign_driver": "Attribuer automatiquement l'envoi au chauffeur du camion",
     "not_added": "Non ajouté"
+  },
+  "userAgreement": {
+    "title": "Contrat utilisateur",
+    "checkbox": "J’accepte le contrat utilisateur",
+    "back": "Retour",
+    "close": "Fermer",
+    "openDocument": "Ouvrir le document",
+    "loading": "Chargement du contrat utilisateur...",
+    "loadFailed": "Impossible de charger le contrat utilisateur.",
+    "notFound": "Document introuvable",
+    "retry": "Réessayer",
+    "saving": "Enregistrement de l’acceptation...",
+    "saveFailed": "Impossible d’enregistrer l’acceptation du contrat. Réessayez.",
+    "accepted": "Contrat utilisateur accepté",
+    "requiredHint": "Pour continuer, lisez le document et confirmez que vous acceptez le contrat utilisateur.",
+    "accept": "Accepter le contrat"
   }
 }

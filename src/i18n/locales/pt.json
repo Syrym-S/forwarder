@@ -1477,5 +1477,21 @@
     "international_lead": "Esta é uma remessa internacional",
     "automatically_assign_driver": "Atribuir automaticamente a remessa ao caminhoneiro",
     "not_added": "Não adicionado"
+  },
+  "userAgreement": {
+    "title": "Acordo do usuário",
+    "checkbox": "Aceito o acordo do usuário",
+    "back": "Voltar",
+    "close": "Fechar",
+    "openDocument": "Abrir documento",
+    "loading": "Carregando o acordo do usuário...",
+    "loadFailed": "Não foi possível carregar o acordo do usuário.",
+    "notFound": "Documento não encontrado",
+    "retry": "Tentar novamente",
+    "saving": "Salvando a aceitação...",
+    "saveFailed": "Não foi possível salvar a aceitação do acordo. Tente novamente.",
+    "accepted": "Acordo do usuário aceito",
+    "requiredHint": "Para continuar, leia o documento e confirme que aceita o acordo do usuário.",
+    "accept": "Aceitar acordo"
   }
 }
