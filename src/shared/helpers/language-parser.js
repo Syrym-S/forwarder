@@ -1,16 +1,25 @@
+import { normalizeLanguageCode } from "./normalize-language-code.js";
+
+const languageLocales = new Map([
+  ["ru", "ru_RU"],
+  ["en", "en_EN"],
+  ["kk", "kk_KK"],
+  ["es", "es_ES"],
+  ["pt", "pt_PT"],
+  ["tr", "tr_TR"],
+  ["ar", "ar"],
+  ["zh", "zh_CN"],
+  ["uz", "uz_UZ"],
+  ["ky", "ky_KG"],
+  ["ka", "ka_GE"],
+  ["fr", "fr_FR"],
+  ["de", "de_DE"],
+  ["tg", "tg_TJ"],
+  ["ur", "ur_PK"],
+  ["uk", "uk_UA"],
+  ["be", "be_BY"],
+]);
+
 export const languageParser = (lang) => {
-  switch (lang) {
-    case "kz":
-    case "kk":
-      return "kk_KK";
-    case "ru":
-      return "ru_RU";
-    case "en":
-      return "en_EN";
-    case "by":
-    case "be":
-      return "be_BY";
-    default:
-      return "ru_RU";
-  }
+  return languageLocales.get(normalizeLanguageCode(lang)) || "ru_RU";
 };

@@ -1,4 +1,5 @@
 import axios from "axios";
+import i18n from "../i18n/index.js";
 import { languageParser } from "../shared/helpers/language-parser.js";
 
 export const isStaging = window?.APP_DATA?.mode === "staging";
@@ -19,7 +20,7 @@ export const api = axios.create({
 api.interceptors.request.use((config) => {
   config.headers.set(
     "Accept-Language",
-    languageParser(localStorage.getItem("language")),
+    languageParser(i18n.resolvedLanguage || i18n.language),
   );
   return config;
 });
