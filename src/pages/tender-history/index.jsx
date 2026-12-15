@@ -1,3 +1,4 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
 import { useTranslation } from "react-i18next";
 import PrimaryButton from "../../shared/ui/button/primary-button";
 import { useEffect, useState } from "react";
@@ -27,7 +28,7 @@ const TenderHistory = () => {
   const [view, setView] = useState(getDefaultListView);
   const { statuses, setStatuses, page, setPage } = useStatusUrlFilter(TENDER_STATUS_OPTIONS);
   const status = statuses[0];
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useCachedSearch("history-tenders-search");
 
   const navigate = useNavigate();
   const [refresh, setRefresh] = useState(0);
@@ -159,6 +160,9 @@ const TenderHistory = () => {
         />
 
         <FormInput
+          id="history-tenders-search"
+          type="search"
+          value={inputValue}
           onChange={(e) => {
             setInputValue(e.target.value);
             setPage(1);

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import AgreementInfo from "./shared/ui/agreement-modal";
 import { getContractStatusApi } from "./app/store/agreement/api";
 import UserAgreementGate from "./components/user-agreement/user-agreement-gate";
+import { searchCache } from "./shared/lib/search-cache.js";
 
 import "./i18n";
 import { useAppDataFeaturesStore } from "./app/store/app-data-features/app-data-features-store";
@@ -16,6 +17,15 @@ function App() {
   const getAppDataFeatures = useAppDataFeaturesStore(
     (state) => state.getAppDataFeatures,
   );
+  useEffect(() => {
+    const prune = () => searchCache.prune();
+    const timer = setInterval(prune, 60 * 1000);
+    window.addEventListener("focus", prune);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", prune);
+    };
+  }, []);
 
   const getContractStatus = async () => {
     try {
@@ -35,11 +45,14 @@ function App() {
     getAppDataFeatures();
   }, []);
 
-  const contractRequired = !isContractSigned && featuresMobile?.contract_signing;
+  const contractRequired =
+    !isContractSigned && featuresMobile?.contract_signing;
 
   return (
     <>
-      {contractRequired ? <AgreementInfo openModal /> : (
+      {contractRequired ? (
+        <AgreementInfo openModal />
+      ) : (
         <>
           <RouterProvider router={router} />
           <AppInitializer />

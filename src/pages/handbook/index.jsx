@@ -1,3 +1,4 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
 import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -26,7 +27,7 @@ const Handbook = () => {
   const tnvedCount = useOptionsStore((state) => state.tnvedCount);
   const isLoading = useOptionsStore((state) => state.isTNVEDLoading);
   const error = useOptionsStore((state) => state.tnvedError);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useCachedSearch("handbook-search");
   const [request, setRequest] = useState(null);
   const { query = "", page = 1 } = request ?? {};
   const pendingSearch = search.trim() !== query;
@@ -86,6 +87,8 @@ const Handbook = () => {
       >
         <Box sx={{ flex: 1, minWidth: 220 }}>
           <FormInput
+            id="handbook-search"
+            type="search"
             label={t("ui.code_or_name")}
             size="small"
             value={search}

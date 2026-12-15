@@ -1,9 +1,11 @@
 import appI18n from "../../../i18n/index.js";
+import { useCachedSearch } from "../../../shared/hooks/use-cached-search.js";
 import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useState } from "react";
 import { getTNVEDApi } from "../../../app/store/options/api";
 import { useController } from "react-hook-form";
-import { Alert, Autocomplete, Box, Button, TextField } from "@mui/material";
+import { Alert, Autocomplete, Box, Button } from "@mui/material";
+import TextField from "../../../shared/ui/input/search-history-text-field.jsx";
 
 const levels = [
   {
@@ -45,9 +47,10 @@ export default function CargoTnvedField({
 }) {
   const { t } = useTranslation();
   const [chosenPath, setChosenPath] = useState(null);
-  const [query, setQuery] = useState(null);
+  const [search, setSearch] = useCachedSearch(`lead-cargo-tnved-search-${index}`, null);
+  const [queryState, setQuery] = useState(() => search);
+  const query = search === null ? null : queryState;
   const [open, setOpen] = useState(false);
-  const [search, setSearch] = useState(null);
   const [searchResult, setSearchResult] = useState(null);
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchError, setSearchError] = useState(null);
@@ -148,6 +151,17 @@ export default function CargoTnvedField({
     field.onChange("");
   }
 
+  function changeQuery(input) {
+    const code = input.replace(/\s/g, "");
+    setQuery(input);
+    setSearch(input);
+    setChosenPath(null);
+    const found = codes.find((item) => item.code === code);
+    field.onChange(found?.code ?? "");
+    if (found) setChosenPath(found.path);
+    setOpen(true);
+  }
+
   return (
     <Box sx={{ gridColumn: "1 / -1" }}>
       {(searchError || error) && !disabled && (
@@ -169,6 +183,7 @@ export default function CargoTnvedField({
         </Alert>
       )}
       <Autocomplete
+        id={`lead-cargo-tnved-search-${index}`}
         disabled={disabled}
         open={open && !disabled}
         onOpen={() => setOpen(true)}
@@ -190,14 +205,7 @@ export default function CargoTnvedField({
         filterOptions={(items) => items}
         onInputChange={(_, input, reason) => {
           if (reason === "input") {
-            const code = input.replace(/\s/g, "");
-            setQuery(input);
-            setSearch(input);
-            setChosenPath(null);
-            const found = codes.find((item) => item.code === code);
-            field.onChange(found?.code ?? "");
-            if (found) setChosenPath(found.path);
-            setOpen(true);
+            changeQuery(input);
           } else if (reason === "clear") {
             clearSelection();
           }
@@ -236,6 +244,8 @@ export default function CargoTnvedField({
         renderInput={(params) => (
           <TextField
             {...params}
+            searchId={`lead-cargo-tnved-search-${index}`}
+            onHistorySelect={changeQuery}
             inputRef={field.ref}
             name={field.name}
             label={t("lead_form.commodity_code")}

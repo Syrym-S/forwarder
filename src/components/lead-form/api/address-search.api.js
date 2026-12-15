@@ -1,6 +1,12 @@
 import { waitForGeocodingSlot } from "./geocoding-rate-limit.js";
+import { onSearchCacheClear, SEARCH_CACHE_TTL } from "../../../shared/lib/search-cache.js";
 
 const searchCache = new Map();
+let generation = 0;
+onSearchCacheClear(() => {
+  searchCache.clear();
+  generation += 1;
+});
 
 export async function searchMapAddresses(query, { city, language = "ru", signal } = {}) {
   const address = query.trim().replace(/\s+/g, " ");
@@ -18,7 +24,10 @@ export async function searchMapAddresses(query, { city, language = "ru", signal 
   url.searchParams.set("accept-language", language === "kz" ? "kk" : language);
   const cacheKey = url.toString();
 
-  if (searchCache.has(cacheKey)) return searchCache.get(cacheKey);
+  const cached = searchCache.get(cacheKey);
+  if (cached?.expiresAt > Date.now()) return cached.value;
+  searchCache.delete(cacheKey);
+  const requestGeneration = generation;
   await waitForGeocodingSlot(signal);
   signal?.throwIfAborted();
 
@@ -45,6 +54,7 @@ export async function searchMapAddresses(query, { city, language = "ru", signal 
   });
 
   if (searchCache.size >= 50) searchCache.delete(searchCache.keys().next().value);
-  searchCache.set(cacheKey, results);
+  if (requestGeneration === generation)
+    searchCache.set(cacheKey, { value: results, expiresAt: Date.now() + SEARCH_CACHE_TTL });
   return results;
 }

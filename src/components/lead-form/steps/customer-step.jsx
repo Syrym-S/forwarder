@@ -1,3 +1,5 @@
+import { useCachedSearch } from "../../../shared/hooks/use-cached-search.js";
+import TextField from "../../../shared/ui/input/search-history-text-field.jsx";
 import { useTranslation } from "react-i18next";
 import { Controller, useWatch } from "react-hook-form";
 import {
@@ -5,13 +7,12 @@ import {
   Box,
   Chip,
   Stack,
-  TextField,
   Typography,
 } from "@mui/material";
 import { StepSection } from "../step-section";
 import { InfoBadge } from "../info-badge";
 import { useCustomerStore } from "../../../app/store/customers/customers-store";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import BusinessOutlinedIcon from "@mui/icons-material/BusinessOutlined";
 import MobileStepEmptyState from "../mobile-step-empty-state";
 
@@ -25,7 +26,7 @@ const CustomerStep = ({ control, errors, setValue }) => {
     name: "customer",
   });
 
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useCachedSearch("lead-customer-search");
 
   const customers = useCustomerStore((state) => state.customers);
   const getCustomers = useCustomerStore((state) => state.getCustomers);
@@ -60,6 +61,7 @@ const CustomerStep = ({ control, errors, setValue }) => {
         render={({ field }) => (
           <Stack spacing={2}>
             <Autocomplete
+              id="lead-customer-search"
               inputValue={inputValue}
               options={customers}
               filterOptions={(options) => options}
@@ -223,6 +225,8 @@ const CustomerStep = ({ control, errors, setValue }) => {
               renderInput={(params) => (
                 <TextField
                   {...params}
+                  searchId="lead-customer-search"
+                  onHistorySelect={setInputValue}
                   placeholder={hasCustomer(field.value) ? undefined : t("lead_form.select_customer")}
                   error={Boolean(errors.customer)}
                   helperText={errors.customer?.message}

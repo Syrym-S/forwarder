@@ -7,6 +7,7 @@ import DialogActions from "@mui/material/DialogActions";
 import Button from "@mui/material/Button";
 import { api, isStaging } from "../../app/client";
 import { unregisterPushBeforeLogout } from "../../app/store/notifications/web-push-store";
+import { searchCache } from "../../shared/lib/search-cache.js";
 
 const LogoutModal = ({ open, handleOpenModal, handleCloseProfile }) => {
   const { t } = useTranslation();
@@ -21,6 +22,10 @@ const LogoutModal = ({ open, handleOpenModal, handleCloseProfile }) => {
       await api.post("/auth/v2/logout", null, {
         headers: { "X-WP-Nonce": window.APP_DATA?.nonce || "" },
       });
+      // window.location.replace(
+      //   isStaging ? "/staging/auth/login" : "/auth/login",
+      // );
+      searchCache.clear();
       window.location.replace(
         isStaging ? "/staging/auth/login" : "/auth/login",
       );

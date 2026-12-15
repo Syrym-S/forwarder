@@ -1,3 +1,5 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
+import TextField from "../../shared/ui/input/search-history-text-field.jsx";
 import Dialog from "../../shared/ui/creation-dialog";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import TooltipIconButton from "../../shared/ui/tooltip-icon-button";
@@ -10,7 +12,6 @@ import {
   CircularProgress,
   DialogContent,
   DialogTitle,
-  TextField,
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useFactoringStore } from "../../app/store/factoring/factoring-store";
@@ -45,7 +46,7 @@ const prepareData = (data, factorDetails) => {
 
 const FactorLineForm = ({ open, setOpenForm, setSuccessModal }) => {
   const { t } = useTranslation();
-  const [inputValueFactor, setInputValueFactor] = useState("");
+  const [inputValueFactor, setInputValueFactor] = useCachedSearch("factor-line-factor-search");
   const [selectedFactor, setSelectedFactor] = useState(null);
 
   const factors = useFactoringStore((state) => state.factors);
@@ -135,6 +136,7 @@ const FactorLineForm = ({ open, setOpenForm, setSuccessModal }) => {
           control={control}
           render={({ field }) => (
             <Autocomplete
+              id="factor-line-factor-search"
               value={selectedFactor}
               disabled={isCreateLoading}
               inputValue={inputValueFactor}
@@ -156,6 +158,8 @@ const FactorLineForm = ({ open, setOpenForm, setSuccessModal }) => {
               renderInput={(params) => (
                 <TextField
                   {...params}
+                  searchId="factor-line-factor-search"
+                  onHistorySelect={setInputValueFactor}
                   label={t("ui.factor")}
                   placeholder={t("ui.factor_selection")}
                   helperText={t("ui.bin_iin_search_hint")}

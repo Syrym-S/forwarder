@@ -1,3 +1,5 @@
+import { useCachedSearch } from "../../../shared/hooks/use-cached-search.js";
+import TextField from "../../../shared/ui/input/search-history-text-field.jsx";
 import { useTranslation } from "react-i18next";
 import renderDriverOption from "../../../shared/ui/render-driver-option";
 import { Controller, useWatch } from "react-hook-form";
@@ -7,12 +9,11 @@ import {
   Box,
   Chip,
   Stack,
-  TextField,
 } from "@mui/material";
 import { StepSection } from "../step-section";
 import { InfoBadge } from "../info-badge";
 import { useDriverStore } from "../../../app/store/drivers/driver-store";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import MobileStepEmptyState from "../mobile-step-empty-state";
 
@@ -23,7 +24,7 @@ const DriverStep = ({ control, errors, setValue }) => {
     name: "driver",
   });
 
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useCachedSearch("lead-driver-search");
 
   const drivers = useDriverStore((state) => state.drivers);
   const getDrivers = useDriverStore((state) => state.getDrivers);
@@ -56,6 +57,7 @@ const DriverStep = ({ control, errors, setValue }) => {
         render={({ field }) => (
           <Stack spacing={2}>
             <Autocomplete
+              id="lead-driver-search"
               inputValue={inputValue}
               options={drivers}
               getOptionLabel={(option) => option?.fio || t("ui.unnamed")}
@@ -105,6 +107,8 @@ const DriverStep = ({ control, errors, setValue }) => {
               renderInput={(params) => (
                 <TextField
                   {...params}
+                  searchId="lead-driver-search"
+                  onHistorySelect={setInputValue}
                   placeholder={field.value ? undefined : t("ui.select_driver")}
                   error={Boolean(errors.driver)}
                   helperText={errors.driver?.message}

@@ -1,3 +1,5 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
+import { useTranslation } from "react-i18next";
 import RootLayout from "../../components/layout/root-layout";
 import ViewTabs from "../../shared/ui/view-tabs";
 import AddCustomerForm from "../../features/customer/add-customer-form";
@@ -10,14 +12,15 @@ import { useCallback, useEffect, useState } from "react";
 import { useCustomerStore } from "../../app/store/customers/customers-store";
 import { VIEWS } from "../../shared/const/leads";
 import { getDefaultListView } from "../../shared/helpers/get-default-list-view.js";
-import { useTranslation } from "react-i18next";
 
 const Customers = () => {
   const { t } = useTranslation();
 
   const [open, setOpen] = useState(false);
   const [view, setView] = useState(getDefaultListView);
-  const [inputValue, setInputValue] = useState("");
+  // const [inputValue, setInputValue] = useState("");
+  // const [view, setView] = useState(VIEWS.table);
+  const [inputValue, setInputValue] = useCachedSearch("customers-search");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
 
@@ -144,6 +147,9 @@ const Customers = () => {
         )}
 
         <FormInput
+          id="customers-search"
+          type="search"
+          value={inputValue}
           onChange={(e) => {
             setInputValue(e.target.value);
           }}

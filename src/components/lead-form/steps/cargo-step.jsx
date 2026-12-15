@@ -1,3 +1,5 @@
+import { useCachedSearch } from "../../../shared/hooks/use-cached-search.js";
+import TextField from "../../../shared/ui/input/search-history-text-field.jsx";
 import { useTranslation } from "react-i18next";
 import CargoVolumeFields from "./cargo-volume-fields";
 import CargoTnvedField from "./cargo-tnved-field";
@@ -8,9 +10,7 @@ import {
   Button,
   FormControlLabel,
   Switch,
-  TextField,
 } from "@mui/material";
-import { useState } from "react";
 import { useEffect } from "react";
 import { useOptionsStore } from "../../../app/store/options";
 import { StepSection } from "../step-section";
@@ -160,7 +160,7 @@ const CargoStepFieldsContent = ({
   const currencies = useOptionsStore((state) => state.currencies);
   const getCurrencies = useOptionsStore((state) => state.getCurrencies);
 
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useCachedSearch(`lead-cargo-type-search-${index}`);
 
   useEffect(() => {
     const value = inputValue?.trim();
@@ -215,6 +215,7 @@ const CargoStepFieldsContent = ({
         defaultValue={cargo?.type || ""}
         render={({ field, fieldState }) => (
           <Autocomplete
+            id={`lead-cargo-type-search-${index}`}
             inputValue={inputValue}
             options={cargoTypes}
             loading={isCargoTypesLoading}
@@ -236,6 +237,8 @@ const CargoStepFieldsContent = ({
             renderInput={(params) => (
               <TextField
                 {...params}
+                searchId={`lead-cargo-type-search-${index}`}
+                onHistorySelect={setInputValue}
                 label={t("lead_form.cargo_type")}
                 size="small"
                 error={!!fieldState.error}

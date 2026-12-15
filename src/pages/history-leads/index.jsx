@@ -1,3 +1,4 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
 import { useTranslation } from "react-i18next";
 import CustomSelect from "../../shared/ui/input/custom-select";
 import RootLayout from "../../components/layout/root-layout";
@@ -42,10 +43,24 @@ const filterInputStyles = {
 
 const HistoryLeads = () => {
   const { t } = useTranslation();
-  const { statuses, setStatuses, page, setPage, searchParams, setQueryFilters } = useStatusUrlFilter(HISTORY_LEAD_STATUS_OPTIONS);
-  const filterStatus = HISTORY_LEAD_STATUS_OPTIONS.find((option) => option.value === statuses[0]) ?? null;
-  const { from: dateFrom, to: dateTo, valid: isDateRangeValid } = parseDateRange(searchParams);
-  const [search, setSearch] = useState("");
+  const {
+    statuses,
+    setStatuses,
+    page,
+    setPage,
+    searchParams,
+    setQueryFilters,
+  } = useStatusUrlFilter(HISTORY_LEAD_STATUS_OPTIONS);
+  const filterStatus =
+    HISTORY_LEAD_STATUS_OPTIONS.find(
+      (option) => option.value === statuses[0],
+    ) ?? null;
+  const {
+    from: dateFrom,
+    to: dateTo,
+    valid: isDateRangeValid,
+  } = parseDateRange(searchParams);
+  const [search, setSearch] = useCachedSearch("history-leads-search");
 
   const [view, setSelectedView] = useState(getDefaultListView);
 
@@ -65,19 +80,30 @@ const HistoryLeads = () => {
   useEffect(() => {
     if (!isDateRangeValid) return;
     const value = search.trim();
-    const timer = setTimeout(() => {
-      getHistoryLeads({
-        page,
-        per_page: 10,
-        ...(filterStatus ? { status: filterStatus.value } : {}),
-        ...(value ? { [/^\d+$/.test(value) ? "num" : "q"]: value } : {}),
-        ...(dateFrom ? { date_from: dateFrom } : {}),
-        ...(dateTo ? { date_to: dateTo } : {}),
-      });
-    }, value ? 300 : 0);
+    const timer = setTimeout(
+      () => {
+        getHistoryLeads({
+          page,
+          per_page: 10,
+          ...(filterStatus ? { status: filterStatus.value } : {}),
+          ...(value ? { [/^\d+$/.test(value) ? "num" : "q"]: value } : {}),
+          ...(dateFrom ? { date_from: dateFrom } : {}),
+          ...(dateTo ? { date_to: dateTo } : {}),
+        });
+      },
+      value ? 300 : 0,
+    );
 
     return () => clearTimeout(timer);
-  }, [page, filterStatus, search, dateFrom, dateTo, isDateRangeValid, getHistoryLeads]);
+  }, [
+    page,
+    filterStatus,
+    search,
+    dateFrom,
+    dateTo,
+    isDateRangeValid,
+    getHistoryLeads,
+  ]);
 
   useEffect(() => {
     clearCurrentLead();
@@ -176,7 +202,9 @@ const HistoryLeads = () => {
             size="small"
             id="history-leads-date-from"
             error={!isDateRangeValid}
-            helperText={!isDateRangeValid ? t("dashboard.enter_valid_period") : undefined}
+            helperText={
+              !isDateRangeValid ? t("dashboard.enter_valid_period") : undefined
+            }
             label={t("ui.date_from")}
             type="date"
             value={dateFrom}
@@ -190,7 +218,9 @@ const HistoryLeads = () => {
             size="small"
             id="history-leads-date-to"
             error={!isDateRangeValid}
-            helperText={!isDateRangeValid ? t("dashboard.enter_valid_period") : undefined}
+            helperText={
+              !isDateRangeValid ? t("dashboard.enter_valid_period") : undefined
+            }
             label={t("ui.date_to")}
             type="date"
             value={dateTo}

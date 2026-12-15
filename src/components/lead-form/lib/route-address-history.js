@@ -1,14 +1,20 @@
-export const ROUTE_ADDRESS_HISTORY_KEY = "forwarder.route-address-history.v1";
+import { searchCache, SEARCH_CACHE_PREFIX, SEARCH_CACHE_TTL } from "../../../shared/lib/search-cache.js";
+
+const SEARCH_ID = "route-address-history";
+export const ROUTE_ADDRESS_HISTORY_KEY = `${SEARCH_CACHE_PREFIX}query.${SEARCH_ID}`;
 export const ROUTE_ADDRESS_HISTORY_EVENT = "forwarder:route-address-history";
-export const ROUTE_ADDRESS_HISTORY_TTL = 10 * 60 * 1000;
+export const ROUTE_ADDRESS_HISTORY_TTL = SEARCH_CACHE_TTL;
 const HISTORY_LIMIT = 10;
 
 function getStorage() {
-  try {
-    return globalThis.localStorage;
-  } catch {
-    return null;
-  }
+  // Keep the injectable Storage interface used by address-history consumers.
+  return {
+    getItem: () => JSON.stringify(searchCache.read(SEARCH_ID)?.value || []),
+    setItem: (_, value) => {
+      if (!searchCache.write(SEARCH_ID, JSON.parse(value))) throw new Error("Search cache unavailable");
+    },
+    removeItem: () => searchCache.write(SEARCH_ID, null),
+  };
 }
 
 export function getRouteAddressKey(location) {

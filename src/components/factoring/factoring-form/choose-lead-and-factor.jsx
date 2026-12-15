@@ -1,14 +1,15 @@
+import { useCachedSearch } from "../../../shared/hooks/use-cached-search.js";
+import TextField from "../../../shared/ui/input/search-history-text-field.jsx";
 import { useTranslation } from "react-i18next";
 import CustomSelect from "../../../shared/ui/input/custom-select";
 import { CURRENCY_OPTIONS } from "../../../shared/const/currencies";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useFactoringStore } from "../../../app/store/factoring/factoring-store";
 import { useLeadsStore } from "../../../app/store/leads/leads-store";
 import {
   Autocomplete,
   Box,
   CircularProgress,
-  TextField,
 } from "@mui/material";
 import { Controller } from "react-hook-form";
 import RenderLeadOptions from "../../tenders/render-lead-options";
@@ -23,8 +24,8 @@ const ChooseLeadAndFactor = ({
   setValue,
 }) => {
   const { t } = useTranslation();
-  const [inputValueLead, setInputValueLead] = useState("");
-  const [inputValueFactor, setInputValueFactor] = useState("");
+  const [inputValueLead, setInputValueLead] = useCachedSearch("factoring-lead-search");
+  const [inputValueFactor, setInputValueFactor] = useCachedSearch("factoring-factor-search");
 
   const isLeadLoading = useLeadsStore((state) => state.isLoading);
   const isFactorsLoading = useFactoringStore((state) => state.isFactorsLoading);
@@ -71,6 +72,7 @@ const ChooseLeadAndFactor = ({
           }}
           render={({ field, fieldState }) => (
             <Autocomplete
+              id="factoring-lead-search"
               value={selectedLead}
               inputValue={inputValueLead}
               loading={isSearchLoading}
@@ -114,6 +116,8 @@ const ChooseLeadAndFactor = ({
                 <TextField
                   {...params}
                   label={t("ui.lead")}
+                  searchId="factoring-lead-search"
+                  onHistorySelect={setInputValueLead}
                   placeholder={t("ui.select_lead")}
                   error={!!fieldState.error}
                   helperText={
@@ -144,6 +148,7 @@ const ChooseLeadAndFactor = ({
           }}
           render={({ field, fieldState }) => (
             <Autocomplete
+              id="factoring-factor-search"
               value={selectedFactor}
               inputValue={inputValueFactor}
               loading={isFactorsLoading}
@@ -170,6 +175,8 @@ const ChooseLeadAndFactor = ({
                 <TextField
                   {...params}
                   label={t("ui.factor")}
+                  searchId="factoring-factor-search"
+                  onHistorySelect={setInputValueFactor}
                   placeholder={t("ui.factor_selection")}
                   error={!!fieldState.error}
                   helperText={
