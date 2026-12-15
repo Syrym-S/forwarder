@@ -4,7 +4,6 @@ import { AppInitializer } from "./app/router/app-init";
 import { useEffect, useState } from "react";
 import AgreementInfo from "./shared/ui/agreement-modal";
 import { getContractStatusApi } from "./app/store/agreement/api";
-import UserAgreementGate from "./components/user-agreement/user-agreement-gate";
 import { searchCache } from "./shared/lib/search-cache.js";
 
 import "./i18n";
@@ -45,20 +44,13 @@ function App() {
     getAppDataFeatures();
   }, []);
 
-  const contractRequired =
-    !isContractSigned && featuresMobile?.contract_signing;
+  if (!isContractSigned && featuresMobile?.contract_signing)
+    return <AgreementInfo openModal={!isContractSigned} />;
 
   return (
     <>
-      {contractRequired ? (
-        <AgreementInfo openModal />
-      ) : (
-        <>
-          <RouterProvider router={router} />
-          <AppInitializer />
-        </>
-      )}
-      <UserAgreementGate />
+      <RouterProvider router={router} />
+      <AppInitializer />
     </>
   );
 }

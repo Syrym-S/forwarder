@@ -6,8 +6,6 @@ import PageLoader from "../../shared/ui/loaders/page-loader";
 import { useEffect } from "react";
 import { Box, Container, Paper, Stack, Typography } from "@mui/material";
 import { useProfileStore } from "../../app/store/profile/profile-store";
-import UserAgreementCard from "../../components/profile/user-agreement-card";
-import { getProfileUserAgreement } from "../../services/user-agreement.js";
 
 const Profile = () => {
   const { t } = useTranslation();
@@ -51,8 +49,6 @@ const Profile = () => {
 
               <Typography color="text.secondary" fontSize={14}>{t("ui.company_and_contact_details")}</Typography>
             </Box>
-
-            <UserAgreementCard agreement={getProfileUserAgreement(profileData)} />
 
             <EditProfileForm
               profileData={profileData}
