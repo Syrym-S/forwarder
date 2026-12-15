@@ -1,3 +1,4 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
 import { useTranslation } from "react-i18next";
 import FormInput from "../../shared/ui/input/form-input";
 import PrimaryButton from "../../shared/ui/button/primary-button";
@@ -29,7 +30,7 @@ const TenderApplications = () => {
     TENDER_STATUS_OPTIONS,
   );
   const status = statuses[0];
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useCachedSearch("customer-tenders-search");
 
   const navigate = useNavigate();
   const [refresh, setRefresh] = useState(0);
@@ -178,6 +179,9 @@ const TenderApplications = () => {
         />
 
         <FormInput
+          id="customer-tenders-search"
+          type="search"
+          value={inputValue}
           onChange={(e) => {
             setInputValue(e.target.value);
             setPage(1);

@@ -1,12 +1,14 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
 import { useEffect, useRef, useState } from "react";
-import { Box, Button, Stack, TextField } from "@mui/material";
+import { Box, Button, Stack } from "@mui/material";
+import TextField from "../../shared/ui/input/search-history-text-field.jsx";
 import { useTranslation } from "react-i18next";
 import CustomSelect from "../../shared/ui/input/custom-select";
 import { searchMapAddresses } from "./api/address-search.api";
 
 export default function MapAddressSearch({ city, onSelect }) {
   const { t, i18n } = useTranslation();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useCachedSearch("lead-map-address-query");
   const [results, setResults] = useState([]);
   const [selectedId, setSelectedId] = useState("");
   const [loading, setLoading] = useState(false);
@@ -58,6 +60,7 @@ export default function MapAddressSearch({ city, onSelect }) {
       <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
         <TextField
           id="lead-map-address-query"
+          searchId="lead-map-address-query"
           fullWidth
           size="small"
           label={t("lead_form.map_address")}

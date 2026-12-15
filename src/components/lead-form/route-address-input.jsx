@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { searchRouteAddresses } from "./api/route-address-search.api";
 import { getRouteAddressOptions } from "./lib/route-address-history.js";
 import { useRouteAddressHistory } from "./use-route-address-history.js";
+import { searchCache } from "../../shared/lib/search-cache.js";
 
 const emptySuggestions = {
   query: "",
@@ -47,6 +48,10 @@ function AddressInput({
       })
         .then((options) => {
           if (!controller.signal.aborted) {
+            searchCache.remember(
+              `lead-route-search-${field.name}`,
+              request.query,
+            );
             setSuggestions({
               query: request.query,
               options,
@@ -70,7 +75,7 @@ function AddressInput({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [request, value, lat, lon, language, disabled]);
+  }, [request, value, lat, lon, language, disabled, field.name]);
 
   const current = suggestions.query === value ? suggestions : emptySuggestions;
   const options = getRouteAddressOptions(history, current.options, value);
@@ -86,8 +91,18 @@ function AddressInput({
           : "addressAutocomplete.hint",
     );
 
+  function changeQuery(text) {
+    field.onChange(text);
+    searchCache.write(`lead-route-search-${field.name}`, text);
+    onEdit();
+    const shouldSearch = text.trim().length >= 3;
+    setRequest(shouldSearch ? { query: text } : null);
+    setSuggestions({ ...emptySuggestions, query: text, loading: shouldSearch });
+  }
+
   return (
     <Autocomplete
+      id={`lead-route-search-${field.name}`}
       freeSolo
       fullWidth
       autoHighlight
@@ -138,15 +153,7 @@ function AddressInput({
       }}
       onInputChange={(_, text, reason) => {
         if (reason !== "input" && reason !== "clear") return;
-        field.onChange(text);
-        onEdit();
-        const shouldSearch = text.trim().length >= 3;
-        setRequest(shouldSearch ? { query: text } : null);
-        setSuggestions({
-          ...emptySuggestions,
-          query: text,
-          loading: shouldSearch,
-        });
+        changeQuery(text);
       }}
       onChange={(_, address) => {
         if (!address || typeof address === "string") return;
@@ -159,6 +166,8 @@ function AddressInput({
       renderInput={(params) => (
         <FormInput
           {...params}
+          searchId={`lead-route-search-${field.name}`}
+          onHistorySelect={changeQuery}
           name={field.name}
           inputRef={field.ref}
           onBlur={field.onBlur}

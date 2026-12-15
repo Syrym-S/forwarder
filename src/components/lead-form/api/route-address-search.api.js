@@ -1,6 +1,12 @@
 import { waitForGeocodingSlot } from "./geocoding-rate-limit.js";
+import { onSearchCacheClear, SEARCH_CACHE_TTL } from "../../../shared/lib/search-cache.js";
 
 const cache = new Map();
+let generation = 0;
+onSearchCacheClear(() => {
+  cache.clear();
+  generation += 1;
+});
 const defaultEndpoint = "https://photon.komoot.io/api/";
 
 export function normalizeRouteAddress(feature) {
@@ -96,7 +102,10 @@ export async function searchRouteAddresses(
     url.searchParams.set("lon", center[1]);
   }
   const key = url.href;
-  if (cache.has(key)) return cache.get(key);
+  const cached = cache.get(key);
+  if (cached?.expiresAt > Date.now()) return cached.value;
+  cache.delete(key);
+  const requestGeneration = generation;
 
   await waitForGeocodingSlot(signal);
   signal?.throwIfAborted();
@@ -111,6 +120,7 @@ export async function searchRouteAddresses(
     ...new Map(addresses.map((address) => [address.id, address])).values(),
   ];
   if (cache.size >= 100) cache.delete(cache.keys().next().value);
-  cache.set(key, results);
+  if (requestGeneration === generation)
+    cache.set(key, { value: results, expiresAt: Date.now() + SEARCH_CACHE_TTL });
   return results;
 }

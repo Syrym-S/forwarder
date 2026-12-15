@@ -1,5 +1,6 @@
+import { useCachedSearch } from "../../../shared/hooks/use-cached-search.js";
 import { useTranslation } from "react-i18next";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import dayjs from "dayjs";
 import { Controller, useWatch } from "react-hook-form";
 import { Autocomplete, Box } from "@mui/material";
@@ -20,7 +21,7 @@ const ChooseLeadStep = ({ control, setValue, isEdit }) => {
     (state) => state.leadsWithoutDriver,
   );
 
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useCachedSearch("tender-lead-search");
 
   // Дата и время публикации
   const publicDate = useWatch({
@@ -107,6 +108,10 @@ const ChooseLeadStep = ({ control, setValue, isEdit }) => {
         }}
         render={({ field, fieldState }) => (
           <Autocomplete
+            id="tender-lead-search"
+            inputValue={inputValue || (field.value
+              ? `${field.value?.from_location?.address || field.value?.from || t("ui.address_not_specified")} - ${field.value?.to_location?.address || field.value?.to || t("ui.address_not_specified")}`
+              : "")}
             slotProps={{
               paper: {
                 sx: {
@@ -146,6 +151,8 @@ const ChooseLeadStep = ({ control, setValue, isEdit }) => {
             renderInput={(params) => (
               <FormInput
                 {...params}
+                searchId="tender-lead-search"
+                onHistorySelect={setInputValue}
                 label={t("ui.lead")}
                 placeholder={t("ui.select_lead")}
                 error={!!fieldState.error}

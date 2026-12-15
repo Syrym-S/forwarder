@@ -4,11 +4,22 @@ import { AppInitializer } from "./app/router/app-init";
 import { useEffect, useState } from "react";
 import AgreementInfo from "./shared/ui/agreement-modal";
 import { getContractStatusApi } from "./app/store/agreement/api";
+import { searchCache } from "./shared/lib/search-cache.js";
 
 import "./i18n";
 
 function App() {
   const [isContractSigned, setIsContractSigned] = useState(false);
+
+  useEffect(() => {
+    const prune = () => searchCache.prune();
+    const timer = setInterval(prune, 60 * 1000);
+    window.addEventListener("focus", prune);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", prune);
+    };
+  }, []);
 
   const getContractStatus = async () => {
     try {

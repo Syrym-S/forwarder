@@ -1,3 +1,4 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
 import { useTranslation } from "react-i18next";
 import CustomSelect from "../../shared/ui/input/custom-select";
 import RootLayout from "../../components/layout/root-layout";
@@ -59,7 +60,7 @@ const HistoryLeads = () => {
     to: dateTo,
     valid: isDateRangeValid,
   } = parseDateRange(searchParams);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useCachedSearch("history-leads-search");
 
   // const [page, setPage] = useState(1);
   const [view, setSelectedView] = useState(VIEWS.table);

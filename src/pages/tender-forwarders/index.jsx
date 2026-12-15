@@ -1,3 +1,4 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
 import { useTranslation } from "react-i18next";
 import RootLayout from "../../components/layout/root-layout";
 import TenderForm from "../../features/tenders/tender-form";
@@ -34,7 +35,7 @@ const TenderForwarders = () => {
     TENDER_STATUS_OPTIONS,
   );
   const status = statuses[0];
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useCachedSearch("forwarder-tenders-search");
 
   const tenders = useTendersStore((state) => state.tenders);
   const getTenders = useTendersStore((state) => state.getTenders);
@@ -150,6 +151,9 @@ const TenderForwarders = () => {
           />
 
           <FormInput
+            id="forwarder-tenders-search"
+            type="search"
+            value={inputValue}
             onChange={(e) => {
               setInputValue(e.target.value);
               setPage(1);

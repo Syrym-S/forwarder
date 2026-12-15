@@ -1,3 +1,4 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
 import FormInput from "../../shared/ui/input/form-input";
 import RootLayout from "../../components/layout/root-layout";
 import AddLeadForm from "../../features/leads/add-lead-form";
@@ -31,7 +32,7 @@ const ActiveLeads = () => {
   const { statuses: selectedStatuses, setStatuses: setSelectedStatuses, page, setPage } = useStatusUrlFilter(
     STATUS_OPTIONS, { multiple: true, exclusiveValue: DRAFT_OPTION.value },
   );
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useCachedSearch("active-leads-search");
   const [openForm, setOpenForm] = useState(false);
   const [view, setSelectedView] = useState(VIEWS.table);
 

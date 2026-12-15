@@ -1,10 +1,11 @@
-import { TextField } from "@mui/material";
+import SearchHistoryTextField from "./search-history-text-field.jsx";
 
 const FormInput = ({ field, slotProps, sx, ...props }) => {
   return (
-    <TextField
+    <SearchHistoryTextField
       {...field}
       {...props}
+      searchId={props.searchId || (props.type === "search" ? props.id : undefined)}
       slotProps={{
         ...slotProps,
         inputLabel: {

@@ -1,3 +1,4 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
 import { useTranslation } from "react-i18next";
 import RootLayout from "../../components/layout/root-layout";
 import ViewTabs from "../../shared/ui/view-tabs";
@@ -13,7 +14,7 @@ const Drivers = () => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [view, setView] = useState(VIEWS.table);
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useCachedSearch("drivers-search");
   const [query, setQuery] = useState("");
   const [savedData, setSavedData] = useState(null);
 
@@ -87,6 +88,9 @@ const Drivers = () => {
         />
 
         <FormInput
+          id="drivers-search"
+          type="search"
+          value={inputValue}
           onChange={(e) => {
             setInputValue(e.target.value);
           }}

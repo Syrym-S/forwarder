@@ -1,7 +1,8 @@
+import { useCachedSearch } from "../../shared/hooks/use-cached-search.js";
 import FormInput from "../../shared/ui/input/form-input";
 import InfoItem from "../../shared/ui/info-item";
 import RenderLeadOptions from "../tenders/render-lead-options";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Autocomplete,
@@ -15,7 +16,7 @@ import { moneySpacingFormat } from "../../shared/helpers/money-spacing";
 
 const ChooseExistingLeadStep = ({ lead, onChange, disabled = false }) => {
   const { t } = useTranslation();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useCachedSearch("advertisement-lead-search");
   const leads = useAdvertisementsStore((state) => state.leads);
   const searchQuery = useAdvertisementsStore((state) => state.searchQuery);
   const isSearchLoading = useAdvertisementsStore((state) => state.isSearchLoading);
@@ -52,6 +53,8 @@ const ChooseExistingLeadStep = ({ lead, onChange, disabled = false }) => {
   return (
     <Stack spacing={2.5}>
       <Autocomplete
+        id="advertisement-lead-search"
+        inputValue={query || (lead ? getLeadLabel(lead) : "")}
         value={lead}
         clearOnBlur={false}
         disabled={disabled}
@@ -69,10 +72,12 @@ const ChooseExistingLeadStep = ({ lead, onChange, disabled = false }) => {
             : t("ui.enter_two_characters")
         }
         onInputChange={(_, value, reason) => {
-          if (reason === "blur") return;
-          setQuery(reason === "input" ? value.trim() : "");
+          if (reason === "input" || reason === "clear") setQuery(value);
         }}
-        onChange={(_, value) => onChange(value)}
+        onChange={(_, value) => {
+          setQuery("");
+          onChange(value);
+        }}
         slotProps={{
           paper: {
             sx: {
@@ -87,6 +92,8 @@ const ChooseExistingLeadStep = ({ lead, onChange, disabled = false }) => {
         renderInput={(params) => (
           <FormInput
             {...params}
+            searchId="advertisement-lead-search"
+            onHistorySelect={setQuery}
             label={t("ui.lead")}
             placeholder={t("advertisements.search_lead_hint")}
             error={hasSearchError}
