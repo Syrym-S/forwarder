@@ -8,8 +8,9 @@ import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
+import ParticipantAgreements from "../../components/agreements/participant-agreements";
 
-export default function renderDriverOption({ key, ...props }, option) {
+export default function renderDriverOption({ key, ...props }, option, _state, agreements = []) {
   const name = option.fio?.trim() || appI18n.t("ui.unnamed");
   const initials = option.fio?.trim()
     .split(/\s+/)
@@ -193,6 +194,7 @@ export default function renderDriverOption({ key, ...props }, option) {
             ))}
           </Box>
         )}
+        <ParticipantAgreements agreements={agreements} account={option} />
       </Box>
     </Box>
   );

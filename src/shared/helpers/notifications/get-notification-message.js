@@ -1,4 +1,5 @@
 const messageVariants = {
+  "lead.black_list": ["rejected"],
   "shipping.loading_started": ["confirmation"],
   "shipping.finished": ["acts_signed"],
   "factor.line_approved": ["limit_approved"],
@@ -54,7 +55,11 @@ function getNotificationText(notification, i18n, field) {
 
   const variants = messageVariants[type] || [];
   const messageKeys = [type, ...variants.map((variant) => `${type}_${variant}`)];
-  const languages = new Set([i18n.resolvedLanguage, "ru", "en", "kk"]);
+  const languages = new Set([
+    i18n.resolvedLanguage,
+    "ru", "en", "kk",
+    ...Object.keys(i18n.options?.resources || {}),
+  ]);
   let baseTemplate;
 
   // Recover substituted values and distinguish messages that share one type.
@@ -75,11 +80,13 @@ function getNotificationText(notification, i18n, field) {
   }
 
   // An unrecognised variant must not change the meaning of a notification.
-  if (variants.length && message) return message;
+  if (variants.length && original) return message;
 
   const values = {
     num: notification?.num ?? notification?.params?.num,
     name: notification?.name ?? notification?.params?.name,
+    old_status: notification?.old_status ?? notification?.params?.old_status,
+    new_status: notification?.new_status ?? notification?.params?.new_status,
   };
   // Entity IDs in type are not the displayed lead number; never invent it.
   const requiredValues = [...String(baseTemplate || "").matchAll(/\{\{(\w+)\}\}/g)];

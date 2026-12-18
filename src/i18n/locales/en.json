@@ -1,4 +1,94 @@
 {
+  "agreements": {
+    "signature_with_eds": "Sign with a digital signature",
+    "sign": "Sign",
+    "status_signed": "Signed",
+    "status_awaiting_signature": "Awaiting signature",
+    "signature_create_hint": "After uploading, both parties, including the owner, must sign the agreement digitally.",
+    "signature_edit_hint": "Replace the PDF or resend the current document. Signatures will be reset and both parties must sign again.",
+    "signature_unavailable": "The signing link is currently unavailable. Refresh the status or try again later.",
+    "signature_one_counterparty": "Select one counterparty for digital signing.",
+    "signature_success_update": "Changes saved. Both parties must sign the agreement again.",
+    "sign_immediately": "Sign the document immediately",
+    "heading": "Agreements",
+    "description": "Documents, participants and agreement confirmations",
+    "document_title": "Agreement",
+    "new_title": "New agreement",
+    "upload": "Upload",
+    "download": "Download",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "participants": "Participants",
+    "participant": "Participant",
+    "uploaded_at": "Uploaded",
+    "closed_at": "Closed",
+    "left_at": "Withdrawal date",
+    "you": "You",
+    "owner": "Owner",
+    "you_owner": "You · owner",
+    "individual": "Individual",
+    "company": "Company",
+    "role_forwarder": "Forwarder",
+    "role_customer": "Customer",
+    "role_shipper": "Carrier",
+    "role_driver": "Driver",
+    "status_pending": "Awaiting confirmation",
+    "status_active": "Active",
+    "status_accepted": "Accepted",
+    "status_denied": "Declined",
+    "status_inactive": "Closed",
+    "status_withdrawn": "Withdrew",
+    "choose_participants": "Select participants",
+    "search_counterparty": "Name or business ID",
+    "no_counterparties": "No available participants. Try searching by name or business ID.",
+    "counterparties_error": "Unable to load participants",
+    "choose_file": "Choose PDF",
+    "validating_file": "Checking file…",
+    "file_hint": "PDF only. Maximum file size: 30 MB.",
+    "mb": "MB",
+    "file_required": "Choose the agreement PDF",
+    "file_format": "Only PDF documents are allowed",
+    "file_size": "The file must not exceed 30 MB",
+    "file_empty": "The selected file is empty",
+    "file_read_error": "Unable to read the file. Select it again.",
+    "participants_required": "Select at least one participant",
+    "create_hint": "Uploading sends the agreement to the participants and confirms it on your behalf.",
+    "accept": "Accept",
+    "deny": "Decline",
+    "edit": "Edit",
+    "save_changes": "Save changes",
+    "cancel_edit": "Discard changes",
+    "edit_hint": "Choose a new agreement PDF. Participants will need to confirm the document again after you save.",
+    "success_update": "Changes saved. The agreement was sent for confirmation.",
+    "resend": "Resend",
+    "resend_hint": "Replace the PDF or resend the current document. Participant responses will be reset.",
+    "leave": "Leave agreement",
+    "leave_hint": "Leaving closes the agreement for all participants. Continue?",
+    "leave_confirm": "Leave",
+    "cancel": "Cancel",
+    "cancel_agreement_hint": "The agreement will be cancelled for all participants. Continue?",
+    "cancel_agreement_confirm": "Cancel agreement",
+    "success_cancel": "Agreement cancelled.",
+    "success_accept": "Agreement accepted",
+    "success_deny": "Agreement declined",
+    "success_resend": "Agreement resent",
+    "success_leave": "You left the agreement. It is now closed.",
+    "action_error": "Unable to complete the action. Try again.",
+    "details_error": "Unable to load agreement",
+    "list_error": "Unable to load agreements",
+    "empty": "No agreements yet. Upload a document to add one.",
+    "loading_contracts": "Loading agreements…",
+    "lookup_error": "Unable to check participant agreements",
+    "confirmed_contract": "Active agreement accepted by you",
+    "preview": "Agreement preview",
+    "loading_pdf": "Loading document…",
+    "preview_error": "Unable to load agreement PDF",
+    "preview_empty": "Choose a PDF to preview it",
+    "preview_fallback": "This device cannot display PDFs here. Open or download the document.",
+    "open_pdf": "Open PDF",
+    "unsent_preview": "Preview of the updated PDF. Save changes to update the agreement.",
+    "close_hint": "Double-click the backdrop to close"
+  },
   "advertisements": {
     "heading": "Listings",
     "description": "Find shipments from customers and post listings for drivers",
@@ -27,6 +117,13 @@
     "information": "Listing information"
   },
   "settings": {
+    "mail_title": "Email notifications",
+    "mail_enabled": "Receive email notifications",
+    "mail_categories": "Notification categories",
+    "mail_category_agreement": "Agreements",
+    "mail_category_lead": "Shipments",
+    "mail_category_factor": "Factoring",
+    "mail_save_failed": "Could not save email notification settings. Please try again.",
     "advertisement_push_label": "Notifications for listings",
     "advertisement_push_description": "Receive notifications about listings.",
     "advertisement_push_save_failed": "Could not save the listing notification setting. Please try again.",
@@ -74,6 +171,58 @@
     }
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "New agreement",
+      "message": "Customer {{name}} sent you an agreement"
+    },
+    "agreement.accepted": {
+      "theme": "Agreement confirmed",
+      "message": "Customer {{name}} confirmed the agreement"
+    },
+    "agreement.denied": {
+      "theme": "Agreement declined",
+      "message": "Customer {{name}} declined the agreement"
+    },
+    "agreement.resent": {
+      "theme": "Agreement resent",
+      "message": "Customer {{name}} resent the agreement"
+    },
+    "lead.advertisement_created": {
+      "theme": "New listing",
+      "message": "A new listing for the trip has been published."
+    },
+    "lead.black_list": {
+      "theme": "Driver blacklist",
+      "message": "Driver {{name}} was added to the blacklist."
+    },
+    "lead.black_list_rejected": {
+      "theme": "Driver blacklist",
+      "message": "The request to blacklist driver {{name}} was rejected."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "Trip status changed",
+      "message": "The administrator changed the trip status: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "Tender status changed",
+      "message": "The administrator changed the tender status: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "Factoring status changed",
+      "message": "The administrator changed the factoring status: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "Loading started",
+      "message": "The driver started loading. Please confirm it."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "Trip completed",
+      "message": "The completion certificates for trip No. {{num}} have been signed. The trip is completed."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "Limit application approved",
+      "message": "The factor approved the limit application"
+    },
     "today": "Today",
     "yesterday": "Yesterday",
     "lead.created_by_customer": {
@@ -101,7 +250,7 @@
       "message": "The scheduled end time for work at the route stop has been reached."
     },
     "shipping.loading_started": {
-      "theme": "Loading started",
+      "theme": "Trip started.",
       "message": "The driver started loading."
     },
     "shipping.unloading_started": {

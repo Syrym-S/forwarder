@@ -35,6 +35,58 @@
     "language_save_failed": "O idioma foi salvo neste dispositivo, mas não foi possível salvá-lo no seu perfil. Tente novamente."
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "Novo contrato",
+      "message": "O cliente {{name}} enviou um contrato para você"
+    },
+    "agreement.accepted": {
+      "theme": "Contrato confirmado",
+      "message": "O cliente {{name}} confirmou o contrato"
+    },
+    "agreement.denied": {
+      "theme": "Contrato recusado",
+      "message": "O cliente {{name}} recusou o contrato"
+    },
+    "agreement.resent": {
+      "theme": "Contrato reenviado",
+      "message": "O cliente {{name}} reenviou o contrato"
+    },
+    "lead.advertisement_created": {
+      "theme": "Novo anúncio",
+      "message": "Um novo anúncio para a viagem foi publicado."
+    },
+    "lead.black_list": {
+      "theme": "Lista negra de motoristas",
+      "message": "O motorista {{name}} foi adicionado à lista negra."
+    },
+    "lead.black_list_rejected": {
+      "theme": "Lista negra de motoristas",
+      "message": "A solicitação para adicionar o motorista {{name}} à lista negra foi rejeitada."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "Status da viagem alterado",
+      "message": "O administrador alterou o status da viagem: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "Status da licitação alterado",
+      "message": "O administrador alterou o status da licitação: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "Status do factoring alterado",
+      "message": "O administrador alterou o status do factoring: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "Carregamento iniciado",
+      "message": "O motorista iniciou o carregamento. Confirme o carregamento."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "Remessa concluída",
+      "message": "Os termos de conclusão dos serviços da viagem nº {{num}} foram assinados. A viagem foi concluída."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "Solicitação de limite aprovada",
+      "message": "O fator aprovou a solicitação de limite"
+    },
     "today": "Hoje",
     "yesterday": "Ontem",
     "lead.created_by_customer": {
@@ -62,7 +114,7 @@
       "message": "O horário de término programado para o trabalho na parada da rota foi atingido."
     },
     "shipping.loading_started": {
-      "theme": "Envio iniciado.",
+      "theme": "Viagem iniciada.",
       "message": "O motorista do caminhão começou a carregar."
     },
     "shipping.unloading_started": {

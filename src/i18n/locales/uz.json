@@ -35,6 +35,58 @@
     "language_save_failed": "Til ushbu qurilmada saqlandi, ammo profilingizda saqlanmadi. Qayta urinib ko‘ring."
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "Yangi shartnoma",
+      "message": "Buyurtmachi {{name}} sizga shartnoma yubordi"
+    },
+    "agreement.accepted": {
+      "theme": "Shartnoma tasdiqlandi",
+      "message": "Buyurtmachi {{name}} shartnomani tasdiqladi"
+    },
+    "agreement.denied": {
+      "theme": "Shartnoma rad etildi",
+      "message": "Buyurtmachi {{name}} shartnomani rad etdi"
+    },
+    "agreement.resent": {
+      "theme": "Shartnoma qayta yuborildi",
+      "message": "Buyurtmachi {{name}} shartnomani qayta yubordi"
+    },
+    "lead.advertisement_created": {
+      "theme": "Yangi e’lon",
+      "message": "Reys bo‘yicha yangi e’lon chop etildi."
+    },
+    "lead.black_list": {
+      "theme": "Haydovchilar qora ro‘yxati",
+      "message": "Haydovchi {{name}} qora ro‘yxatga qo‘shildi."
+    },
+    "lead.black_list_rejected": {
+      "theme": "Haydovchilar qora ro‘yxati",
+      "message": "Haydovchi {{name}}ni qora ro‘yxatga qo‘shish arizasi rad etildi."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "Reys holati o‘zgartirildi",
+      "message": "Administrator reys holatini o‘zgartirdi: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "Tender holati o‘zgartirildi",
+      "message": "Administrator tender holatini o‘zgartirdi: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "Faktoring holati o‘zgartirildi",
+      "message": "Administrator faktoring holatini o‘zgartirdi: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "Yuklash boshlandi",
+      "message": "Haydovchi yuklashni boshladi. Uni tasdiqlang."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "Yetkazib berish tugallandi",
+      "message": "{{num}}-sonli reys bo‘yicha bajarilgan ishlar dalolatnomalari imzolandi. Reys yakunlandi."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "Limit arizasi ma’qullandi",
+      "message": "Faktor limit arizasini ma’qulladi"
+    },
     "today": "Bugun",
     "yesterday": "Kecha",
     "lead.created_by_customer": {
@@ -62,7 +114,7 @@
       "message": "Marshrut bekatidagi ishning rejalashtirilgan tugash vaqti yetdi."
     },
     "shipping.loading_started": {
-      "theme": "Yuk tashish boshlandi.",
+      "theme": "Reys boshlandi.",
       "message": "Yuk mashinasi haydovchisi yuklay boshladi."
     },
     "shipping.unloading_started": {

@@ -3,12 +3,10 @@ import renderDriverOption from "../../shared/ui/render-driver-option";
 import {
   Autocomplete,
   Box,
-  Button,
   Dialog,
   DialogContent,
   DialogTitle,
   Stack,
-  TextField,
   Typography,
 } from "@mui/material";
 import Section from "./tender-section";
@@ -20,9 +18,14 @@ import ParticipantCard from "./participant-card";
 import { useDriverStore } from "../../app/store/drivers/driver-store";
 import { STATUS } from "../../shared/const/tenders";
 import ConfirmModal from "../../shared/ui/confirm-modal";
+import PrimaryButton from "../../shared/ui/button/primary-button";
+import FormInput from "../../shared/ui/input/form-input";
+import { useAgreements } from "../../shared/hooks/use-agreements";
+import ParticipantAgreements, { AgreementsLookupStatus } from "../agreements/participant-agreements";
 
 const TenderParticipants = ({ tender }) => {
   const { t } = useTranslation();
+  const agreementCatalog = useAgreements();
   const [openConfirm, setOpenConfirm] = useState(false);
   const [selectedDriver, setSelectedDriver] = useState(null);
   const [showParticipantField, setShowParticipantField] = useState(false);
@@ -76,7 +79,7 @@ const TenderParticipants = ({ tender }) => {
 
   useEffect(() => {
     getDrivers();
-  }, []);
+  }, [getDrivers]);
 
   return (
     <Section
@@ -93,7 +96,7 @@ const TenderParticipants = ({ tender }) => {
           <Typography sx={{ fontWeight: 600, fontSize: 16 }}>{t("ui.participants_2")}</Typography>
 
           {isInLimit || !isPublic ? (
-            <Button
+            <PrimaryButton
               onClick={handleShowParticipantField}
               variant="outlined"
               disabled={!canAddParticipant}
@@ -102,9 +105,10 @@ const TenderParticipants = ({ tender }) => {
                   color={canAddParticipant ? "primary" : ""}
                 />
               }
-            >{t("ui.add_participant")}</Button>
+              text={t("ui.add_participant")}
+            />
           ) : (
-            <Button variant="outlined" disabled>{t("ui.maximum_participants_2")}</Button>
+            <PrimaryButton variant="outlined" disabled text={t("ui.maximum_participants_2")} />
           )}
         </Box>
       }
@@ -119,15 +123,18 @@ const TenderParticipants = ({ tender }) => {
             getOptionLabel={(option) => option?.fio ?? ""}
             isOptionEqualToValue={(option, value) => option?.id === value?.id}
             onChange={onDriverChange}
-            renderOption={renderDriverOption}
+            renderOption={(props, option) => renderDriverOption(props, option, undefined, agreementCatalog.agreements)}
             renderInput={(params) => (
-              <TextField
+              <FormInput
                 {...params}
                 label={isLoading ? t("ui.loading_2") : t("ui.driver")}
                 placeholder={t("ui.select_driver")}
               />
             )}
           />
+
+          <AgreementsLookupStatus {...agreementCatalog} />
+          {selectedDriver && <ParticipantAgreements agreements={agreementCatalog.agreements} account={selectedDriver} />}
 
           <Box
             sx={{
@@ -136,18 +143,20 @@ const TenderParticipants = ({ tender }) => {
               gap: "10px",
             }}
           >
-            <Button
+            <PrimaryButton
               disabled={!selectedDriver || selectedDriver.in_black_list === true}
               variant="contained"
               color="primary"
               onClick={handleOpenConfirmModal}
-            >{t("ui.add")}</Button>
-            <Button
+              text={t("ui.add")}
+            />
+            <PrimaryButton
               disabled={isAddingLoading}
               variant="outlined"
               color="error"
               onClick={handleHideParticipantField}
-            >{t("ui.cancel")}</Button>
+              text={t("ui.cancel")}
+            />
           </Box>
 
           <ConfirmModal

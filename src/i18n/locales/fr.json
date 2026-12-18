@@ -35,6 +35,58 @@
     "language_save_failed": "La langue est enregistrée sur cet appareil, mais n’a pas pu être enregistrée dans votre profil. Réessayez."
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "Nouveau contrat",
+      "message": "Le client {{name}} vous a envoyé un contrat"
+    },
+    "agreement.accepted": {
+      "theme": "Contrat confirmé",
+      "message": "Le client {{name}} a confirmé le contrat"
+    },
+    "agreement.denied": {
+      "theme": "Contrat refusé",
+      "message": "Le client {{name}} a refusé le contrat"
+    },
+    "agreement.resent": {
+      "theme": "Contrat renvoyé",
+      "message": "Le client {{name}} a renvoyé le contrat"
+    },
+    "lead.advertisement_created": {
+      "theme": "Nouvelle annonce",
+      "message": "Une nouvelle annonce pour le trajet a été publiée."
+    },
+    "lead.black_list": {
+      "theme": "Liste noire des chauffeurs",
+      "message": "Le chauffeur {{name}} a été ajouté à la liste noire."
+    },
+    "lead.black_list_rejected": {
+      "theme": "Liste noire des chauffeurs",
+      "message": "La demande d’ajout du chauffeur {{name}} à la liste noire a été rejetée."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "Statut du trajet modifié",
+      "message": "L’administrateur a modifié le statut du trajet : {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "Statut de l’appel d’offres modifié",
+      "message": "L’administrateur a modifié le statut de l’appel d’offres : {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "Statut de l’affacturage modifié",
+      "message": "L’administrateur a modifié le statut de l’affacturage : {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "Chargement commencé",
+      "message": "Le chauffeur a commencé le chargement. Veuillez le confirmer."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "Expédition terminée",
+      "message": "Les procès-verbaux de réception des travaux du trajet n° {{num}} ont été signés. Le trajet est terminé."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "Demande de limite approuvée",
+      "message": "La société d’affacturage a approuvé la demande de limite"
+    },
     "today": "Aujourd’hui",
     "yesterday": "Hier",
     "lead.created_by_customer": {
@@ -62,7 +114,7 @@
       "message": "L'heure prévue de fin des travaux à l'arrêt du parcours a été atteinte."
     },
     "shipping.loading_started": {
-      "theme": "expédition commencée.",
+      "theme": "Trajet commencé.",
       "message": "Le chauffeur du camion a commencé le chargement."
     },
     "shipping.unloading_started": {

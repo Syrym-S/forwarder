@@ -1,6 +1,7 @@
 import PersonOutlined from "@mui/icons-material/PersonOutlined";
 import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
 import ReportProblemOutlined from "@mui/icons-material/ReportProblemOutlined";
+import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
 import RootLayout from "../../components/layout/root-layout";
 
 import { Box, ButtonBase, Paper, Typography } from "@mui/material";
@@ -9,9 +10,11 @@ import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { SupportContacts } from "../../components/layout/menu";
 import { useNavigationItems } from "../../components/layout/use-navigation-items";
+import { isAgreementsEnabled } from "../../shared/lib/agreements";
 
 const accountItems = [
   { path: "/profile", label: "menu.profile", icon: PersonOutlined },
+  { path: "/agreements", label: "agreements.heading", icon: DescriptionOutlined },
   { path: "/settings", label: "menu.settings", icon: SettingsOutlined },
   {
     path: "/complaints",
@@ -25,7 +28,7 @@ export default function MobileMenuPage() {
   const sections = useNavigationItems();
   const items = [
     ...sections.flatMap((section) => section.items),
-    ...accountItems,
+    ...accountItems.filter((item) => item.path !== "/agreements" || isAgreementsEnabled(window.APP_DATA?.features)),
   ];
 
   return (

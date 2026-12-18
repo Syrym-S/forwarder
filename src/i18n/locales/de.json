@@ -74,6 +74,58 @@
     }
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "Neuer Vertrag",
+      "message": "Kunde {{name}} hat Ihnen einen Vertrag gesendet"
+    },
+    "agreement.accepted": {
+      "theme": "Vertrag bestätigt",
+      "message": "Kunde {{name}} hat den Vertrag bestätigt"
+    },
+    "agreement.denied": {
+      "theme": "Vertrag abgelehnt",
+      "message": "Kunde {{name}} hat den Vertrag abgelehnt"
+    },
+    "agreement.resent": {
+      "theme": "Vertrag erneut gesendet",
+      "message": "Kunde {{name}} hat den Vertrag erneut gesendet"
+    },
+    "lead.advertisement_created": {
+      "theme": "Neue Anzeige",
+      "message": "Eine neue Anzeige für die Fahrt wurde veröffentlicht."
+    },
+    "lead.black_list": {
+      "theme": "Sperrliste für Fahrer",
+      "message": "Fahrer {{name}} wurde zur Sperrliste hinzugefügt."
+    },
+    "lead.black_list_rejected": {
+      "theme": "Sperrliste für Fahrer",
+      "message": "Der Antrag, Fahrer {{name}} auf die Sperrliste zu setzen, wurde abgelehnt."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "Fahrtstatus geändert",
+      "message": "Der Administrator hat den Fahrtstatus geändert: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "Ausschreibungsstatus geändert",
+      "message": "Der Administrator hat den Ausschreibungsstatus geändert: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "Factoring-Status geändert",
+      "message": "Der Administrator hat den Factoring-Status geändert: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "Beladung begonnen",
+      "message": "Der Fahrer hat mit der Beladung begonnen. Bitte bestätigen Sie diese."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "Versand abgeschlossen",
+      "message": "Die Leistungsnachweise für Fahrt Nr. {{num}} wurden unterzeichnet. Die Fahrt ist abgeschlossen."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "Limitantrag genehmigt",
+      "message": "Der Factor hat den Limitantrag genehmigt"
+    },
     "today": "Heute",
     "yesterday": "Gestern",
     "lead.created_by_customer": {
@@ -101,7 +153,7 @@
       "message": "Der geplante Arbeitsendzeitpunkt am Streckenhalt ist erreicht."
     },
     "shipping.loading_started": {
-      "theme": "Versand gestartet.",
+      "theme": "Fahrt begonnen.",
       "message": "Der LKW-Fahrer hat mit dem Beladen begonnen."
     },
     "shipping.unloading_started": {

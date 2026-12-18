@@ -16,6 +16,8 @@ const RenderNotificationType = ({ type }) => {
       return <Chip label={t("ui.auction")} variant="contained" color="error" />;
     case NOTIFICATION_TYPE.factor:
       return <Chip label={t("ui.factor_2")} variant="contained" color="warning" />;
+    case NOTIFICATION_TYPE.agreement:
+      return <Chip label={t("agreements.document_title")} variant="contained" color="info" />;
     case NOTIFICATION_TYPE.total:
       return <Chip label={t("ui.broadcast")} variant="contained" color="primary" />;
     default:

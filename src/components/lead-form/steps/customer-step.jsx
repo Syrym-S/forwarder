@@ -1,26 +1,25 @@
 import { useCachedSearch } from "../../../shared/hooks/use-cached-search.js";
-import TextField from "../../../shared/ui/input/search-history-text-field.jsx";
+import FormInput from "../../../shared/ui/input/form-input";
 import { useTranslation } from "react-i18next";
 import { Controller, useWatch } from "react-hook-form";
-import {
-  Autocomplete,
-  Box,
-  Chip,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Autocomplete, Box, Chip, Stack, Typography } from "@mui/material";
 import { StepSection } from "../step-section";
 import { InfoBadge } from "../info-badge";
 import { useCustomerStore } from "../../../app/store/customers/customers-store";
 import { useEffect } from "react";
 import BusinessOutlinedIcon from "@mui/icons-material/BusinessOutlined";
 import MobileStepEmptyState from "../mobile-step-empty-state";
+import { useAgreements } from "../../../shared/hooks/use-agreements";
+import ParticipantAgreements, {
+  AgreementsLookupStatus,
+} from "../../agreements/participant-agreements";
 
 const hasCustomer = (customer) =>
   Boolean(customer?.id || customer?.name?.trim());
 
 const CustomerStep = ({ control, errors, setValue }) => {
   const { t } = useTranslation();
+  const agreementCatalog = useAgreements();
   const selectedCustomer = useWatch({
     control,
     name: "customer",
@@ -66,11 +65,14 @@ const CustomerStep = ({ control, errors, setValue }) => {
               options={customers}
               filterOptions={(options) => options}
               value={hasCustomer(field.value) ? field.value : null}
-              getOptionLabel={(option) => option?.name || t("lead_form.untitled")}
+              getOptionLabel={(option) =>
+                option?.name || t("lead_form.untitled")
+              }
               loading={isLoading}
               isOptionEqualToValue={(option, value) =>
                 option === value ||
-                (Boolean(option?.id) && Boolean(value?.id) &&
+                (Boolean(option?.id) &&
+                  Boolean(value?.id) &&
                   String(option.id) === String(value.id))
               }
               renderValue={(value) => {
@@ -82,7 +84,15 @@ const CustomerStep = ({ control, errors, setValue }) => {
                     color="primary"
                     label={value.name || t("lead_form.untitled")}
                     title={value.name}
-                    sx={{ "& .MuiChip-label": { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", py: 0.5 } }}
+                    sx={{
+                      "& .MuiChip-label": {
+                        display: "-webkit-box",
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: "vertical",
+                        overflow: "hidden",
+                        py: 0.5,
+                      },
+                    }}
                   />
                 );
               }}
@@ -106,9 +116,10 @@ const CustomerStep = ({ control, errors, setValue }) => {
                   shouldValidate: true,
                 });
               }}
-              renderOption={(props, option) => (
+              renderOption={({ key, ...props }, option) => (
                 <Box
                   component="li"
+                  key={key}
                   {...props}
                   sx={{
                     px: "16px !important",
@@ -166,7 +177,8 @@ const CustomerStep = ({ control, errors, setValue }) => {
                         fontSize: 12,
                         color: "text.secondary",
                       }}
-                    >{t("lead_form.bin_label")}{" "}
+                    >
+                      {t("lead_form.bin_label")}{" "}
                       <Box
                         component="span"
                         sx={{ color: "text.primary", fontWeight: 500 }}
@@ -176,7 +188,11 @@ const CustomerStep = ({ control, errors, setValue }) => {
                     </Typography>
                   )}
                   {option.persons?.map((person, index) =>
-                    person && (person.fio || person.iin || person.phone || person.email) ? (
+                    person &&
+                    (person.fio ||
+                      person.iin ||
+                      person.phone ||
+                      person.email) ? (
                       <Box
                         key={index}
                         sx={{
@@ -188,31 +204,54 @@ const CustomerStep = ({ control, errors, setValue }) => {
                       >
                         {person.fio && (
                           <Typography
-                            sx={{ fontSize: 12, color: "text.secondary", overflowWrap: "anywhere" }}
+                            sx={{
+                              fontSize: 12,
+                              color: "text.secondary",
+                              overflowWrap: "anywhere",
+                            }}
                           >
                             {person.fio}
                           </Typography>
                         )}
                         {person.iin && (
-                          <Typography sx={{ fontSize: 12, color: "text.secondary" }}>{t("ui.iin_label")}{" "}
-                            <Box component="span" sx={{ color: "text.primary", fontWeight: 500 }}>
+                          <Typography
+                            sx={{ fontSize: 12, color: "text.secondary" }}
+                          >
+                            {t("ui.iin_label")}{" "}
+                            <Box
+                              component="span"
+                              sx={{ color: "text.primary", fontWeight: 500 }}
+                            >
                               {person.iin}
                             </Box>
                           </Typography>
                         )}
                         {person.phone && (
-                          <Typography sx={{ fontSize: 12, color: "text.secondary" }}>{t("ui.phone_label")}{" "}
-                            <Box component="span" sx={{ color: "text.primary", fontWeight: 500 }}>
+                          <Typography
+                            sx={{ fontSize: 12, color: "text.secondary" }}
+                          >
+                            {t("ui.phone_label")}{" "}
+                            <Box
+                              component="span"
+                              sx={{ color: "text.primary", fontWeight: 500 }}
+                            >
                               +{String(person.phone).replace(/^\+/, "")}
                             </Box>
                           </Typography>
                         )}
                         {person.email && (
                           <Typography
-                            sx={{ fontSize: 12, color: "text.secondary", overflowWrap: "anywhere" }}
+                            sx={{
+                              fontSize: 12,
+                              color: "text.secondary",
+                              overflowWrap: "anywhere",
+                            }}
                           >
                             Email:{" "}
-                            <Box component="span" sx={{ color: "text.primary", fontWeight: 500 }}>
+                            <Box
+                              component="span"
+                              sx={{ color: "text.primary", fontWeight: 500 }}
+                            >
                               {person.email}
                             </Box>
                           </Typography>
@@ -220,14 +259,22 @@ const CustomerStep = ({ control, errors, setValue }) => {
                       </Box>
                     ) : null,
                   )}
+                  <ParticipantAgreements
+                    agreements={agreementCatalog.agreements}
+                    account={option}
+                  />
                 </Box>
               )}
               renderInput={(params) => (
-                <TextField
+                <FormInput
                   {...params}
                   searchId="lead-customer-search"
                   onHistorySelect={setInputValue}
-                  placeholder={hasCustomer(field.value) ? undefined : t("lead_form.select_customer")}
+                  placeholder={
+                    hasCustomer(field.value)
+                      ? undefined
+                      : t("lead_form.select_customer")
+                  }
                   error={Boolean(errors.customer)}
                   helperText={errors.customer?.message}
                   sx={{
@@ -238,6 +285,14 @@ const CustomerStep = ({ control, errors, setValue }) => {
                 />
               )}
             />
+
+            <AgreementsLookupStatus {...agreementCatalog} />
+            {hasCustomer(selectedCustomer) && (
+              <ParticipantAgreements
+                agreements={agreementCatalog.agreements}
+                account={selectedCustomer}
+              />
+            )}
 
             {!hasCustomer(selectedCustomer) && (
               <MobileStepEmptyState
@@ -259,9 +314,15 @@ const CustomerStep = ({ control, errors, setValue }) => {
                   gap: 1.5,
                 }}
               >
-                <InfoBadge label={t("ui.customer")} value={selectedCustomer.name} />
+                <InfoBadge
+                  label={t("ui.customer")}
+                  value={selectedCustomer.name}
+                />
 
-                <InfoBadge label={t("ui.company_type")} value={selectedCustomer.type} />
+                <InfoBadge
+                  label={t("ui.company_type")}
+                  value={selectedCustomer.type}
+                />
               </Box>
             )}
           </Stack>

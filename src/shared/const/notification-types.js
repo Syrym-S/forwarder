@@ -3,5 +3,6 @@ export const NOTIFICATION_TYPE = {
   lead: "lead",
   tender: "tender",
   factor: "factor",
+  agreement: "agreement",
   total: "total",
 };

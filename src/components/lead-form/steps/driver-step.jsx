@@ -1,24 +1,23 @@
 import { useCachedSearch } from "../../../shared/hooks/use-cached-search.js";
-import TextField from "../../../shared/ui/input/search-history-text-field.jsx";
+import FormInput from "../../../shared/ui/input/form-input";
 import { useTranslation } from "react-i18next";
 import renderDriverOption from "../../../shared/ui/render-driver-option";
 import { Controller, useWatch } from "react-hook-form";
-import {
-  Alert,
-  Autocomplete,
-  Box,
-  Chip,
-  Stack,
-} from "@mui/material";
+import { Alert, Autocomplete, Box, Chip, Stack } from "@mui/material";
 import { StepSection } from "../step-section";
 import { InfoBadge } from "../info-badge";
 import { useDriverStore } from "../../../app/store/drivers/driver-store";
 import { useEffect } from "react";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import MobileStepEmptyState from "../mobile-step-empty-state";
+import { useAgreements } from "../../../shared/hooks/use-agreements";
+import ParticipantAgreements, {
+  AgreementsLookupStatus,
+} from "../../agreements/participant-agreements";
 
 const DriverStep = ({ control, errors, setValue }) => {
   const { t } = useTranslation();
+  const agreementCatalog = useAgreements();
   const selectedDriver = useWatch({
     control,
     name: "driver",
@@ -76,7 +75,15 @@ const DriverStep = ({ control, errors, setValue }) => {
                       color={value.in_black_list === true ? "error" : "primary"}
                       label={value.fio}
                       title={value.fio}
-                      sx={{ "& .MuiChip-label": { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", py: 0.5 } }}
+                      sx={{
+                        "& .MuiChip-label": {
+                          display: "-webkit-box",
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: "vertical",
+                          overflow: "hidden",
+                          py: 0.5,
+                        },
+                      }}
                     />
                   )
                 );
@@ -103,9 +110,16 @@ const DriverStep = ({ control, errors, setValue }) => {
                   shouldValidate: true,
                 });
               }}
-              renderOption={renderDriverOption}
+              renderOption={(props, option) =>
+                renderDriverOption(
+                  props,
+                  option,
+                  undefined,
+                  agreementCatalog.agreements,
+                )
+              }
               renderInput={(params) => (
-                <TextField
+                <FormInput
                   {...params}
                   searchId="lead-driver-search"
                   onHistorySelect={setInputValue}
@@ -120,6 +134,14 @@ const DriverStep = ({ control, errors, setValue }) => {
                 />
               )}
             />
+
+            <AgreementsLookupStatus {...agreementCatalog} />
+            {selectedDriver && (
+              <ParticipantAgreements
+                agreements={agreementCatalog.agreements}
+                account={selectedDriver}
+              />
+            )}
 
             {selectedDriver?.in_black_list === true && (
               <Alert severity="error">{t("ui.driver_blocked")}</Alert>

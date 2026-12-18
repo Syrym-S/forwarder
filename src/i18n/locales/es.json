@@ -35,6 +35,58 @@
     "language_save_failed": "El idioma se guardó en este dispositivo, pero no se pudo guardar en tu perfil. Inténtalo de nuevo."
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "Nuevo contrato",
+      "message": "El cliente {{name}} le ha enviado un contrato"
+    },
+    "agreement.accepted": {
+      "theme": "Contrato confirmado",
+      "message": "El cliente {{name}} ha confirmado el contrato"
+    },
+    "agreement.denied": {
+      "theme": "Contrato rechazado",
+      "message": "El cliente {{name}} ha rechazado el contrato"
+    },
+    "agreement.resent": {
+      "theme": "Contrato reenviado",
+      "message": "El cliente {{name}} ha reenviado el contrato"
+    },
+    "lead.advertisement_created": {
+      "theme": "Nuevo anuncio",
+      "message": "Se ha publicado un nuevo anuncio para el viaje."
+    },
+    "lead.black_list": {
+      "theme": "Lista negra de conductores",
+      "message": "El conductor {{name}} ha sido añadido a la lista negra."
+    },
+    "lead.black_list_rejected": {
+      "theme": "Lista negra de conductores",
+      "message": "La solicitud para añadir al conductor {{name}} a la lista negra ha sido rechazada."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "Estado del viaje modificado",
+      "message": "El administrador ha cambiado el estado del viaje: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "Estado de la licitación modificado",
+      "message": "El administrador ha cambiado el estado de la licitación: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "Estado del factoring modificado",
+      "message": "El administrador ha cambiado el estado del factoring: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "Carga iniciada",
+      "message": "El conductor ha empezado a cargar. Confirme la carga."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "Envío completado",
+      "message": "Se han firmado las actas de los trabajos realizados para el viaje n.º {{num}}. El viaje ha finalizado."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "Solicitud de límite aprobada",
+      "message": "El factor ha aprobado la solicitud de límite"
+    },
     "today": "Hoy",
     "yesterday": "Ayer",
     "lead.created_by_customer": {
@@ -62,7 +114,7 @@
       "message": "Se ha alcanzado la hora prevista de finalización de los trabajos en la parada de ruta."
     },
     "shipping.loading_started": {
-      "theme": "Envío iniciado.",
+      "theme": "Viaje iniciado.",
       "message": "El conductor empezó a cargar."
     },
     "shipping.unloading_started": {

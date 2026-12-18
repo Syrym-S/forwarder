@@ -35,6 +35,58 @@
     "language_save_failed": "Тил бул түзмөктө сакталды, бирок профилиңизде сакталган жок. Кайра аракет кылыңыз."
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "Жаңы келишим",
+      "message": "Буйрутмачы {{name}} сизге келишим жөнөттү"
+    },
+    "agreement.accepted": {
+      "theme": "Келишим ырасталды",
+      "message": "Буйрутмачы {{name}} келишимди ырастады"
+    },
+    "agreement.denied": {
+      "theme": "Келишимден баш тартылды",
+      "message": "Буйрутмачы {{name}} келишимден баш тартты"
+    },
+    "agreement.resent": {
+      "theme": "Келишим кайра жөнөтүлдү",
+      "message": "Буйрутмачы {{name}} келишимди кайра жөнөттү"
+    },
+    "lead.advertisement_created": {
+      "theme": "Жаңы жарыя",
+      "message": "Рейс боюнча жаңы жарыя жарыяланды."
+    },
+    "lead.black_list": {
+      "theme": "Айдоочулардын кара тизмеси",
+      "message": "Айдоочу {{name}} кара тизмеге кошулду."
+    },
+    "lead.black_list_rejected": {
+      "theme": "Айдоочулардын кара тизмеси",
+      "message": "Айдоочу {{name}} үчүн кара тизмеге кошуу өтүнмөсү четке кагылды."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "Рейстин статусу өзгөртүлдү",
+      "message": "Администратор рейстин статусун өзгөрттү: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "Тендердин статусу өзгөртүлдү",
+      "message": "Администратор тендердин статусун өзгөрттү: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "Факторингдин статусу өзгөртүлдү",
+      "message": "Администратор факторингдин статусун өзгөрттү: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "Жүктөө башталды",
+      "message": "Айдоочу жүктөөнү баштады. Аны ырастаңыз."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "Жүктөө аяктады",
+      "message": "№{{num}} рейс боюнча аткарылган иштердин актыларына кол коюлду. Рейс аяктады."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "Лимитке өтүнмө жактырылды",
+      "message": "Фактор лимитке өтүнмөнү жактырды"
+    },
     "today": "Бүгүн",
     "yesterday": "Кечээ",
     "lead.created_by_customer": {
@@ -62,7 +114,7 @@
       "message": "Маршруттук аялдамадагы иштин пландалган аяктоо убактысына жетти."
     },
     "shipping.loading_started": {
-      "theme": "жөнөтүү башталды.",
+      "theme": "Рейс башталды.",
       "message": "Жүк ташуучу унаанын айдоочусу жүктөй баштады."
     },
     "shipping.unloading_started": {

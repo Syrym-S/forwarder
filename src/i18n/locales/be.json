@@ -74,6 +74,58 @@
     }
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "Новы дагавор",
+      "message": "Заказчык {{name}} даслаў вам дагавор"
+    },
+    "agreement.accepted": {
+      "theme": "Дагавор пацверджаны",
+      "message": "Заказчык {{name}} пацвердзіў дагавор"
+    },
+    "agreement.denied": {
+      "theme": "Адмова ад дагавора",
+      "message": "Заказчык {{name}} адмовіўся ад дагавора"
+    },
+    "agreement.resent": {
+      "theme": "Дагавор адпраўлены паўторна",
+      "message": "Заказчык {{name}} адправіў дагавор паўторна"
+    },
+    "lead.advertisement_created": {
+      "theme": "Новая аб’ява",
+      "message": "Апублікаваная новая аб’ява па рэйсе."
+    },
+    "lead.black_list": {
+      "theme": "Чорны спіс вадзіцеляў",
+      "message": "Вадзіцель {{name}} дададзены ў чорны спіс."
+    },
+    "lead.black_list_rejected": {
+      "theme": "Чорны спіс вадзіцеляў",
+      "message": "Заяўка на ўнясенне вадзіцеля {{name}} ў чорны спіс адхіленая."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "Статус рэйса зменены",
+      "message": "Адміністратар змяніў статус рэйса: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "Статус тэндара зменены",
+      "message": "Адміністратар змяніў статус тэндара: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "Статус факторынгу зменены",
+      "message": "Адміністратар змяніў статус факторынгу: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "Пачалася пагрузка",
+      "message": "Вадзіцель пачаў пагрузку. Пацвердзіце яе."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "Рэйс завершаны",
+      "message": "Акты выкананых работ па рэйсе №{{num}} падпісаныя. Рэйс завершаны."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "Заяўка на ліміт ухваленая",
+      "message": "Фактар ухваліў заяўку на ліміт"
+    },
     "today": "Сёння",
     "yesterday": "Учора",
     "lead.created_by_customer": {
@@ -101,7 +153,7 @@
       "message": "Наступіў планавы час заканчэння работ у пункце маршруту."
     },
     "shipping.loading_started": {
-      "theme": "Пачалася пагрузка",
+      "theme": "Паездка пачалася.",
       "message": "Вадзіцель пачаў пагрузку."
     },
     "shipping.unloading_started": {

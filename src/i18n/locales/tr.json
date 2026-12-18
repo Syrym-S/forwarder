@@ -35,6 +35,58 @@
     "language_save_failed": "Dil bu cihazda kaydedildi ancak profilinize kaydedilemedi. Lütfen tekrar deneyin."
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "Yeni sözleşme",
+      "message": "Müşteri {{name}} size bir sözleşme gönderdi"
+    },
+    "agreement.accepted": {
+      "theme": "Sözleşme onaylandı",
+      "message": "Müşteri {{name}} sözleşmeyi onayladı"
+    },
+    "agreement.denied": {
+      "theme": "Sözleşme reddedildi",
+      "message": "Müşteri {{name}} sözleşmeyi reddetti"
+    },
+    "agreement.resent": {
+      "theme": "Sözleşme yeniden gönderildi",
+      "message": "Müşteri {{name}} sözleşmeyi yeniden gönderdi"
+    },
+    "lead.advertisement_created": {
+      "theme": "Yeni ilan",
+      "message": "Sefer için yeni bir ilan yayımlandı."
+    },
+    "lead.black_list": {
+      "theme": "Sürücü kara listesi",
+      "message": "Sürücü {{name}} kara listeye eklendi."
+    },
+    "lead.black_list_rejected": {
+      "theme": "Sürücü kara listesi",
+      "message": "Sürücü {{name}} için kara listeye ekleme talebi reddedildi."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "Sefer durumu değiştirildi",
+      "message": "Yönetici sefer durumunu değiştirdi: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "İhale durumu değiştirildi",
+      "message": "Yönetici ihale durumunu değiştirdi: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "Faktoring durumu değiştirildi",
+      "message": "Yönetici faktoring durumunu değiştirdi: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "Yükleme başladı",
+      "message": "Sürücü yüklemeye başladı. Lütfen onaylayın."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "Sevkiyat tamamlandı",
+      "message": "{{num}} numaralı seferin iş tamamlama tutanakları imzalandı. Sefer tamamlandı."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "Limit başvurusu onaylandı",
+      "message": "Faktoring şirketi limit başvurusunu onayladı"
+    },
     "today": "Bugün",
     "yesterday": "Dün",
     "lead.created_by_customer": {
@@ -62,7 +114,7 @@
       "message": "Güzergah durağındaki çalışmanın planlanan bitiş saatine ulaşıldı."
     },
     "shipping.loading_started": {
-      "theme": "Sevkiyat başladı.",
+      "theme": "Sefer başladı.",
       "message": "Kamyon sürücüsü yüklemeye başladı."
     },
     "shipping.unloading_started": {

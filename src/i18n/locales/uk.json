@@ -74,6 +74,58 @@
     }
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "Новий договір",
+      "message": "Замовник {{name}} надіслав вам договір"
+    },
+    "agreement.accepted": {
+      "theme": "Договір підтверджено",
+      "message": "Замовник {{name}} підтвердив договір"
+    },
+    "agreement.denied": {
+      "theme": "Відмова від договору",
+      "message": "Замовник {{name}} відмовився від договору"
+    },
+    "agreement.resent": {
+      "theme": "Договір надіслано повторно",
+      "message": "Замовник {{name}} надіслав договір повторно"
+    },
+    "lead.advertisement_created": {
+      "theme": "Нове оголошення",
+      "message": "Опубліковано нове оголошення щодо рейсу."
+    },
+    "lead.black_list": {
+      "theme": "Чорний список водіїв",
+      "message": "Водія {{name}} додано до чорного списку."
+    },
+    "lead.black_list_rejected": {
+      "theme": "Чорний список водіїв",
+      "message": "Заявку на внесення водія {{name}} до чорного списку відхилено."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "Статус рейсу змінено",
+      "message": "Адміністратор змінив статус рейсу: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "Статус тендера змінено",
+      "message": "Адміністратор змінив статус тендера: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "Статус факторингу змінено",
+      "message": "Адміністратор змінив статус факторингу: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "Завантаження розпочато",
+      "message": "Водій розпочав завантаження. Підтвердьте його."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "Рейс завершено",
+      "message": "Акти виконаних робіт за рейсом №{{num}} підписано. Рейс завершено."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "Заявку на ліміт схвалено",
+      "message": "Фактор схвалив заявку на ліміт"
+    },
     "today": "Сьогодні",
     "yesterday": "Учора",
     "lead.created_by_customer": {
@@ -101,7 +153,7 @@
       "message": "Настав запланований час завершення роботи в точці маршруту."
     },
     "shipping.loading_started": {
-      "theme": "Завантаження розпочато",
+      "theme": "Поїздка розпочалася.",
       "message": "Водій розпочав завантаження."
     },
     "shipping.unloading_started": {

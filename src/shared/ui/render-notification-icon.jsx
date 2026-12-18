@@ -4,6 +4,7 @@ import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined
 import ContentPasteOutlinedIcon from "@mui/icons-material/ContentPasteOutlined";
 import RouteOutlinedIcon from "@mui/icons-material/RouteOutlined";
 import FactoryOutlinedIcon from "@mui/icons-material/FactoryOutlined";
+import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import { parserNotificationType } from "../helpers/notifications/parse-notification-type";
 
 const RenderNotificationIcon = ({ type }) => {
@@ -18,6 +19,8 @@ const RenderNotificationIcon = ({ type }) => {
       return <ContentPasteOutlinedIcon />;
     case NOTIFICATION_TYPE.factor:
       return <FactoryOutlinedIcon />;
+    case NOTIFICATION_TYPE.agreement:
+      return <DescriptionOutlinedIcon />;
     default:
       return <NotificationsNoneOutlinedIcon />;
   }

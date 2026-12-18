@@ -35,6 +35,58 @@
     "language_save_failed": "زبان اس ڈیوائس پر محفوظ ہے، لیکن آپ کی پروفائل میں محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔"
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "نیا معاہدہ",
+      "message": "کسٹمر {{name}} نے آپ کو معاہدہ بھیجا ہے"
+    },
+    "agreement.accepted": {
+      "theme": "معاہدے کی تصدیق ہو گئی",
+      "message": "کسٹمر {{name}} نے معاہدے کی تصدیق کی ہے"
+    },
+    "agreement.denied": {
+      "theme": "معاہدہ مسترد ہو گیا",
+      "message": "کسٹمر {{name}} نے معاہدہ مسترد کر دیا ہے"
+    },
+    "agreement.resent": {
+      "theme": "معاہدہ دوبارہ بھیج دیا گیا",
+      "message": "کسٹمر {{name}} نے معاہدہ دوبارہ بھیجا ہے"
+    },
+    "lead.advertisement_created": {
+      "theme": "نیا اشتہار",
+      "message": "سفر کے لیے ایک نیا اشتہار شائع کیا گیا ہے۔"
+    },
+    "lead.black_list": {
+      "theme": "ڈرائیوروں کی بلیک لسٹ",
+      "message": "ڈرائیور {{name}} کو بلیک لسٹ میں شامل کر دیا گیا ہے۔"
+    },
+    "lead.black_list_rejected": {
+      "theme": "ڈرائیوروں کی بلیک لسٹ",
+      "message": "ڈرائیور {{name}} کو بلیک لسٹ میں شامل کرنے کی درخواست مسترد کر دی گئی ہے۔"
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "سفر کی حیثیت تبدیل ہو گئی",
+      "message": "منتظم نے سفر کی حیثیت تبدیل کی ہے: {{old_status}} -> {{new_status}}۔"
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "ٹینڈر کی حیثیت تبدیل ہو گئی",
+      "message": "منتظم نے ٹینڈر کی حیثیت تبدیل کی ہے: {{old_status}} -> {{new_status}}۔"
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "فیکٹرنگ کی حیثیت تبدیل ہو گئی",
+      "message": "منتظم نے فیکٹرنگ کی حیثیت تبدیل کی ہے: {{old_status}} -> {{new_status}}۔"
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "لوڈنگ شروع ہو گئی",
+      "message": "ڈرائیور نے لوڈنگ شروع کر دی ہے۔ براہ کرم اس کی تصدیق کریں۔"
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "شپمنٹ مکمل ہو گئی۔",
+      "message": "سفر نمبر {{num}} کے کام کی تکمیل کی دستاویزات پر دستخط ہو گئے ہیں۔ سفر مکمل ہو گیا ہے۔"
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "حد کی درخواست منظور ہو گئی",
+      "message": "فیکٹر نے حد کی درخواست منظور کر لی ہے"
+    },
     "today": "آج",
     "yesterday": "گزشتہ روز",
     "lead.created_by_customer": {
@@ -62,7 +114,7 @@
       "message": "روٹ اسٹاپ پر کام کے لیے مقررہ اختتامی وقت پہنچ گیا ہے۔"
     },
     "shipping.loading_started": {
-      "theme": "شپمنٹ شروع ہوئی۔",
+      "theme": "سفر شروع ہو گیا۔",
       "message": "ٹرک ڈرائیور نے لوڈ کرنا شروع کر دیا۔"
     },
     "shipping.unloading_started": {

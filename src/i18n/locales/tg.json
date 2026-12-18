@@ -35,6 +35,58 @@
     "language_save_failed": "Забон дар ин дастгоҳ нигоҳ дошта шуд, аммо дар профил нигоҳ дошта нашуд. Бори дигар кӯшиш кунед."
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "Шартномаи нав",
+      "message": "Фармоишгар {{name}} ба шумо шартнома фиристод"
+    },
+    "agreement.accepted": {
+      "theme": "Шартнома тасдиқ шуд",
+      "message": "Фармоишгар {{name}} шартномаро тасдиқ кард"
+    },
+    "agreement.denied": {
+      "theme": "Шартнома рад шуд",
+      "message": "Фармоишгар {{name}} шартномаро рад кард"
+    },
+    "agreement.resent": {
+      "theme": "Шартнома дубора фиристода шуд",
+      "message": "Фармоишгар {{name}} шартномаро дубора фиристод"
+    },
+    "lead.advertisement_created": {
+      "theme": "Эълони нав",
+      "message": "Барои рейс эълони нав нашр шуд."
+    },
+    "lead.black_list": {
+      "theme": "Рӯйхати сиёҳи ронандагон",
+      "message": "Ронанда {{name}} ба рӯйхати сиёҳ илова шуд."
+    },
+    "lead.black_list_rejected": {
+      "theme": "Рӯйхати сиёҳи ронандагон",
+      "message": "Дархост барои ба рӯйхати сиёҳ илова кардани ронанда {{name}} рад шуд."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "Ҳолати рейс тағйир ёфт",
+      "message": "Мудир ҳолати рейсро тағйир дод: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "Ҳолати тендер тағйир ёфт",
+      "message": "Мудир ҳолати тендерро тағйир дод: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "Ҳолати факторинг тағйир ёфт",
+      "message": "Мудир ҳолати факторингро тағйир дод: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "Боркунӣ оғоз шуд",
+      "message": "Ронанда боркуниро оғоз кард. Онро тасдиқ кунед."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "Интиқол ба анҷом расид",
+      "message": "Санадҳои корҳои иҷрошуда барои рейси №{{num}} имзо шуданд. Рейс анҷом ёфт."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "Дархости лимит тасдиқ шуд",
+      "message": "Фактор дархости лимитро тасдиқ кард"
+    },
     "today": "Имрӯз",
     "yesterday": "Дирӯз",
     "lead.created_by_customer": {
@@ -62,7 +114,7 @@
       "message": "Вақти ба нақша гирифташудаи анҷоми кор дар истгоҳи хатсайр расид."
     },
     "shipping.loading_started": {
-      "theme": "Интиқол оғоз ёфт.",
+      "theme": "Рейс оғоз ёфт.",
       "message": "Ронандаи мошини боркаш бор карданро оғоз кард."
     },
     "shipping.unloading_started": {

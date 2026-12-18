@@ -35,6 +35,58 @@
     "language_save_failed": "ენა შენახულია ამ მოწყობილობაზე, მაგრამ პროფილში შენახვა ვერ მოხერხდა. სცადეთ ხელახლა."
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "ახალი ხელშეკრულება",
+      "message": "დამკვეთმა {{name}} გამოგიგზავნათ ხელშეკრულება"
+    },
+    "agreement.accepted": {
+      "theme": "ხელშეკრულება დადასტურებულია",
+      "message": "დამკვეთმა {{name}} დაადასტურა ხელშეკრულება"
+    },
+    "agreement.denied": {
+      "theme": "ხელშეკრულებაზე უარი ითქვა",
+      "message": "დამკვეთმა {{name}} უარი თქვა ხელშეკრულებაზე"
+    },
+    "agreement.resent": {
+      "theme": "ხელშეკრულება ხელახლა გაიგზავნა",
+      "message": "დამკვეთმა {{name}} ხელახლა გამოგიგზავნათ ხელშეკრულება"
+    },
+    "lead.advertisement_created": {
+      "theme": "ახალი განცხადება",
+      "message": "რეისის შესახებ ახალი განცხადება გამოქვეყნდა."
+    },
+    "lead.black_list": {
+      "theme": "მძღოლების შავი სია",
+      "message": "მძღოლი {{name}} შავ სიაში დაემატა."
+    },
+    "lead.black_list_rejected": {
+      "theme": "მძღოლების შავი სია",
+      "message": "მძღოლის {{name}} შავ სიაში დამატების მოთხოვნა უარყოფილია."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "რეისის სტატუსი შეიცვალა",
+      "message": "ადმინისტრატორმა შეცვალა რეისის სტატუსი: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "ტენდერის სტატუსი შეიცვალა",
+      "message": "ადმინისტრატორმა შეცვალა ტენდერის სტატუსი: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "ფაქტორინგის სტატუსი შეიცვალა",
+      "message": "ადმინისტრატორმა შეცვალა ფაქტორინგის სტატუსი: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "დატვირთვა დაიწყო",
+      "message": "მძღოლმა დატვირთვა დაიწყო. გთხოვთ, დაადასტუროთ."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "გადაზიდვა დასრულდა",
+      "message": "№{{num}} რეისის შესრულებული სამუშაოების აქტები ხელმოწერილია. რეისი დასრულდა."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "ლიმიტის მოთხოვნა დამტკიცებულია",
+      "message": "ფაქტორმა დაამტკიცა ლიმიტის მოთხოვნა"
+    },
     "today": "დღეს",
     "yesterday": "გუშინ",
     "lead.created_by_customer": {
@@ -62,7 +114,7 @@
       "message": "მარშრუტის გაჩერებაზე სამუშაოს დასასრულის დაგეგმილი დრო მიღწეულია."
     },
     "shipping.loading_started": {
-      "theme": "გადაზიდვა დაიწყო.",
+      "theme": "რეისი დაიწყო.",
       "message": "სატვირთო მანქანის მძღოლმა დაიწყო დატვირთვა."
     },
     "shipping.unloading_started": {

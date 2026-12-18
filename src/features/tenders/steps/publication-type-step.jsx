@@ -4,7 +4,6 @@ import renderDriverOption from "../../../shared/ui/render-driver-option";
 import {
   Autocomplete,
   Box,
-  Button,
   Checkbox,
   FormControlLabel,
   Stack,
@@ -17,6 +16,9 @@ import { useDriverStore } from "../../../app/store/drivers/driver-store";
 import RenderErrorContext from "../../../shared/ui/errors/render-error-context";
 import FormInput from "../../../shared/ui/input/form-input";
 import FormControllerInput from "../../../shared/ui/input/form-controller-input";
+import PrimaryButton from "../../../shared/ui/button/primary-button";
+import { useAgreements } from "../../../shared/hooks/use-agreements";
+import ParticipantAgreements, { AgreementsLookupStatus } from "../../../components/agreements/participant-agreements";
 
 const PublicationTypeStep = ({
   publicationTypeDisabled = false,
@@ -30,6 +32,7 @@ const PublicationTypeStep = ({
   setValue,
 }) => {
   const { t } = useTranslation();
+  const agreementCatalog = useAgreements();
   const [selectedDriver, setSelectedDriver] = useState(null);
 
   const drivers = useDriverStore((state) => state.drivers);
@@ -101,7 +104,7 @@ const PublicationTypeStep = ({
           getOptionLabel={(option) => option?.fio ?? ""}
           isOptionEqualToValue={(option, value) => option?.id === value?.id}
           onChange={onDriverChange}
-          renderOption={renderDriverOption}
+          renderOption={(props, option) => renderDriverOption(props, option, undefined, agreementCatalog.agreements)}
           renderInput={(params) => (
             <FormInput
               {...params}
@@ -111,6 +114,9 @@ const PublicationTypeStep = ({
           )}
         />
 
+        <AgreementsLookupStatus {...agreementCatalog} />
+        {selectedDriver && <ParticipantAgreements agreements={agreementCatalog.agreements} account={selectedDriver} />}
+
         <Box
           sx={{
             my: 1,
@@ -118,12 +124,13 @@ const PublicationTypeStep = ({
             gap: "10px",
           }}
         >
-          <Button
+          <PrimaryButton
             disabled={!selectedDriver || selectedDriver.in_black_list === true}
             variant="contained"
             color="primary"
             onClick={handleAddDriver}
-          >{t("ui.add")}</Button>
+            text={t("ui.add")}
+          />
         </Box>
 
         <Box
@@ -151,6 +158,7 @@ const PublicationTypeStep = ({
               }}
             >
               <Typography
+                component="div"
                 sx={{
                   width: "100%",
                   p: 1.5,
@@ -161,7 +169,9 @@ const PublicationTypeStep = ({
                   fontWeight: 500,
                   color: "color.slate_2",
                 }}
-              >{t("ui.participant_number", { value1: participant?.fio })}</Typography>
+              >{t("ui.participant_number", { value1: participant?.fio })}
+                <ParticipantAgreements agreements={agreementCatalog.agreements} account={participant} />
+              </Typography>
 
               <TooltipIconButton title={t("ui.remove_participant")} aria-label={t("ui.remove_participant")} onClick={() => handleRemoveDriver(participant?.id)}>
                 <HighlightOffIcon color="error" />
@@ -178,6 +188,7 @@ const PublicationTypeStep = ({
               }}
             >
               <Typography
+                component="div"
                 sx={{
                   width: "100%",
                   p: 1.5,
@@ -188,7 +199,9 @@ const PublicationTypeStep = ({
                   fontWeight: 500,
                   color: "color.slate_2",
                 }}
-              >{t("ui.participant_number", { value1: participant.fio || participant.participant_id })}</Typography>
+              >{t("ui.participant_number", { value1: participant.fio || participant.participant_id })}
+                <ParticipantAgreements agreements={agreementCatalog.agreements} account={{ ...participant, id: participant.participant_id }} />
+              </Typography>
             </Box>
           ))}
         </Box>

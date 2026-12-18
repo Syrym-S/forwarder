@@ -24,6 +24,7 @@ import Settings from "../../pages/settings";
 import Advertisements from "../../pages/advertisements";
 import AdvertisementItem from "../../pages/advertisements/advertisement-item";
 import MobileMenuPage from "../../pages/mobile-menu";
+import AgreementsPage from "../../pages/agreements";
 
 import { createBrowserRouter } from "react-router-dom";
 import { isStaging } from "../client";
@@ -41,6 +42,14 @@ export const router = createBrowserRouter(
         breadcrumbKey: "menu.home_page",
       },
       children: [
+        {
+          path: "/agreements/:id?",
+          element: <AgreementsPage />,
+          handle: {
+            get breadcrumb() { return appI18n.t("agreements.heading"); },
+            breadcrumbKey: "agreements.heading",
+          },
+        },
         {
           path: "/menu",
           element: <MobileMenuPage />,

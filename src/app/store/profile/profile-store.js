@@ -21,6 +21,25 @@ export const useProfileStore = create((set, get) => ({
   languageSaveError: false,
   isAdvertisementPushSaving: false,
   advertisementPushSaveError: false,
+  isMailSaving: false,
+  mailSaveError: null,
+
+  updateMailSettings: async (settings) => {
+    if (!get().profileData || get().isMailSaving) return false;
+    set({ isMailSaving: true, mailSaveError: null });
+    try {
+      await editProfileApi(settings);
+      set((state) => ({
+        profileData: { ...state.profileData, ...settings },
+      }));
+      return true;
+    } catch (error) {
+      set({ mailSaveError: error.response?.data?.message || true });
+      return false;
+    } finally {
+      set({ isMailSaving: false });
+    }
+  },
 
   setAdvertisementPushEnabled: async (enabled) => {
     if (!get().profileData || get().isAdvertisementPushSaving) return false;

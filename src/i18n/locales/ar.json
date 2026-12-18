@@ -35,6 +35,58 @@
     "language_save_failed": "تم حفظ اللغة على هذا الجهاز، لكن تعذر حفظها في ملفك الشخصي. يُرجى المحاولة مرة أخرى."
   },
   "notifications": {
+    "agreement.created": {
+      "theme": "عقد جديد",
+      "message": "أرسل إليك العميل {{name}} عقدًا"
+    },
+    "agreement.accepted": {
+      "theme": "تم تأكيد العقد",
+      "message": "أكد العميل {{name}} العقد"
+    },
+    "agreement.denied": {
+      "theme": "تم رفض العقد",
+      "message": "رفض العميل {{name}} العقد"
+    },
+    "agreement.resent": {
+      "theme": "تمت إعادة إرسال العقد",
+      "message": "أعاد العميل {{name}} إرسال العقد"
+    },
+    "lead.advertisement_created": {
+      "theme": "إعلان جديد",
+      "message": "تم نشر إعلان جديد للرحلة."
+    },
+    "lead.black_list": {
+      "theme": "القائمة السوداء للسائقين",
+      "message": "تمت إضافة السائق {{name}} إلى القائمة السوداء."
+    },
+    "lead.black_list_rejected": {
+      "theme": "القائمة السوداء للسائقين",
+      "message": "تم رفض طلب إضافة السائق {{name}} إلى القائمة السوداء."
+    },
+    "lead.status_changed_by_admin": {
+      "theme": "تم تغيير حالة الرحلة",
+      "message": "غيّر المسؤول حالة الرحلة: {{old_status}} -> {{new_status}}."
+    },
+    "tender.status_changed_by_admin": {
+      "theme": "تم تغيير حالة المناقصة",
+      "message": "غيّر المسؤول حالة المناقصة: {{old_status}} -> {{new_status}}."
+    },
+    "factor.status_changed_by_admin": {
+      "theme": "تم تغيير حالة التخصيم",
+      "message": "غيّر المسؤول حالة التخصيم: {{old_status}} -> {{new_status}}."
+    },
+    "shipping.loading_started_confirmation": {
+      "theme": "بدأ التحميل",
+      "message": "بدأ السائق التحميل. يرجى تأكيده."
+    },
+    "shipping.finished_acts_signed": {
+      "theme": "اكتملت الشحنة",
+      "message": "تم توقيع محاضر إنجاز الأعمال للرحلة رقم {{num}}. اكتملت الرحلة."
+    },
+    "factor.line_approved_limit_approved": {
+      "theme": "تمت الموافقة على طلب الحد الائتماني",
+      "message": "وافقت شركة التخصيم على طلب الحد الائتماني"
+    },
     "today": "اليوم",
     "yesterday": "أمس",
     "lead.created_by_customer": {
@@ -62,7 +114,7 @@
       "message": "تم الوصول إلى وقت الانتهاء المقرر للعمل عند محطة الطريق."
     },
     "shipping.loading_started": {
-      "theme": "بدأت الشحنة.",
+      "theme": "بدأت الرحلة.",
       "message": "بدأ سائق الشاحنة بالتحميل."
     },
     "shipping.unloading_started": {

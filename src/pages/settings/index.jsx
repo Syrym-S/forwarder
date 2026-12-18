@@ -1,6 +1,7 @@
 import RootLayout from "../../components/layout/root-layout";
 import WebPushSettings from "../../components/profile/web-push-settings";
 import AdvertisementPushSettings from "../../components/profile/advertisement-push-settings";
+import MailSettings from "../../components/profile/mail-settings";
 
 import { useTranslation } from "react-i18next";
 import {
@@ -150,6 +151,14 @@ export default function Settings() {
           sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, boxShadow: "none" }}
         >
           <AdvertisementPushSettings />
+        </Paper>
+        <Paper
+          component="section"
+          variant="outlined"
+          aria-labelledby="settings-mail-title"
+          sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, boxShadow: "none" }}
+        >
+          <MailSettings />
         </Paper>
       </Stack>
     </RootLayout>
