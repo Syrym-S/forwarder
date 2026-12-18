@@ -26,7 +26,7 @@ export function AgreementsLookupStatus({ isLoading, error, reload }) {
   ) : null;
 }
 
-export default function ParticipantAgreements({ agreements, account }) {
+export default function ParticipantAgreements({ agreements = [], account }) {
   const { t } = useTranslation();
   const matching = getAgreementsForAccount(agreements, account);
   if (!matching.length) return null;
@@ -46,7 +46,7 @@ export default function ParticipantAgreements({ agreements, account }) {
           size="small"
           variant="outlined"
           color="success"
-          label={`${t("agreements.confirmed_contract")}: ${agreement.name}`}
+          label={`${t("agreements.confirmed_contract")}${agreement.name ? `: ${agreement.name}` : ""}`}
           title={agreement.name}
           sx={{
             maxWidth: "100%",

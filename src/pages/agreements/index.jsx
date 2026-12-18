@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Box, CircularProgress, Pagination, Stack, Typography } from "@mui/material";
+import { Alert, Box, CircularProgress, FormControlLabel, Pagination, Stack, Switch, Typography } from "@mui/material";
 import UploadFileOutlinedIcon from "@mui/icons-material/UploadFileOutlined";
 import RootLayout from "../../components/layout/root-layout";
 import AgreementDialog from "../../components/agreements/agreement-dialog";
@@ -25,7 +25,9 @@ export default function AgreementsPage() {
 
 function AgreementsContent() {
   const { t } = useTranslation();
-  const { agreements, isLoading, error, reload } = useAgreements();
+  const [showDrivers, setShowDrivers] = useState(false);
+  const role = showDrivers ? "driver" : "customer";
+  const { agreements, isLoading, error, reload } = useAgreements(role);
   const [searchParams, setSearchParams] = useSearchParams();
   const [isCreating, setIsCreating] = useState(false);
   const selectedId = searchParams.get("id");
@@ -56,6 +58,11 @@ function AgreementsContent() {
           <PrimaryButton startIcon={<UploadFileOutlinedIcon />} onClick={() => setDialog({ create: true })} sx={{ minHeight: 44 }} text={t("agreements.upload")} />
         </Stack>
       </Box>
+      <FormControlLabel
+        control={<Switch checked={showDrivers} onChange={(_, checked) => { setShowDrivers(checked); setPage(1); }} />}
+        label={t(showDrivers ? "ui.drivers" : "ui.customers")}
+        sx={{ mb: 2 }}
+      />
       {error && <Alert severity="error" action={<PrimaryButton variant="text" size="small" onClick={reload} text={t("agreements.retry")} />} sx={{ mb: 2 }}>{t("agreements.list_error")}</Alert>}
       {isLoading && <Box role="status" sx={{ textAlign: "center", p: 3 }}><CircularProgress aria-label={t("agreements.loading_contracts")} /></Box>}
       {!isLoading && !error && !sorted.length && <Alert severity="info">{t("agreements.empty")}</Alert>}
@@ -65,7 +72,7 @@ function AgreementsContent() {
         ))}
       </Box>
       {totalPages > 1 && <Pagination page={currentPage} count={totalPages} onChange={(_, value) => setPage(value)} sx={{ mt: 3, mx: "auto", display: "flex", justifyContent: "center", width: { xs: "100%", md: "70%" } }} />}
-      {dialog && <AgreementDialog key={dialog.id || "create"} id={dialog.id} onClose={() => setDialog(null)} onCreated={(id) => { setPage(1); setDialog({ id }); }} />}
+      {dialog && <AgreementDialog key={dialog.id || "create"} id={dialog.id} onClose={() => setDialog(null)} onCreated={(id, createdRole) => { setShowDrivers(createdRole === "driver"); setPage(1); setDialog({ id }); }} />}
     </RootLayout>
   );
 }

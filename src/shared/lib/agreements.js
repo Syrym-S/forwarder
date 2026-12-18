@@ -93,6 +93,10 @@ export function getAgreementSignUrl(agreement) {
 }
 
 export function getAgreementsForAccount(agreements, account) {
+  // Driver lists/search return an authoritative summary, including an explicit null.
+  if (account && Object.hasOwn(account, "agreement") && account.agreement !== undefined) {
+    return account.agreement?.status === "active" ? [account.agreement] : [];
+  }
   const accountId = account?.account_id ?? account?.id;
   if (accountId == null) return [];
   return agreements.filter((agreement) => {
@@ -123,6 +127,7 @@ export function getAgreementPartyDetails(party = {}) {
     party.company?.bin ||
     "";
   const fio = party.fio || party.personFio || party.person?.fio || "";
+  const iin = party.iin || party.personIin || party.person?.iin || "";
   const phone = party.phone || party.personPhone || party.person?.phone || "";
   const email = party.email || party.personEmail || party.person?.email || "";
   const persons = Array.isArray(party.persons) ? party.persons : [];
@@ -141,13 +146,13 @@ export function getAgreementPartyDetails(party = {}) {
   return {
     name: companyName || party.name || fio,
     bin,
+    iin,
     isPerson:
       !companyName &&
       !bin &&
       Boolean(
         fio ||
-        party.iin ||
-        party.personIin ||
+        iin ||
         ["individual", "person", "physical"].includes(party.type),
       ),
     contacts: uniqueContacts,
@@ -170,17 +175,17 @@ export async function validateAgreementFile(file) {
 }
 
 // Fetch all pages so selectors also show contracts beyond the first page.
-export async function collectAgreements(fetchPage) {
+export async function collectAgreements(fetchPage, { per_page = 100, ...params } = {}) {
   const agreements = new Map();
   for (let page = 1; ; page += 1) {
-    const response = await fetchPage({ page, per_page: 100 });
+    const response = await fetchPage({ ...params, page, per_page });
     const results = response.results ?? [];
     const previousSize = agreements.size;
     results.forEach((agreement) =>
       agreements.set(String(agreement.id), normalizeAgreement(agreement)),
     );
     if (
-      results.length < 100 ||
+      results.length < per_page ||
       agreements.size === previousSize ||
       (Number(response.count) > 0 && agreements.size >= Number(response.count))
     )

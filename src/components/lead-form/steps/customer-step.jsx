@@ -19,7 +19,7 @@ const hasCustomer = (customer) =>
 
 const CustomerStep = ({ control, errors, setValue }) => {
   const { t } = useTranslation();
-  const agreementCatalog = useAgreements();
+  const agreementCatalog = useAgreements("customer");
   const selectedCustomer = useWatch({
     control,
     name: "customer",

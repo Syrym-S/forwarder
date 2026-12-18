@@ -27,6 +27,7 @@ import { alpha } from "@mui/material/styles";
 import Dialog from "../../shared/ui/creation-dialog";
 import PrimaryButton from "../../shared/ui/button/primary-button";
 import FormInput from "../../shared/ui/input/form-input";
+import CustomSelect from "../../shared/ui/input/custom-select";
 import TooltipIconButton from "../../shared/ui/tooltip-icon-button";
 import { useProfileStore } from "../../app/store/profile/profile-store";
 import { useAgreementsStore } from "../../app/store/agreements/agreements-store";
@@ -79,10 +80,11 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
     error: false,
   });
   const [fileVersion, setFileVersion] = useState(0);
+  const [role, setRole] = useState("");
   const [selectedParties, setSelectedParties] = useState([]);
   const [query, setQuery] = useState("");
   const [parties, setParties] = useState([]);
-  const [partiesLoading, setPartiesLoading] = useState(isCreate);
+  const [partiesLoading, setPartiesLoading] = useState(false);
   const [partiesError, setPartiesError] = useState(false);
   const [partiesAttempt, setPartiesAttempt] = useState(0);
   const [busy, setBusy] = useState("");
@@ -95,7 +97,9 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
       : {};
   const closeMode = getAgreementCloseMode(agreement);
   const signUrl = getAgreementSignUrl(agreement);
-  const tooManySigners = isSignable && selectedParties.length > 1;
+  const isDriverAgreement = role === "driver";
+  const tooManyParties = (isDriverAgreement || isSignable) && selectedParties.length > 1;
+  const oneCounterpartyMessage = t(isDriverAgreement ? "agreements.driver_one_counterparty" : "agreements.signature_one_counterparty");
 
   useEffect(() => {
     if (!id) return;
@@ -169,7 +173,7 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
   }, [id, agreement, file, fileVersion]);
 
   useEffect(() => {
-    if (!isCreate) return;
+    if (!isCreate || !role) return;
     const controller = new AbortController();
     const timer = setTimeout(
       async () => {
@@ -177,6 +181,7 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
         setPartiesError(false);
         try {
           const results = await getAgreementCounterpartiesApi(
+            role,
             query.trim(),
             controller.signal,
           );
@@ -193,7 +198,17 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [isCreate, query, partiesAttempt]);
+  }, [isCreate, role, query, partiesAttempt]);
+
+  const changeRole = (event) => {
+    setRole(event.target.value);
+    setSelectedParties([]);
+    setParties([]);
+    setQuery("");
+    setPartiesLoading(true);
+    setPartiesError(false);
+    setActionError("");
+  };
 
   const selectFile = async (event) => {
     const nextFile = event.target.files?.[0];
@@ -225,8 +240,12 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
     if (busy || isValidating || detailsLoading) return;
     if (["accept", "deny"].includes(action) && !permissions.canRespond) return;
     if (action === "leave" && !permissions.canLeave) return;
-    if (isCreate && tooManySigners) {
-      setActionError(t("agreements.signature_one_counterparty"));
+    if (isCreate && !role) {
+      setActionError(t("agreements.choose_role"));
+      return;
+    }
+    if (isCreate && tooManyParties) {
+      setActionError(oneCounterpartyMessage);
       return;
     }
     if (
@@ -256,7 +275,7 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
     setNotice("");
     try {
       const data = isCreate
-        ? await createAgreementApi(file, selectedParties, isSignable)
+        ? await createAgreementApi(file, selectedParties, role, isSignable)
         : action === "update"
           ? await updateAgreementApi(id, file)
           : await actOnAgreementApi(id, action);
@@ -264,7 +283,7 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
       upsert(updated);
       setConfirmLeave(false);
       if (isCreate) {
-        onCreated(updated.id);
+        onCreated(updated.id, role);
         return;
       }
       setAgreement(updated);
@@ -409,6 +428,7 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
           >
             {t(isCreate ? "agreements.new_title" : "agreements.document_title")}
           </Typography>
+          {isCreate && role && <Chip size="small" variant="outlined" label={t(`agreements.role_${role}`)} sx={{ mt: 0.5 }} />}
           {agreement && (
             <Typography
               variant="caption"
@@ -436,9 +456,10 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
             disabled={
               Boolean(busy) ||
               isValidating ||
+              !role ||
               !file ||
               !selectedParties.length ||
-              tooManySigners ||
+              tooManyParties ||
               Boolean(fileError)
             }
             onClick={() => submit("create")}
@@ -529,6 +550,19 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
             </Typography>
             {isCreate ? (
               <>
+                <CustomSelect
+                  id="agreement-counterparty-role"
+                  fullWidth
+                  required
+                  disabled={Boolean(busy)}
+                  label={t("agreements.counterparty_role")}
+                  value={role}
+                  onChange={changeRole}
+                  options={[
+                    { value: "customer", label: t("agreements.role_customer") },
+                    { value: "driver", label: t("agreements.role_driver") },
+                  ]}
+                />
                 <Paper
                   variant="outlined"
                   sx={(theme) => ({
@@ -561,21 +595,23 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
                   </Box>
                 </Paper>
                 <Autocomplete
-                  multiple
+                  key={role || "no-role"}
+                  size="small"
+                  multiple={!isDriverAgreement}
                   options={parties}
-                  value={selectedParties}
+                  value={isDriverAgreement ? selectedParties[0] ?? null : selectedParties}
                   loading={partiesLoading}
                   filterSelectedOptions
                   getOptionDisabled={(option) =>
-                    isSignable &&
+                    !isDriverAgreement && isSignable &&
                     selectedParties.length >= 1 &&
                     !selectedParties.some(
                       (party) => String(party.id) === String(option.id),
                     )
                   }
-                  inputValue={query}
+                  inputValue={isDriverAgreement ? undefined : query}
                   filterOptions={(options) => options}
-                  disabled={Boolean(busy)}
+                  disabled={Boolean(busy) || !role}
                   slotProps={{
                     popper: {
                       modifiers: [
@@ -626,14 +662,14 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
                       setQuery(value);
                   }}
                   onChange={(_, value) => {
-                    setSelectedParties(value);
+                    setSelectedParties(isDriverAgreement ? (value ? [value] : []) : value);
                     setQuery("");
                     setActionError("");
                   }}
                   noOptionsText={t(
                     partiesError
                       ? "agreements.counterparties_error"
-                      : "agreements.no_counterparties",
+                      : isDriverAgreement ? "agreements.no_drivers" : "agreements.no_counterparties",
                   )}
                   renderOption={({ key, ...props }, option) => (
                     <Box component="li" key={key} {...props}>
@@ -643,8 +679,10 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
                   renderInput={(params) => (
                     <FormInput
                       {...params}
-                      label={t("agreements.choose_participants")}
-                      placeholder={t("agreements.search_counterparty")}
+                      fullWidth
+                      size="small"
+                      label={t(isDriverAgreement ? "ui.select_driver" : "agreements.choose_participants")}
+                      placeholder={t(isDriverAgreement ? "agreements.search_driver" : "agreements.search_counterparty")}
                       sx={{
                         "& .MuiInputBase-input": {
                           fontSize: { xs: 16, sm: "inherit" },
@@ -948,9 +986,14 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
                     "& .MuiFormControlLabel-label": { fontSize: 14 },
                   }}
                 />
-                {tooManySigners && (
+                {isDriverAgreement && isSignable && (
+                  <Typography variant="caption" color="text.secondary">
+                    {t("agreements.driver_signature_hint")}
+                  </Typography>
+                )}
+                {tooManyParties && (
                   <Alert severity="warning">
-                    {t("agreements.signature_one_counterparty")}
+                    {oneCounterpartyMessage}
                   </Alert>
                 )}
               </>

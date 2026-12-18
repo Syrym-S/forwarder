@@ -220,8 +220,7 @@ export const useTendersStore = create((set) => ({
       return data;
     } catch (e) {
       set({ isLoading: false });
-
-      console.error(e);
+      throw e;
     }
   },
 

@@ -18,6 +18,7 @@ import TooltipIconButton from "../../shared/ui/tooltip-icon-button";
 import ContactValue from "../../shared/ui/contact-value";
 import ParticipantLeads from "../../shared/ui/participant-leads";
 import ParticipantDetailsSkeleton from "../../shared/ui/participant-details-skeleton";
+import ParticipantAgreements from "../agreements/participant-agreements";
 
 const infoGridSx = {
   display: "grid",
@@ -162,6 +163,7 @@ const DriverDetailsModal = ({ selectedDriver, handleClear }) => {
                     >
                       {name}
                     </Typography>
+                    <ParticipantAgreements account={{ ...selectedDriver, ...driverDetails }} />
                   </Box>
                 </Box>
 

@@ -17,7 +17,7 @@ import ParticipantAgreements, {
 
 const DriverStep = ({ control, errors, setValue }) => {
   const { t } = useTranslation();
-  const agreementCatalog = useAgreements();
+  const agreementCatalog = useAgreements("driver");
   const selectedDriver = useWatch({
     control,
     name: "driver",

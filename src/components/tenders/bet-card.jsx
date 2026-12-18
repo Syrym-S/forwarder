@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { moneySpacingFormat } from "../../shared/helpers/money-spacing";
-import { Box, Chip, Typography } from "@mui/material";
+import { Alert, Box, Chip, Typography } from "@mui/material";
+import { useState } from "react";
 import { useTendersStore } from "../../app/store/tenders/tender-store";
 
 export const BetCard = ({ tender, bet }) => {
@@ -9,12 +10,21 @@ export const BetCard = ({ tender, bet }) => {
   const getTenderDetails = useTendersStore((state) => state.getTenderDetails);
   const isWinning = bet.status === "winning";
   const isBlocked = bet.in_black_list === true;
+  const [isAccepting, setIsAccepting] = useState(false);
+  const [actionError, setActionError] = useState("");
 
-  const handleAcceptBet = () => {
-    if (isBlocked) return;
-
-    acceptBet(tender.id, bet.index);
-    getTenderDetails(tender.id);
+  const handleAcceptBet = async () => {
+    if (isBlocked || isAccepting) return;
+    setIsAccepting(true);
+    setActionError("");
+    try {
+      await acceptBet(tender.id, bet.index);
+      await getTenderDetails(tender.id);
+    } catch (error) {
+      setActionError(error.response?.data?.message || error.message || t("agreements.action_error"));
+    } finally {
+      setIsAccepting(false);
+    }
   };
 
   return (
@@ -54,7 +64,7 @@ export const BetCard = ({ tender, bet }) => {
             size="small"
             color="primary"
             label={t("ui.select_as_winner")}
-            disabled={isBlocked}
+            disabled={isBlocked || isAccepting}
             onClick={handleAcceptBet}
             sx={{
               borderRadius: 2,
@@ -78,6 +88,7 @@ export const BetCard = ({ tender, bet }) => {
       {isBlocked && (
         <Typography variant="caption" color="error" display="block">{t("ui.blocked_driver_cannot_win")}</Typography>
       )}
+      {actionError && <Alert severity="error" sx={{ mt: 1 }}>{actionError}</Alert>}
     </Box>
   );
 };

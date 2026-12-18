@@ -58,7 +58,7 @@ export default function PartyDetails({
   detailed = false,
 }) {
   const { t } = useTranslation();
-  const { name, bin, isPerson, contacts } = getAgreementPartyDetails(party);
+  const { name, bin, iin, isPerson, contacts } = getAgreementPartyDetails(party);
   return (
     <Stack
       spacing={detailed ? 2 : 1.25}
@@ -96,15 +96,15 @@ export default function PartyDetails({
           >
             {name || t("ui.unnamed")}
           </Typography>
-          {(bin || isPerson) && (
+          {(bin || iin || isPerson) && (
             <Typography
               component="div"
               color="text.secondary"
               sx={{ mt: 0.5, fontSize: 12, lineHeight: 1.6 }}
             >
-              {bin ? (
+              {bin || iin ? (
                 <>
-                  {t("ui.bin")}:{" "}
+                  {t(bin ? "ui.bin" : "ui.iin")}:{" "}
                   <Box
                     component="span"
                     sx={{
@@ -113,7 +113,7 @@ export default function PartyDetails({
                       letterSpacing: "0.02em",
                     }}
                   >
-                    {bin}
+                    {bin || iin}
                   </Box>
                 </>
               ) : (

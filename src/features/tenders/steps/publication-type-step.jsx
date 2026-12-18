@@ -32,7 +32,7 @@ const PublicationTypeStep = ({
   setValue,
 }) => {
   const { t } = useTranslation();
-  const agreementCatalog = useAgreements();
+  const agreementCatalog = useAgreements("driver");
   const [selectedDriver, setSelectedDriver] = useState(null);
 
   const drivers = useDriverStore((state) => state.drivers);

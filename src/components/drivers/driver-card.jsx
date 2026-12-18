@@ -11,6 +11,7 @@ import {
 import BlockDriverModal from "./block-driver-modal";
 import InfoItem from "../../shared/ui/info-item";
 import BlockOutlinedIcon from "@mui/icons-material/BlockOutlined";
+import ParticipantAgreements from "../agreements/participant-agreements";
 
 const DriverCard = ({ driver, setSelectedDriver, handleBanDriver }) => {
   const { t } = useTranslation();
@@ -140,6 +141,7 @@ const DriverCard = ({ driver, setSelectedDriver, handleBanDriver }) => {
           <InfoItem label={t("ui.address")} value={driver?.legal_address} />
           <InfoItem label="Email" value={driver?.email} />
           <InfoItem label={t("ui.iin")} value={driver?.iin} />
+          <ParticipantAgreements account={driver} />
         </Stack>
       </Box>
       {isBlockModalOpen && !isBlocked && (

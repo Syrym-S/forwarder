@@ -25,7 +25,7 @@ import ParticipantAgreements, { AgreementsLookupStatus } from "../agreements/par
 
 const TenderParticipants = ({ tender }) => {
   const { t } = useTranslation();
-  const agreementCatalog = useAgreements();
+  const agreementCatalog = useAgreements("driver");
   const [openConfirm, setOpenConfirm] = useState(false);
   const [selectedDriver, setSelectedDriver] = useState(null);
   const [showParticipantField, setShowParticipantField] = useState(false);

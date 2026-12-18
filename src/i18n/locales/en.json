@@ -1,5 +1,11 @@
 {
   "agreements": {
+    "counterparty_role": "Counterparty role",
+    "choose_role": "Select the counterparty role: customer or driver.",
+    "search_driver": "Full name, IIN, company name or BIN",
+    "no_drivers": "No available drivers without an active agreement with you. Try searching by full name, IIN, company name or BIN.",
+    "driver_one_counterparty": "Select only one driver for the agreement.",
+    "driver_signature_hint": "A sole proprietor signs using their BIN; an individual signs using their IIN.",
     "signature_with_eds": "Sign with a digital signature",
     "sign": "Sign",
     "status_signed": "Signed",

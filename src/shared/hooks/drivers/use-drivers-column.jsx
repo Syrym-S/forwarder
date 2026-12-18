@@ -4,6 +4,7 @@ import TooltipIconButton from "../../ui/tooltip-icon-button";
 import { Chip, IconButton } from "@mui/material";
 import BlockOutlinedIcon from "@mui/icons-material/BlockOutlined";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
+import ParticipantAgreements from "../../../components/agreements/participant-agreements";
 
 const useDriversColumns = (
   onBlockDriver,
@@ -45,6 +46,14 @@ const useDriversColumns = (
             icon={<BlockOutlinedIcon />}
           />
         ) : null,
+    },
+    {
+      field: "agreement",
+      headerName: t("agreements.document_title"),
+      width: 280,
+      sortable: false,
+      filterable: false,
+      renderCell: ({ row }) => <ParticipantAgreements account={row} />,
     },
     {
       field: "email",
