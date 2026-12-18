@@ -1,0 +1,103 @@
+.forwarder-auth-mobile-background {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(135deg, #ffffff 0%, #edf2f7 45%, #b8c9dc 100%);
+}
+
+.forwarder-auth-mobile-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgb(255 255 255 / 70%) 10%, transparent 65%);
+}
+
+.forwarder-auth-mobile-panel {
+  position: absolute;
+  inset-inline: 0;
+  display: block;
+  width: 100%;
+  height: clamp(120px, 22vh, 200px);
+  height: clamp(120px, 22svh, 200px);
+  opacity: 0.85;
+}
+
+.forwarder-auth-mobile-panel--top {
+  top: var(--safe-top, env(safe-area-inset-top, 0px));
+}
+
+.forwarder-auth-mobile-panel--bottom {
+  bottom: var(--safe-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+.forwarder-auth-route {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.forwarder-auth-route--road {
+  stroke: rgb(111 145 186 / 38%);
+  stroke-width: 2.5;
+}
+
+.forwarder-auth-route--air {
+  stroke: rgb(108 144 188 / 40%);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 8;
+}
+
+.forwarder-auth-route--sea {
+  stroke: rgb(103 147 183 / 40%);
+  stroke-width: 1.8;
+  stroke-dasharray: 2 7;
+}
+
+.forwarder-auth-hub rect {
+  fill: rgb(255 255 255 / 85%);
+  stroke: rgb(139 168 204 / 45%);
+  stroke-width: 1;
+}
+
+.forwarder-auth-hub-icon.MuiSvgIcon-root {
+  width: 26px;
+  height: 26px;
+  color: #809dbf;
+}
+
+.forwarder-auth-vehicle-icon.MuiSvgIcon-root {
+  width: 28px;
+  height: 28px;
+  color: #6288b6;
+  filter: drop-shadow(0 2px 2px rgb(255 255 255 / 90%));
+}
+
+.forwarder-auth-vehicle--css-motion {
+  offset-rotate: 0deg;
+  animation: forwarder-auth-transport 60s linear infinite;
+}
+
+.forwarder-auth-vehicle--css-motion.forwarder-auth-vehicle--air {
+  offset-rotate: auto;
+}
+
+@keyframes forwarder-auth-transport {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+.forwarder-auth-vehicle--air .forwarder-auth-vehicle-icon {
+  transform: rotate(90deg);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@media (max-width: 600px) {
+  .forwarder-auth-mobile-background {
+    display: block;
+  }
+}

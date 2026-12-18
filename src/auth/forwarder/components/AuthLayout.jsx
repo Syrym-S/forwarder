@@ -1,9 +1,12 @@
+import MobileLogisticsBackground from "../../shared/MobileLogisticsBackground";
 import { Box, Paper } from "@mui/material";
 
 export default function AuthLayout({ children }) {
   return (
     <Box
       sx={{
+        position: "relative",
+        isolation: "isolate",
         minHeight: "100vh",
         bgcolor: "#f3f4f6",
         display: "flex",
@@ -11,9 +14,12 @@ export default function AuthLayout({ children }) {
         justifyContent: "center",
       }}
     >
+      <MobileLogisticsBackground />
       <Paper
         elevation={0}
         sx={{
+          position: "relative",
+          zIndex: 1,
           width: {
             xs: 320,
             md: 380,
