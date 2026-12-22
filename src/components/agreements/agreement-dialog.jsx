@@ -40,6 +40,7 @@ import {
   updateAgreementApi,
 } from "../../app/store/agreements/api";
 import {
+  getAgreementTitle,
   getAgreementRoles,
   getAgreementPermissions,
   getAgreementCloseMode,
@@ -60,7 +61,7 @@ function DateValue({ value }) {
 }
 
 export default function AgreementDialog({ id, onClose, onCreated }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const isCreate = !id;
   const roles = getAgreementRoles(window.APP_DATA?.features);
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("sm"));
@@ -71,6 +72,7 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
   const [detailsAttempt, setDetailsAttempt] = useState(0);
   const [detailsLoading, setDetailsLoading] = useState(Boolean(id));
   const [isSignable, setIsSignable] = useState(false);
+  const [title, setTitle] = useState("");
   const [file, setFile] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [fileError, setFileError] = useState("");
@@ -277,7 +279,7 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
     setNotice("");
     try {
       const data = isCreate
-        ? await createAgreementApi(file, selectedParties, role, isSignable)
+        ? await createAgreementApi(file, selectedParties, role, isSignable, title)
         : action === "update"
           ? await updateAgreementApi(id, file)
           : await actOnAgreementApi(id, action);
@@ -428,7 +430,9 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
             sx={{ fontSize: { xs: 18, sm: 20 } }}
             fontWeight={700}
           >
-            {t(isCreate ? "agreements.new_title" : "agreements.document_title")}
+            {isCreate
+              ? t("agreements.new_title")
+              : getAgreementTitle(agreement, t, i18n.resolvedLanguage || i18n.language)}
           </Typography>
           {isCreate && role && <Chip size="small" variant="outlined" label={t(`agreements.role_${role}`)} sx={{ mt: 0.5 }} />}
           {agreement && (
@@ -547,6 +551,23 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
               "& > *": { flexShrink: 0 },
             }}
           >
+            {isCreate && (
+              <FormInput
+                id="agreement-title"
+                name="title"
+                fullWidth
+                size="small"
+                label={t("ui.document_name")}
+                value={title}
+                onChange={(event) => setTitle(event.target.value)}
+                disabled={Boolean(busy)}
+                sx={{
+                  "& .MuiInputBase-input": {
+                    fontSize: { xs: 16, sm: "inherit" },
+                  },
+                }}
+              />
+            )}
             <Typography component="h3" fontSize={16} fontWeight={600}>
               {t("agreements.participants")}
             </Typography>

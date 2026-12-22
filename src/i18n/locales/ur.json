@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "{{participants}} کے ساتھ «{{title}}»",
     "counterparty_role": "دوسرے فریق کا کردار",
     "choose_role": "دوسرے فریق کا کردار منتخب کریں: گاہک یا ڈرائیور۔",
     "search_driver": "پورا نام، IIN، کمپنی کا نام یا BIN",

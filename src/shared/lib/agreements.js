@@ -33,6 +33,23 @@ export function normalizeAgreement(agreement) {
   };
 }
 
+export function getAgreementTitle(agreement, t, language) {
+  const title = agreement?.title?.trim() || t("agreements.document_title");
+  const participants = (agreement?.participants ?? [])
+    .filter((participant) => !participant.is_me)
+    .map((participant) =>
+      getAgreementPartyDetails(participant).name?.trim() || t("ui.unnamed"),
+    );
+  if (!participants.length) return title;
+  return t("agreements.title_with_participants", {
+    title,
+    participants: new Intl.ListFormat(language, {
+      style: "long",
+      type: "conjunction",
+    }).format(participants),
+  });
+}
+
 export function getAgreementStatus(agreement) {
   if (
     !agreement.is_active ||

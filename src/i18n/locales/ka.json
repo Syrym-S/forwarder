@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "„{{title}}“ {{participants}}-თან",
     "counterparty_role": "კონტრაგენტის როლი",
     "choose_role": "აირჩიეთ კონტრაგენტის როლი: დამკვეთი ან მძღოლი.",
     "search_driver": "სრული სახელი, IIN, კომპანიის სახელი ან BIN",

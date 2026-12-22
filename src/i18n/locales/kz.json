@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "{{participants}} қатысатын «{{title}}»",
     "counterparty_role": "Контрагенттің рөлі",
     "choose_role": "Контрагенттің рөлін таңдаңыз: тапсырыс беруші немесе жүргізуші.",
     "search_driver": "Аты-жөні, ЖСН, компания атауы немесе БСН",

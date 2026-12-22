@@ -32,9 +32,10 @@ export async function getAgreementCounterpartiesApi(role, query, signal) {
   return response.data.results ?? [];
 }
 
-export async function createAgreementApi(file, participants, role, isSignable = false) {
+export async function createAgreementApi(file, participants, role, isSignable = false, title = "") {
   const form = new FormData();
   form.append("file", file);
+  form.append("title", title.trim());
   form.append("role", role);
   participants.forEach((participant) => form.append("participants[]", participant.id));
   form.append("is_signable", String(isSignable));

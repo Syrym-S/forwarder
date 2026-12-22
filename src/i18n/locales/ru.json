@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "«{{title}}» с {{participants}}",
     "counterparty_role": "Роль контрагента",
     "choose_role": "Выберите роль контрагента: заказчик или водитель.",
     "search_driver": "ФИО, ИИН, название компании или БИН",

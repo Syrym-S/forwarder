@@ -12,11 +12,13 @@ import PeopleOutlineRoundedIcon from "@mui/icons-material/PeopleOutlineRounded";
 import ScheduleRoundedIcon from "@mui/icons-material/ScheduleRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { useTranslation } from "react-i18next";
+import { getAgreementTitle } from "../../shared/lib/agreements";
 import AgreementStatus from "./agreement-status";
 import PartyDetails from "./party-details";
 
 export default function AgreementCard({ agreement, onOpen }) {
   const { t, i18n } = useTranslation();
+  const title = getAgreementTitle(agreement, t, i18n.resolvedLanguage || i18n.language);
   const createdAt = agreement.created_at
     ? new Date(agreement.created_at)
     : null;
@@ -42,7 +44,7 @@ export default function AgreementCard({ agreement, onOpen }) {
     >
       <CardActionArea
         onClick={() => onOpen(agreement.id)}
-        aria-label={`${t("agreements.document_title")}: ${agreement.name}`}
+        aria-label={`${title}${agreement.name ? `: ${agreement.name}` : ""}`}
         sx={{
           height: "100%",
           display: "flex",
@@ -96,8 +98,21 @@ export default function AgreementCard({ agreement, onOpen }) {
                   overflowWrap: "anywhere",
                 }}
               >
-                {agreement.name}
+                {title}
               </Typography>
+              {agreement.name && (
+                <Typography
+                  variant="caption"
+                  sx={{
+                    display: "block",
+                    mt: 0.5,
+                    color: "text.secondary",
+                    overflowWrap: "anywhere",
+                  }}
+                >
+                  {agreement.name}
+                </Typography>
+              )}
               <Box sx={{ mt: 1 }}>
                 <AgreementStatus agreement={agreement} />
               </Box>

@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "{{participants}} ile “{{title}}”",
     "counterparty_role": "Karşı tarafın rolü",
     "choose_role": "Karşı tarafın rolünü seçin: müşteri veya sürücü.",
     "search_driver": "Ad soyad, IIN, şirket adı veya BIN",

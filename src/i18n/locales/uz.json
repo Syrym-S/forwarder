@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "{{participants}} bilan «{{title}}»",
     "counterparty_role": "Kontragent roli",
     "choose_role": "Kontragent rolini tanlang: buyurtmachi yoki haydovchi.",
     "search_driver": "F.I.Sh., IIN, kompaniya nomi yoki BIN",

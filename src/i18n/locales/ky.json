@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "{{participants}} менен «{{title}}»",
     "counterparty_role": "Контрагенттин ролу",
     "choose_role": "Контрагенттин ролун тандаңыз: буюртмачы же айдоочу.",
     "search_driver": "Аты-жөнү, ИИН, компаниянын аталышы же БИН",

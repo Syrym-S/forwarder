@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "“{{title}}” with {{participants}}",
     "counterparty_role": "Counterparty role",
     "choose_role": "Select the counterparty role: customer or driver.",
     "search_driver": "Full name, IIN, company name or BIN",

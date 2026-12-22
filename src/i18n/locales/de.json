@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "„{{title}}“ mit {{participants}}",
     "counterparty_role": "Rolle des Vertragspartners",
     "choose_role": "Wählen Sie die Rolle des Vertragspartners: Kunde oder Fahrer.",
     "search_driver": "Vollständiger Name, IIN, Firmenname oder BIN",

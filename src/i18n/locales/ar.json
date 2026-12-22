@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "«{{title}}» مع {{participants}}",
     "counterparty_role": "دور الطرف الآخر",
     "choose_role": "اختر دور الطرف الآخر: عميل أو سائق.",
     "search_driver": "الاسم الكامل أو IIN أو اسم الشركة أو BIN",

@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "与{{participants}}的《{{title}}》",
     "counterparty_role": "合同相对方角色",
     "choose_role": "请选择合同相对方的角色：客户或司机。",
     "search_driver": "姓名、IIN、公司名称或BIN",

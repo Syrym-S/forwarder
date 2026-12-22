@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "«{{title}}» бо {{participants}}",
     "counterparty_role": "Нақши контрагент",
     "choose_role": "Нақши контрагентро интихоб кунед: фармоишгар ё ронанда.",
     "search_driver": "Ному насаб, IIN, номи ширкат ё BIN",

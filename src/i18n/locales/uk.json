@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "«{{title}}» з {{participants}}",
     "counterparty_role": "Роль контрагента",
     "choose_role": "Виберіть роль контрагента: замовник або водій.",
     "search_driver": "ПІБ, ІІН, назва компанії або БІН",

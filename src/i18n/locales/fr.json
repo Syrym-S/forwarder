@@ -1,5 +1,6 @@
 {
   "agreements": {
+    "title_with_participants": "« {{title}} » avec {{participants}}",
     "counterparty_role": "Rôle du cocontractant",
     "choose_role": "Sélectionnez le rôle du cocontractant : client ou chauffeur.",
     "search_driver": "Nom complet, IIN, nom de l’entreprise ou BIN",
