@@ -1,7 +1,7 @@
-import { Box, Paper } from "@mui/material";
+import { Box } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import DataGrid from "../../shared/ui/drilldown-data-grid";
+import AppTable from "../../shared/ui/app-table";
 import ContactValue from "../../shared/ui/contact-value";
 import {
   formatAdvertisementDate,
@@ -108,31 +108,23 @@ const AdvertisementsTable = ({ advertisements, source = "my" }) => {
   ];
 
   return (
-    <Paper variant="outlined" sx={{ borderRadius: 3, overflow: "hidden" }}>
-      <Box sx={{ height: 560, width: "100%" }}>
-        <DataGrid
-          rows={advertisements}
-          columns={columns}
-          hideFooter
-          disableRowSelectionOnClick
-          onOpenRow={(row) =>
-            navigate(getAdvertisementDetailsPath(row.id, source))
-          }
-          sx={{
-            border: 0,
-            "& .MuiDataGrid-cell": { fontSize: 13 },
-            '& .MuiDataGrid-cell[data-field="status"]': {
-              display: "flex",
-              alignItems: "center",
-            },
-            '& .MuiDataGrid-cell[data-field="customer_phone"]': {
-              display: "flex",
-              alignItems: "center",
-            },
-          }}
-        />
-      </Box>
-    </Paper>
+    <AppTable
+      rows={advertisements}
+      columns={columns}
+      onOpenRow={(row) =>
+        navigate(getAdvertisementDetailsPath(row.id, source))
+      }
+      sx={{
+        '& .MuiDataGrid-cell[data-field="status"]': {
+          display: "flex",
+          alignItems: "center",
+        },
+        '& .MuiDataGrid-cell[data-field="customer_phone"]': {
+          display: "flex",
+          alignItems: "center",
+        },
+      }}
+    />
   );
 };
 

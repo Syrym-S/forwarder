@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
-import DataGrid from "../../shared/ui/drilldown-data-grid";
+import AppTable from "../../shared/ui/app-table";
 import { useGridApiRef } from "@mui/x-data-grid";
-import Paper from "@mui/material/Paper";
 import { useEffect, useRef, useState } from "react";
 import { Alert, Snackbar } from "@mui/material";
 import BlockDriverModal from "./block-driver-modal";
@@ -114,16 +113,7 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
   );
 
   return (
-    <Paper
-      ref={tableRef}
-      sx={{
-        my: "10px",
-        '&[data-show-pinned-divider="true"] .driver-link-cell, &[data-show-pinned-divider="true"] .driver-link-header':
-          {
-            boxShadow: "-2px 0 4px rgba(0, 0, 0, 0.08)",
-          },
-      }}
-    >
+    <>
       {driverToBlock && (
         <BlockDriverModal
           driver={driverToBlock}
@@ -131,8 +121,13 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
           onClose={() => setDriverToBlock(null)}
         />
       )}
-      <DataGrid
-        hideFooter
+      <AppTable
+        containerRef={tableRef}
+        containerSx={{
+          '&[data-show-pinned-divider="true"] .driver-link-cell, &[data-show-pinned-divider="true"] .driver-link-header': {
+            boxShadow: "-2px 0 4px rgba(0, 0, 0, 0.08)",
+          },
+        }}
         apiRef={apiRef}
         rows={drivers}
         onOpenRow={setSelectedDriver}
@@ -142,9 +137,6 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
         }
         columns={columns}
         sx={{
-          border: 0,
-          boxShadow: 0,
-          minHeight: "80vh",
           "& .driver-actions-cell, & .driver-actions-header, & .driver-link-cell, & .driver-link-header":
             {
               position: "sticky",
@@ -167,16 +159,9 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
             },
           "& .driver-actions-header, & .driver-link-header":
             {
-              backgroundColor: "background.paper",
+              backgroundColor: "background.default",
               zIndex: 3,
             },
-          "& .MuiDataGrid-row:nth-of-type(even)": {
-            backgroundColor: "#f5f7fa",
-          },
-
-          "& .MuiDataGrid-row:nth-of-type(odd)": {
-            backgroundColor: "#ffffff",
-          },
           "& .MuiDataGrid-row.driver-blocked": {
             backgroundColor: "#fff1f0",
             "&:hover": {
@@ -200,7 +185,7 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
           {copyNotice?.message}
         </Alert>
       </Snackbar>
-    </Paper>
+    </>
   );
 };
 

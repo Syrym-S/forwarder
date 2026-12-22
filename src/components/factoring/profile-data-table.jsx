@@ -1,11 +1,8 @@
+import AppTable from "../../shared/ui/app-table";
 import { useTranslation } from "react-i18next";
 import {
-  Box,
-  Paper,
-  Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableRow,
 } from "@mui/material";
 import { useProfileStore } from "../../app/store/profile/profile-store";
@@ -46,18 +43,16 @@ const ProfileDataTable = () => {
   ];
 
   return (
-    <TableContainer component={Box}>
-      <Table size="small">
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow>
-              <TableCell>{row.label}:</TableCell>
-              <TableCell>{row.value || t("ui.not_specified")}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+    <AppTable variant="static" size="small">
+      <TableBody>
+        {rows.map((row) => (
+          <TableRow key={row.label}>
+            <TableCell>{row.label}:</TableCell>
+            <TableCell>{row.value || t("ui.not_specified")}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </AppTable>
   );
 };
 

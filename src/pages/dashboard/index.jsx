@@ -179,8 +179,6 @@ const Dashboard = () => {
               borderColor: "divider",
               borderRadius: 3,
               "& > .MuiPaper-root": { boxShadow: "none", my: 0, height: 420 },
-              "& .MuiDataGrid-root": { border: 0, fontSize: 13 },
-              "& .MuiDataGrid-columnHeader": { bgcolor: "background.default" },
             }}
           >
             <Typography

@@ -122,7 +122,7 @@ const LeadListContainer = ({
       )}
 
       {isTableView && !isLeadsEmpty && (
-        <LeadsTable leads={leads} responsive={responsive} />
+        <LeadsTable leads={leads} />
       )}
 
       {isKanbanView && !isLeadsEmpty && <LeadKanbanTable leads={leads} />}
