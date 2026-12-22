@@ -40,6 +40,7 @@ import {
   updateAgreementApi,
 } from "../../app/store/agreements/api";
 import {
+  getAgreementRoles,
   getAgreementPermissions,
   getAgreementCloseMode,
   getAgreementPartyDetails,
@@ -61,6 +62,7 @@ function DateValue({ value }) {
 export default function AgreementDialog({ id, onClose, onCreated }) {
   const { t } = useTranslation();
   const isCreate = !id;
+  const roles = getAgreementRoles(window.APP_DATA?.features);
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("sm"));
   const profile = useProfileStore((state) => state.profileData);
   const upsert = useAgreementsStore((state) => state.upsert);
@@ -80,7 +82,7 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
     error: false,
   });
   const [fileVersion, setFileVersion] = useState(0);
-  const [role, setRole] = useState("");
+  const [role, setRole] = useState(roles.length === 1 ? roles[0] : "");
   const [selectedParties, setSelectedParties] = useState([]);
   const [query, setQuery] = useState("");
   const [parties, setParties] = useState([]);
@@ -550,7 +552,7 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
             </Typography>
             {isCreate ? (
               <>
-                <CustomSelect
+                {roles.length > 1 && <CustomSelect
                   id="agreement-counterparty-role"
                   fullWidth
                   required
@@ -558,11 +560,8 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
                   label={t("agreements.counterparty_role")}
                   value={role}
                   onChange={changeRole}
-                  options={[
-                    { value: "customer", label: t("agreements.role_customer") },
-                    { value: "driver", label: t("agreements.role_driver") },
-                  ]}
-                />
+                  options={roles.map((role) => ({ value: role, label: t(`agreements.role_${role}`) }))}
+                />}
                 <Paper
                   variant="outlined"
                   sx={(theme) => ({

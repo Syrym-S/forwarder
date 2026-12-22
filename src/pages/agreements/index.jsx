@@ -8,7 +8,7 @@ import AgreementCard from "../../components/agreements/agreement-card";
 import { useAgreements } from "../../shared/hooks/use-agreements";
 import PrimaryButton from "../../shared/ui/button/primary-button";
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
-import { isAgreementsEnabled } from "../../shared/lib/agreements";
+import { getAgreementRoles, isAgreementsEnabled } from "../../shared/lib/agreements";
 
 const PAGE_SIZE = 12;
 
@@ -25,8 +25,10 @@ export default function AgreementsPage() {
 
 function AgreementsContent() {
   const { t } = useTranslation();
-  const [showDrivers, setShowDrivers] = useState(false);
-  const role = showDrivers ? "driver" : "customer";
+  const roles = getAgreementRoles(window.APP_DATA?.features);
+  const canSwitchRoles = roles.length > 1;
+  const [showDrivers, setShowDrivers] = useState(roles[0] === "driver");
+  const role = canSwitchRoles ? (showDrivers ? "driver" : "customer") : roles[0];
   const { agreements, isLoading, error, reload } = useAgreements(role);
   const [searchParams, setSearchParams] = useSearchParams();
   const [isCreating, setIsCreating] = useState(false);
@@ -58,11 +60,11 @@ function AgreementsContent() {
           <PrimaryButton startIcon={<UploadFileOutlinedIcon />} onClick={() => setDialog({ create: true })} sx={{ minHeight: 44 }} text={t("agreements.upload")} />
         </Stack>
       </Box>
-      <FormControlLabel
+      {canSwitchRoles && <FormControlLabel
         control={<Switch checked={showDrivers} onChange={(_, checked) => { setShowDrivers(checked); setPage(1); }} />}
         label={t(showDrivers ? "ui.drivers" : "ui.customers")}
         sx={{ mb: 2 }}
-      />
+      />}
       {error && <Alert severity="error" action={<PrimaryButton variant="text" size="small" onClick={reload} text={t("agreements.retry")} />} sx={{ mb: 2 }}>{t("agreements.list_error")}</Alert>}
       {isLoading && <Box role="status" sx={{ textAlign: "center", p: 3 }}><CircularProgress aria-label={t("agreements.loading_contracts")} /></Box>}
       {!isLoading && !error && !sorted.length && <Alert severity="info">{t("agreements.empty")}</Alert>}

@@ -1,7 +1,21 @@
 export const MAX_AGREEMENT_FILE_SIZE = 30 * 1024 * 1024;
 
+export function getAgreementRoles(features) {
+  return [
+    ...(features?.agreements_required_customer_forwarder !== false
+      ? ["customer"]
+      : []),
+    ...(features?.agreements_required_forwarder_driver !== false
+      ? ["driver"]
+      : []),
+  ];
+}
+
 export function isAgreementsEnabled(features) {
-  return features?.agreements_required !== false;
+  return (
+    features?.agreements_required !== false &&
+    getAgreementRoles(features).length > 0
+  );
 }
 
 /** @typedef {{withdrew_at: string|null, account_id: string, is_me: boolean, status: string|null}} AgreementParticipant */
@@ -52,7 +66,10 @@ export function getAgreementPermissions(agreement) {
   const confirmedStatus = isSignable ? "signed" : "accepted";
   const me = agreement?.participants?.find((participant) => participant.is_me);
   const hasConfirmedCounterparty = agreement?.participants?.some(
-    (participant) => !participant.is_me && participant.status === confirmedStatus && !participant.withdrew_at,
+    (participant) =>
+      !participant.is_me &&
+      participant.status === confirmedStatus &&
+      !participant.withdrew_at,
   );
   const isOpen =
     Boolean(agreement?.is_active) &&
@@ -94,7 +111,11 @@ export function getAgreementSignUrl(agreement) {
 
 export function getAgreementsForAccount(agreements, account) {
   // Driver lists/search return an authoritative summary, including an explicit null.
-  if (account && Object.hasOwn(account, "agreement") && account.agreement !== undefined) {
+  if (
+    account &&
+    Object.hasOwn(account, "agreement") &&
+    account.agreement !== undefined
+  ) {
     return account.agreement?.status === "active" ? [account.agreement] : [];
   }
   const accountId = account?.account_id ?? account?.id;
@@ -151,9 +172,7 @@ export function getAgreementPartyDetails(party = {}) {
       !companyName &&
       !bin &&
       Boolean(
-        fio ||
-        iin ||
-        ["individual", "person", "physical"].includes(party.type),
+        fio || iin || ["individual", "person", "physical"].includes(party.type),
       ),
     contacts: uniqueContacts,
   };
@@ -175,7 +194,10 @@ export async function validateAgreementFile(file) {
 }
 
 // Fetch all pages so selectors also show contracts beyond the first page.
-export async function collectAgreements(fetchPage, { per_page = 100, ...params } = {}) {
+export async function collectAgreements(
+  fetchPage,
+  { per_page = 100, ...params } = {},
+) {
   const agreements = new Map();
   for (let page = 1; ; page += 1) {
     const response = await fetchPage({ ...params, page, per_page });
