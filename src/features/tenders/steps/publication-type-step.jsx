@@ -199,7 +199,7 @@ const PublicationTypeStep = ({
                   fontWeight: 500,
                   color: "color.slate_2",
                 }}
-              >{t("ui.participant_number", { value1: participant.fio || participant.participant_id })}
+              >{t("ui.participant_number", { value1: participant.person_fio || participant.participant_id })}
                 <ParticipantAgreements agreements={agreementCatalog.agreements} account={{ ...participant, id: participant.participant_id }} />
               </Typography>
             </Box>

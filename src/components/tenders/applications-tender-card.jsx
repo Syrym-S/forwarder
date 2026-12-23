@@ -229,7 +229,7 @@ const ApplicationsTenderCard = ({ tender }) => {
 
           <InfoBadge
             label={t("ui.vehicle_number")}
-            value={tender?.lead?.driver_vehicle_number}
+            value={tender?.lead?.vehicle_number}
             muted={isCancelled}
           />
 

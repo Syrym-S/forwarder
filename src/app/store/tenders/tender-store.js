@@ -54,9 +54,9 @@ export const useTendersStore = create((set) => ({
 
       set({
         isLoading: false,
-        count: response.data.total,
-        perPage: response.data.limit,
-        tenders: response.data.data,
+        count: response.data.count,
+        perPage: response.data.per_page,
+        tenders: response.data.results,
       });
     } catch (e) {
       console.error(e);
@@ -233,9 +233,9 @@ export const useTendersStore = create((set) => ({
 
       set({
         isLoading: false,
-        customerCount: response.data.total,
-        customerPerPage: response.data.limit,
-        customerTenders: response.data.data,
+        customerCount: response.data.count,
+        customerPerPage: response.data.per_page,
+        customerTenders: response.data.results,
       });
     } catch (e) {
       console.error(e);
@@ -291,9 +291,9 @@ export const useTendersStore = create((set) => ({
 
       set({
         isLoading: false,
-        historyCount: response.data.total,
-        historyPerPage: response.data.limit,
-        tendersHistory: response.data.data,
+        historyCount: response.data.count,
+        historyPerPage: response.data.per_page,
+        tendersHistory: response.data.results,
       });
     } catch (e) {
       console.error(e);

@@ -84,7 +84,7 @@ export const BetCard = ({ tender, bet }) => {
           color: "text.secondary",
         }}
         display="block"
-      >{t("ui.person_iin", { value1: bet.fio, value2: bet.iin })}</Typography>
+      >{t("ui.person_iin", { value1: bet.person_fio, value2: bet.person_iin })}</Typography>
       {isBlocked && (
         <Typography variant="caption" color="error" display="block">{t("ui.blocked_driver_cannot_win")}</Typography>
       )}

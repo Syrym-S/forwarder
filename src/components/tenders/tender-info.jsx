@@ -39,7 +39,7 @@ const TenderInfo = ({ tender }) => {
         <InfoItem label={t("ui.participants")} value={tender?.participants_count} />
         <InfoItem
           label={t("ui.vehicle_number")}
-          value={tender?.lead?.driver_vehicle_number || null}
+          value={tender?.lead?.vehicle_number || null}
         />
       </Box>
     </Section>

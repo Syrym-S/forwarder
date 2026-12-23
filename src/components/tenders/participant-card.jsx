@@ -36,7 +36,7 @@ const ParticipantCard = ({ tender, tender_id, participant }) => {
             color: "text.secondary",
           }}
           display="block"
-        >{t("ui.added_date", { value1: dayjs(participant.date).format("YYYY/MM/DD") })}</Typography>
+        >{t("ui.added_date", { value1: dayjs(participant.created_at).format("YYYY/MM/DD") })}</Typography>
 
         <Box
           sx={{
@@ -52,7 +52,7 @@ const ParticipantCard = ({ tender, tender_id, participant }) => {
               overflowWrap: "anywhere",
               color: "color.slate_2",
             }}
-          >{t("ui.person_name", { value1: participant.fio })}</Typography>
+          >{t("ui.person_name", { value1: participant.person_fio })}</Typography>
           <Typography
             sx={{
               fontWeight: 500,
@@ -60,7 +60,7 @@ const ParticipantCard = ({ tender, tender_id, participant }) => {
               overflowWrap: "anywhere",
               color: "color.slate_2",
             }}
-          >{t("ui.iin_value", { value1: participant.iin })}</Typography>
+          >{t("ui.iin_value", { value1: participant.person_iin })}</Typography>
         </Box>
       </Stack>
 

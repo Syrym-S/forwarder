@@ -2,9 +2,9 @@ import { api } from "../../client";
 
 //Эндпоинты респонсы своих созданных тендеров
 
-export const getTendersApi = async (params) => {
+export const getTendersApi = async (params = {}) => {
   const data = await api.get(`forwarder/v1/tenders`, {
-    params,
+    params: { per_page: 10, ...params },
   });
 
   return data;
@@ -75,9 +75,9 @@ export const deleteParticipantApi = async (tender_id, participant_id) => {
 };
 
 //Эндпоинты респонсы тендеров созданных Customer
-export const getCustomerTendersApi = async (params) => {
+export const getCustomerTendersApi = async (params = {}) => {
   const data = await api.get(`forwarder/v1/customer-tenders`, {
-    params,
+    params: { per_page: 10, ...params },
   });
 
   return data;
@@ -115,9 +115,9 @@ export const acceptBetApi = async (tender_id, bet_index) => {
 
 //История тендеров
 
-export const getTendersHistoryApi = async (params) => {
+export const getTendersHistoryApi = async (params = {}) => {
   const data = await api.get(`forwarder/v1/my-tenders/history`, {
-    params,
+    params: { per_page: 10, ...params },
   });
 
   return data;

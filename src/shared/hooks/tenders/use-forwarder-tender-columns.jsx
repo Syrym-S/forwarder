@@ -45,10 +45,10 @@ const useForwarderTenderColumns = () => {
       ),
     },
     {
-      field: "driver_vehicle_number",
+      field: "vehicle_number",
       headerName: t("ui.vehicle_number"),
       width: 180,
-      valueGetter: (_, row) => row?.lead?.driver_vehicle_number || "",
+      valueGetter: (_, row) => row?.lead?.vehicle_number || "",
       renderCell: ({ value }) => value || t("ui.not_specified"),
     },
     {

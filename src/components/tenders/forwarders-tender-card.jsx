@@ -162,7 +162,7 @@ const ForwardersTenderCard = ({ tender }) => {
           <InfoItem label={t("ui.participant_count")} value={tender?.bets_count} />
           <InfoItem
             label={t("ui.vehicle_number")}
-            value={tender?.lead?.driver_vehicle_number || null}
+            value={tender?.lead?.vehicle_number || null}
           />
         </Box>
       </Stack>
