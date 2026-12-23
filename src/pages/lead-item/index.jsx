@@ -279,13 +279,13 @@ const LeadItem = () => {
 
             <Tab
               value={LEAD_TABS.customer_chat}
-              disabled={isDraft || !leadData.customer?.name}
+              disabled={isDraft || !leadData.customer?.company_name}
               label={t("ui.customer_chat")}
             />
 
             <Tab
               value={LEAD_TABS.driver_chat}
-              disabled={isDraft || !leadData.driver?.fio}
+              disabled={isDraft || !leadData.driver?.person_fio}
               label={t("ui.driver_chat")}
             />
 

@@ -63,7 +63,7 @@ const LeadDriverInfo = ({
       </Section>
     );
 
-  if (!driver?.fio && !driver?.id)
+  if (!driver?.person_fio && !driver?.id)
     return (
       <Section title={t("ui.driver")} icon={<PersonOutlinedIcon color="primary" />}>
         <EmptyInfo
@@ -134,7 +134,7 @@ const LeadDriverInfo = ({
         <InfoItem
           className="lead-field-wide lead-driver-name"
           label={t("ui.full_name")}
-          value={driver.fio}
+          value={driver.person_fio}
           sx={theme => ({
             [theme.breakpoints.down("sm")]: {
               ".lead-details-page &": {
@@ -186,11 +186,11 @@ const LeadDriverInfo = ({
             }
           })}
         />
-        {driver.phone && (
+        {driver.person_phone && (
           <InfoItem
             className="lead-field-wide lead-driver-phone"
             label={t("ui.phone")}
-            value={driver.phone}
+            value={driver.person_phone}
             sx={theme => ({
               [theme.breakpoints.down("sm")]: {
                 ".lead-details-page &": {

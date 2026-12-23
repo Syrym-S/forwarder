@@ -33,9 +33,9 @@ const useLeadsColumns = () => {
       field: "driver",
       headerName: t("active_leads.driver"),
       width: 200,
-      valueGetter: (_, row) => row?.driver?.fio || "",
+      valueGetter: (_, row) => row?.driver?.person_fio || "",
       renderCell: ({ row }) => {
-        return <Box>{row?.driver?.fio || "-"}</Box>;
+        return <Box>{row?.driver?.person_fio || "-"}</Box>;
       },
     },
     {
@@ -49,9 +49,9 @@ const useLeadsColumns = () => {
       field: "customer",
       headerName: t("active_leads.customer"),
       width: 200,
-      valueGetter: (_, row) => row?.customer?.name || "",
+      valueGetter: (_, row) => row?.customer?.company_name || "",
       renderCell: ({ row }) => {
-        return <Box>{row?.customer?.name || "-"}</Box>;
+        return <Box>{row?.customer?.company_name || "-"}</Box>;
       },
     },
     {

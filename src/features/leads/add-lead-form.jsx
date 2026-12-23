@@ -179,7 +179,7 @@ const AddLeadForm = ({
 
       const payload = mapCreateLeadFormToApi(data, { isDraft });
       if (withoutDriver) {
-        delete payload.driver;
+        delete payload.driver_id;
       }
       if (isDraft || !isEdit) {
         payload.is_draft = isDraft;

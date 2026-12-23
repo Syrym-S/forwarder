@@ -59,7 +59,7 @@ const DriverStep = ({ control, errors, setValue }) => {
               id="lead-driver-search"
               inputValue={inputValue}
               options={drivers}
-              getOptionLabel={(option) => option?.fio || t("ui.unnamed")}
+              getOptionLabel={(option) => option?.person_fio || option?.fio || t("ui.unnamed")}
               getOptionDisabled={(option) => option.in_black_list === true}
               filterOptions={(options) => options}
               value={field.value ?? null}
@@ -69,12 +69,12 @@ const DriverStep = ({ control, errors, setValue }) => {
                 if (!value) return null;
 
                 return (
-                  selectedDriver?.fio && (
+                  (selectedDriver?.person_fio || selectedDriver?.fio) && (
                     <Chip
                       variant="filled"
                       color={value.in_black_list === true ? "error" : "primary"}
-                      label={value.fio}
-                      title={value.fio}
+                      label={value.person_fio || value.fio}
+                      title={value.person_fio || value.fio}
                       sx={{
                         "& .MuiChip-label": {
                           display: "-webkit-box",

@@ -112,9 +112,9 @@ export const useLeadsStore = create((set, get) => ({
       const leads = [...(response.data.results || [])];
       if (allPages) {
         const perPage = Number(response.data.per_page) || leads.length;
-        const total = Number(response.data.count ?? response.data.total) || 0;
+        const count = Number(response.data.count) || 0;
         const pageCount = Number(response.data.last_page ?? response.data.total_pages)
-          || (perPage > 0 ? Math.ceil(total / perPage) : 1);
+          || (perPage > 0 ? Math.ceil(count / perPage) : 1);
 
         for (let page = 2; page <= pageCount; page += 1) {
           const nextResponse = await requestLeads({ ...requestParams, page });
@@ -130,7 +130,7 @@ export const useLeadsStore = create((set, get) => ({
           ...lead,
           is_draft: isDraftLead(requestParams) || isDraftLead(lead),
         })),
-        count: response.data.count ?? response.data.total ?? (allPages ? leads.length : 0),
+        count: response.data.count ?? (allPages ? leads.length : 0),
         perPage: response.data.per_page,
         isLoading: false,
       });

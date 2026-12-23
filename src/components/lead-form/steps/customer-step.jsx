@@ -15,7 +15,7 @@ import ParticipantAgreements, {
 } from "../../agreements/participant-agreements";
 
 const hasCustomer = (customer) =>
-  Boolean(customer?.id || customer?.name?.trim());
+  Boolean(customer?.id || customer?.company_name?.trim() || customer?.name?.trim());
 
 const CustomerStep = ({ control, errors, setValue }) => {
   const { t } = useTranslation();
@@ -66,7 +66,7 @@ const CustomerStep = ({ control, errors, setValue }) => {
               filterOptions={(options) => options}
               value={hasCustomer(field.value) ? field.value : null}
               getOptionLabel={(option) =>
-                option?.name || t("lead_form.untitled")
+                option?.company_name || option?.name || t("lead_form.untitled")
               }
               loading={isLoading}
               isOptionEqualToValue={(option, value) =>
@@ -82,8 +82,8 @@ const CustomerStep = ({ control, errors, setValue }) => {
                   <Chip
                     variant="filled"
                     color="primary"
-                    label={value.name || t("lead_form.untitled")}
-                    title={value.name}
+                    label={value.company_name || value.name || t("lead_form.untitled")}
+                    title={value.company_name || value.name}
                     sx={{
                       "& .MuiChip-label": {
                         display: "-webkit-box",
@@ -153,7 +153,7 @@ const CustomerStep = ({ control, errors, setValue }) => {
                         overflowWrap: "anywhere",
                       }}
                     >
-                      {option.name || t("lead_form.untitled")}
+                      {option.company_name || option.name || t("lead_form.untitled")}
                     </Typography>
                     {option.type && (
                       <Typography

@@ -84,7 +84,7 @@ const RateDriverModal = ({ onClose, onConfirm, driver }) => {
           color="text.secondary"
           sx={{ mt: 1, overflowWrap: "anywhere" }}
         >
-          {driver?.fio || t("ui.driver")}
+          {driver?.person_fio || t("ui.driver")}
         </Typography>
       </Box>
 

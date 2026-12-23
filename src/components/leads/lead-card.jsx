@@ -19,13 +19,13 @@ const LeadCard = ({ lead }) => {
   const participants = [
     {
       label: "active_leads.driver",
-      name: lead.driver?.fio,
+      name: lead.driver?.person_fio,
       icon: PersonOutlineRounded,
       vehicle: lead.driver?.vehicle_number,
     },
     {
       label: "active_leads.customer",
-      name: lead.customer?.name,
+      name: lead.customer?.company_name,
       icon: BusinessOutlined,
     },
   ];

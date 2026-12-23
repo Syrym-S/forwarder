@@ -100,10 +100,11 @@ export function mapCreateLeadFormToApi(form, { isDraft = false } = {}) {
       payload[name] = value;
     }
   }
-  addIfHasValue(payload, "loading_date", form.loadingDate);
+  addIfHasValue(payload, "start_at", form.start_at);
+  addIfHasValue(payload, "end_at", form.end_at);
   addIfHasValue(payload, "description", normalizeText(form.description));
-  addIfHasValue(payload, "driver", form.driver?.id);
-  addIfHasValue(payload, "customer", form.customer?.id);
+  addIfHasValue(payload, "driver_id", form.driver?.id);
+  addIfHasValue(payload, "customer_id", form.customer?.id);
   addIfHasValue(payload, "documents", form.documents);
 
   addNumberIfHasValue(payload, "from_lat", hasValue(form.fromLat) ? form.fromLat : form.from_location?.lat);

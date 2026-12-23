@@ -47,7 +47,7 @@ const LeadCustomerInfo = ({ leadData, canDetach = false }) => {
       </Section>
     );
 
-  if (!customer?.name)
+  if (!customer?.company_name)
     return (
       <Section
         title={t("ui.customer_details_2")}
@@ -96,7 +96,7 @@ const LeadCustomerInfo = ({ leadData, canDetach = false }) => {
         <InfoItem
           className="lead-field-wide"
           label={t("ui.name")}
-          value={customer.name}
+          value={customer.company_name}
           sx={theme => ({
             [theme.breakpoints.down("sm")]: {
               ".lead-details-page &": {
@@ -105,12 +105,12 @@ const LeadCustomerInfo = ({ leadData, canDetach = false }) => {
             }
           })}
         />
-        <InfoItem label={t("ui.phone")} value={customer.tel} />
-        <InfoItem label={t("ui.bin")} value={customer.bin} />
+        <InfoItem label={t("ui.phone")} value={customer.person_phone} />
+        <InfoItem label={t("ui.bin")} value={customer.company_bin} />
         <InfoItem
           className="lead-field-wide"
           label={t("ui.contact_person")}
-          value={customer.contact_person}
+          value={customer.person_fio}
           sx={theme => ({
             [theme.breakpoints.down("sm")]: {
               ".lead-details-page &": {
