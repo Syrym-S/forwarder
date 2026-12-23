@@ -52,7 +52,7 @@ export function createNotificationsState({
             }),
             isLoading: false,
             error: null,
-            total: response.data.total,
+            total: response.data.count,
             perPage: response.data.per_page,
           };
         });

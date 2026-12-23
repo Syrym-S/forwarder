@@ -48,8 +48,8 @@ const DriverDetailsModal = ({ selectedDriver, handleClear }) => {
   const error = useDriverStore((state) => state.error);
   const isLoading = isDetailsLoading || (!driverDetails && !error);
   const name =
-    driverDetails?.fio ||
-    selectedDriver?.fio ||
+    driverDetails?.person_fio ||
+    selectedDriver?.person_fio ||
     t("ui.full_name_not_specified");
   const leads = Array.isArray(driverDetails?.leads) ? driverDetails.leads : [];
 
@@ -174,11 +174,11 @@ const DriverDetailsModal = ({ selectedDriver, handleClear }) => {
                   <Box sx={infoGridSx}>
                     <InfoItem
                       label={t("ui.full_name")}
-                      value={driverDetails.fio || null}
+                      value={driverDetails.person_fio || null}
                     />
                     <InfoItem
                       label={t("ui.iin")}
-                      value={driverDetails.iin || null}
+                      value={driverDetails.person_iin || null}
                     />
                     <InfoItem
                       label={t("ui.residency_status")}
@@ -203,9 +203,9 @@ const DriverDetailsModal = ({ selectedDriver, handleClear }) => {
                     <InfoItem
                       label={t("ui.phone")}
                       value={
-                        driverDetails.phone ? (
+                        driverDetails.person_phone ? (
                           <ContactValue
-                            value={driverDetails.phone}
+                            value={driverDetails.person_phone}
                             type="phone"
                           />
                         ) : null
@@ -237,8 +237,8 @@ const DriverDetailsModal = ({ selectedDriver, handleClear }) => {
                     <InfoItem
                       label={t("ui.director_fio")}
                       value={
-                        (driverDetails.director_fio ??
-                          selectedDriver?.director_fio) ||
+                        (driverDetails.company_director_fio ??
+                          selectedDriver?.company_director_fio) ||
                         null
                       }
                     />

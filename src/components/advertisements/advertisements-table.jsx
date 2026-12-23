@@ -38,7 +38,7 @@ const AdvertisementsTable = ({ advertisements, source = "my" }) => {
       cellClassName: "row-action-cell",
       headerName: `${t("ui.customer")}: ${t("ui.phone_2")}`,
       width: 260,
-      valueGetter: (_, row) => String(row.lead?.customer?.tel ?? "").trim(),
+      valueGetter: (_, row) => String(row.lead?.customer?.person_phone ?? "").trim(),
       renderCell: ({ value }) => value ? (
         <Box
           data-no-row-open

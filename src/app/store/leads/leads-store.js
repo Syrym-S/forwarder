@@ -673,7 +673,7 @@ export const useLeadsStore = create((set, get) => ({
       const response = await getMessageParticipantInfoApi(lead_id, messageType);
 
       set({
-        participantData: response.data.data,
+        participantData: response.data.results,
         isParticipantLoading: false,
       });
 

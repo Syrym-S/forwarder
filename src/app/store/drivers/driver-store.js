@@ -90,7 +90,7 @@ export const useDriverStore = create((set) => ({
       const response = await createDriverApi(payload);
 
       set({
-        inviteLink: response.data.invite_link,
+        inviteLink: response.data.credentials?.login_url ?? response.data.login_url ?? null,
         isLoading: false,
       });
       return response;

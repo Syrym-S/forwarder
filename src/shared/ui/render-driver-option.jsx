@@ -11,8 +11,8 @@ import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import ParticipantAgreements from "../../components/agreements/participant-agreements";
 
 export default function renderDriverOption({ key, ...props }, option, _state, agreements = []) {
-  const name = option.fio?.trim() || appI18n.t("ui.unnamed");
-  const initials = option.fio?.trim()
+  const name = option.person_fio?.trim() || appI18n.t("ui.unnamed");
+  const initials = option.person_fio?.trim()
     .split(/\s+/)
     .slice(0, 2)
     .map((part) => part.charAt(0))
@@ -21,14 +21,14 @@ export default function renderDriverOption({ key, ...props }, option, _state, ag
   const rating = Number(option.rating);
   const hasRating = Number.isFinite(rating) && rating > 0 && rating <= 5;
   const isBlocked = option.in_black_list === true;
-  const phone = option.phone ? String(option.phone).trim() : "";
+  const phone = option.person_phone ? String(option.person_phone).trim() : "";
   const details = [
     {
       icon: PhoneOutlinedIcon,
       label: appI18n.t("ui.phone"),
       value: phone ? (phone.startsWith("+") ? phone : `+${phone}`) : "",
     },
-    { icon: BadgeOutlinedIcon, label: appI18n.t("ui.iin"), value: option.iin },
+    { icon: BadgeOutlinedIcon, label: appI18n.t("ui.iin"), value: option.person_iin },
     { icon: EmailOutlinedIcon, label: "Email", value: option.email },
   ].filter(({ value }) => value);
 

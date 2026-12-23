@@ -58,7 +58,7 @@ export default function PartyDetails({
   detailed = false,
 }) {
   const { t } = useTranslation();
-  const { name, bin, iin, isPerson, contacts } = getAgreementPartyDetails(party);
+  const { name, address, bin, iin, isPerson, contacts } = getAgreementPartyDetails(party);
   return (
     <Stack
       spacing={detailed ? 2 : 1.25}
@@ -123,6 +123,11 @@ export default function PartyDetails({
           )}
         </Box>
       </Stack>
+      {detailed && address && (
+        <Typography variant="body2" color="text.secondary">
+          {t("ui.company_address")}: {address}
+        </Typography>
+      )}
       {!party?.is_me &&
         contacts.map((person, index) => (
           <Stack

@@ -54,7 +54,7 @@ const CustomerCard = ({ customer, setSelectedCustomer }) => {
               fontWeight: 500,
             }}
           >
-            {customer?.name}
+            {customer?.company_name}
           </Typography>
         </Stack>
 
@@ -74,8 +74,8 @@ const CustomerCard = ({ customer, setSelectedCustomer }) => {
           my: 2,
         }}
       >
-        <InfoItem label="BIN" value={customer?.bin} />
-        <InfoItem label={t("ui.customer_addresses")} value={customer?.legal_address} />
+        <InfoItem label="BIN" value={customer?.company_bin} />
+        <InfoItem label={t("ui.customer_addresses")} value={customer?.company_address} />
       </Box>
     </Box>
   );

@@ -21,7 +21,7 @@ const useDriversColumns = (
       width: 200,
     },
     {
-      field: "fio",
+      field: "person_fio",
       headerName: t("ui.full_name"),
       width: 200,
     },
@@ -61,7 +61,7 @@ const useDriversColumns = (
       width: 200,
     },
     {
-      field: "iin",
+      field: "person_iin",
       headerName: t("ui.iin"),
       width: 200,
     },
@@ -74,11 +74,11 @@ const useDriversColumns = (
       ),
     },
     {
-      field: "legal_address",
+      field: "company_address",
       headerName: t("ui.address"),
       width: 200,
       renderCell: ({ row }) => (
-        <>{row?.legal_address || t("ui.not_specified")}</>
+        <>{row?.company_address || t("ui.not_specified")}</>
       ),
     },
     {

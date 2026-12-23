@@ -159,17 +159,21 @@ export function getAgreementPartyDetails(party = {}) {
   const companyName =
     party.company_name || party.companyName || party.company?.name || "";
   const bin =
-    party.bin ||
     party.company_bin ||
+    party.bin ||
     party.companyBin ||
     party.company?.bin ||
     "";
-  const fio = party.fio || party.personFio || party.person?.fio || "";
-  const iin = party.iin || party.personIin || party.person?.iin || "";
-  const phone = party.phone || party.personPhone || party.person?.phone || "";
+  const fio = party.person_fio || party.fio || party.personFio || party.person?.fio || "";
+  const iin = party.person_iin || party.iin || party.personIin || party.person?.iin || "";
+  const phone = party.person_phone || party.phone || party.personPhone || party.person?.phone || "";
   const email = party.email || party.personEmail || party.person?.email || "";
   const persons = Array.isArray(party.persons) ? party.persons : [];
-  const contacts = [{ fio, phone, email }, ...persons].filter(
+  const contacts = [{ fio, phone, email }, ...persons.map((person) => ({
+    fio: person?.person_fio || person?.fio || "",
+    phone: person?.person_phone || person?.phone || "",
+    email: person?.email || "",
+  }))].filter(
     (person) => person && (person.fio || person.phone || person.email),
   );
   const uniqueContacts = contacts.filter(
@@ -183,6 +187,7 @@ export function getAgreementPartyDetails(party = {}) {
   );
   return {
     name: companyName || party.name || fio,
+    address: party.company_address || "",
     bin,
     iin,
     isPerson:

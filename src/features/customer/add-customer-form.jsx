@@ -29,26 +29,26 @@ const ORGANIZATION_TYPES = [
 ];
 
 const defaultValues = {
-  full_name: "",
-  type: "",
-  bin: "",
-  bik: "",
-  legal_address: "",
-  account_number: "",
+  company_name: "",
+  company_type: "",
+  company_bin: "",
+  company_bik: "",
+  company_address: "",
+  company_account: "",
   person_fio: "",
   person_phone: "",
   person_iin: "",
-  person_email: "",
+  email: "",
   person_document_issue_date: "",
   person_document_issued_by: "",
 };
 
 const OPTIONAL_FIELDS = new Set([
-  "type",
-  "bin",
-  "legal_address",
-  "bik",
-  "account_number",
+  "company_type",
+  "company_bin",
+  "company_address",
+  "company_bik",
+  "company_account",
   "person_document_issue_date",
   "person_document_issued_by",
 ]);
@@ -117,12 +117,12 @@ const AddCustomerForm = ({ open, handleClose }) => {
 
       for (const [name, message] of fieldErrors) {
         const field = name === "iin" ? "person_iin" : name;
-        if (field !== "bin" && field !== "person_iin") continue;
+        if (field !== "company_bin" && field !== "person_iin") continue;
 
         setError(field, {
           type: "server",
           message: (Array.isArray(message) ? message.join(" ") : message)
-            || t(field === "bin" ? "ui.bin_twelve_digits" : "ui.iin_twelve_digits"),
+            || t(field === "company_bin" ? "ui.bin_twelve_digits" : "ui.iin_twelve_digits"),
         });
         inlineErrorCount++;
       }
@@ -184,7 +184,7 @@ const AddCustomerForm = ({ open, handleClose }) => {
             <Typography component="h3" sx={{ ...sectionTitleSx, gridColumn: "1 / -1", mb: 0 }}>{t("ui.company_information")}</Typography>
 
             <Controller
-              name="full_name"
+              name="company_name"
               control={control}
               rules={requiredRules}
               render={({ field: { ref, ...field }, fieldState }) => (
@@ -202,7 +202,7 @@ const AddCustomerForm = ({ open, handleClose }) => {
             />
 
             <Controller
-              name="type"
+              name="company_type"
               control={control}
               render={({ field, fieldState }) => (
                 <Autocomplete
@@ -226,7 +226,7 @@ const AddCustomerForm = ({ open, handleClose }) => {
               )}
             />
             <Controller
-              name="bin"
+              name="company_bin"
               control={control}
               rules={{
                 validate: (value) => !value?.trim() || /^\d{12}$/.test(value) || t("ui.bin_twelve_digits"),
@@ -245,7 +245,7 @@ const AddCustomerForm = ({ open, handleClose }) => {
             />
 
             <Controller
-              name="legal_address"
+              name="company_address"
               control={control}
               render={({ field, fieldState }) => (
                 <TextField
@@ -260,7 +260,7 @@ const AddCustomerForm = ({ open, handleClose }) => {
             />
 
             <Controller
-              name="bik"
+              name="company_bik"
               control={control}
               render={({ field, fieldState }) => (
                 <TextField
@@ -275,7 +275,7 @@ const AddCustomerForm = ({ open, handleClose }) => {
             />
 
             <Controller
-              name="account_number"
+              name="company_account"
               control={control}
               render={({ field, fieldState }) => (
                 <TextField
@@ -345,7 +345,7 @@ const AddCustomerForm = ({ open, handleClose }) => {
 
               <Grid size={{ xs: 12, sm: 6 }}>
                 <Controller
-                  name="person_email"
+                  name="email"
                   control={control}
                   rules={{
                     ...requiredRules,

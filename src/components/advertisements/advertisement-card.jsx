@@ -17,7 +17,7 @@ import { RenderStatusContent } from "../../shared/ui/render-status";
 const AdvertisementCard = ({ advertisement, source = "my" }) => {
   const { t } = useTranslation();
   const lead = advertisement.lead || {};
-  const customerPhone = String(lead.customer?.tel ?? "").trim();
+  const customerPhone = String(lead.customer?.person_phone ?? "").trim();
   const cargoNames = lead.cargos
     ?.map((cargo) => cargo.name)
     .filter(Boolean)

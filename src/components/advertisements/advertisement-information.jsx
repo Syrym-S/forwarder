@@ -18,7 +18,7 @@ const AdvertisementInformation = ({ advertisement }) => {
 
   const isCustomerCreated = advertisement.type_source === ROLES.customer;
   const customerInfo = advertisement.lead?.customer;
-  const customerPhone = String(customerInfo?.tel ?? "").trim();
+  const customerPhone = String(customerInfo?.person_phone ?? "").trim();
 
   return (
     <Box component="section" aria-label={t("advertisements.information")}>

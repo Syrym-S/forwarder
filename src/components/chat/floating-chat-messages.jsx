@@ -164,7 +164,7 @@ const FloatingChatMessages = ({ chat }) => {
     if (!isSupport)
       getMessageParticipantInfoApi(leadId, chatType)
         .then((response) => {
-          if (!disposed) setParticipants(response.data.data ?? []);
+          if (!disposed) setParticipants(response.data.results ?? []);
         })
         .catch(() => {
           if (!disposed)

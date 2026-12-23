@@ -101,7 +101,7 @@ const PublicationTypeStep = ({
           options={drivers}
           getOptionDisabled={(option) => option.in_black_list === true}
           value={selectedDriver}
-          getOptionLabel={(option) => option?.fio ?? ""}
+          getOptionLabel={(option) => option?.person_fio ?? ""}
           isOptionEqualToValue={(option, value) => option?.id === value?.id}
           onChange={onDriverChange}
           renderOption={(props, option) => renderDriverOption(props, option, undefined, agreementCatalog.agreements)}
@@ -169,7 +169,7 @@ const PublicationTypeStep = ({
                   fontWeight: 500,
                   color: "color.slate_2",
                 }}
-              >{t("ui.participant_number", { value1: participant?.fio })}
+              >{t("ui.participant_number", { value1: participant?.person_fio })}
                 <ParticipantAgreements agreements={agreementCatalog.agreements} account={participant} />
               </Typography>
 

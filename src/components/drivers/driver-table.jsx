@@ -65,10 +65,8 @@ const DriversTable = ({ drivers, setSelectedDriver, handleBanDriver }) => {
       const link =
         typeof data === "string"
           ? data
-          : data?.login_url_android ||
-            data?.login_url_ios ||
+          : data?.login_url ||
             data?.invite_link ||
-            data?.login_url ||
             data?.login_link ||
             data?.link ||
             data?.url;

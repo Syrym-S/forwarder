@@ -10,19 +10,19 @@ const useCustomersColumns = () => {
       width: 80,
     },
     {
-      field: "name",
+      field: "company_name",
       headerName: t("ui.name_2"),
       minWidth: 200,
       flex: 1,
     },
-    { field: "bin", headerName: t("ui.bin"), width: 150 },
+    { field: "company_bin", headerName: t("ui.bin"), width: 150 },
     {
-      field: "type",
+      field: "company_type",
       headerName: t("ui.company_type"),
       width: 170,
     },
     {
-      field: "legal_address",
+      field: "company_address",
       headerName: t("ui.address"),
       minWidth: 240,
       flex: 1.2,

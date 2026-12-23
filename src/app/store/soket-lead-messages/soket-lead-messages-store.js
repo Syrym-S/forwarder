@@ -5,6 +5,7 @@ import { getChatsApi } from "./api";
 export const useSoketLeadMessagesStore = create((set) => ({
   leadMessages: [],
   chats: [],
+  count: 0,
   isChatsLoading: false,
   chatsError: null,
 
@@ -12,10 +13,9 @@ export const useSoketLeadMessagesStore = create((set) => ({
     set({ isChatsLoading: true, chatsError: null });
     try {
       const response = await getChatsApi();
-      const data = response.data?.data ?? response.data;
-      const chats = Array.isArray(data) ? data : data?.chats ?? data?.data;
+      const chats = response.data?.results;
       if (!Array.isArray(chats)) throw new Error(appI18n.t("ui.invalid_chat_list_response"));
-      set({ chats, isChatsLoading: false });
+      set({ chats, count: response.data.count ?? chats.length, isChatsLoading: false });
     } catch (error) {
       set({ isChatsLoading: false, chatsError: error.response?.data?.message || error.message });
     }

@@ -44,22 +44,22 @@ import VisibilityOff from "@mui/icons-material/VisibilityOff";
 
 const defaultValues = {
   is_ip: true,
-  fio: "",
-  iin: "",
-  phone: "",
+  person_fio: "",
+  person_iin: "",
+  person_phone: "",
   email: "",
   vehicle_number: "",
   is_foreigner: false,
   company_name: "",
-  director_fio: "",
+  company_director_fio: "",
   company_bin: "",
-  legal_address: "",
-  bik: "",
-  iik: "",
-  document_number: "",
-  issue_country: "KZ",
-  document_issue_date: "",
-  document_issued_by: "",
+  company_address: "",
+  company_bik: "",
+  company_account: "",
+  person_document_number: "",
+  person_issue_country: "KZ",
+  person_document_issue_date: "",
+  person_document_issued_by: "",
   password: "",
   confirm_password: "",
 };
@@ -107,7 +107,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
     Object.entries(formValues).some(
       ([name, value]) =>
         typeof value === "string" &&
-        (name === "phone"
+        (name === "person_phone"
           ? value.replace(/\D/g, "").length > 1
           : value.trim().length > 0 && value.trim() !== defaultValues[name]),
     ) ||
@@ -124,7 +124,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
     try {
       const preparedData = prepareDriverData({
         ...data,
-        phone: data.phone.replace(/\D/g, ""),
+        person_phone: data.person_phone.replace(/\D/g, ""),
         vehicle_number: normalizeCarNumber(data.vehicle_number ?? ""),
         is_ip: !canRegisterIndividual || data.is_ip !== false,
         ...(hasToAddRegistrationDocuments && registrationDocumentsToUpload?.[0]
@@ -155,8 +155,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
       setSavedData({
         email: credentials.login,
         password: credentials.password,
-        android_invite_link: credentials.login_url_android,
-        ios_invite_link: credentials.login_url_ios,
+        login_url: credentials.login_url,
       });
 
       onClose();
@@ -173,8 +172,8 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
       let inlineErrorCount = 0;
       for (const [name, message] of fieldErrors) {
         const field =
-          name === "bin" ? "company_bin" : name === "person_iin" ? "iin" : name;
-        if (field !== "company_bin" && field !== "iin") continue;
+          name === "bin" ? "company_bin" : name === "iin" ? "person_iin" : name;
+        if (field !== "company_bin" && field !== "person_iin") continue;
         setError(field, {
           type: "server",
           message:
@@ -343,7 +342,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
 
             <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
-                name="fio"
+                name="person_fio"
                 control={control}
                 rules={requiredRules}
                 render={({ field: { ref, ...field }, fieldState }) => (
@@ -364,7 +363,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
             {!isForeigner && (
               <Grid size={{ xs: 12, sm: 6 }}>
                 <Controller
-                  name="iin"
+                  name="person_iin"
                   control={control}
                   rules={{
                     ...requiredRules,
@@ -391,7 +390,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
 
             <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
-                name="phone"
+                name="person_phone"
                 control={control}
                 rules={{
                   required: t("ui.field_required"),
@@ -529,7 +528,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
 
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Controller
-                    name="director_fio"
+                    name="company_director_fio"
                     control={control}
                     render={({ field }) => (
                       <TextField
@@ -570,7 +569,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
 
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Controller
-                    name="legal_address"
+                    name="company_address"
                     control={control}
                     rules={requiredRules}
                     render={({ field: { ref, ...field }, fieldState }) => (
@@ -592,7 +591,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
 
             <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
-                name="bik"
+                name="company_bik"
                 control={control}
                 render={({ field }) => (
                   <TextField
@@ -607,7 +606,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
 
             <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
-                name="iik"
+                name="company_account"
                 control={control}
                 render={({ field }) => (
                   <TextField
@@ -660,7 +659,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                             const checked = e.target.checked;
                             field.onChange(checked);
                             if (!checked) {
-                              setValue("issue_country", "KZ", {
+                              setValue("person_issue_country", "KZ", {
                                 shouldDirty: true,
                                 shouldValidate: true,
                               });
@@ -678,7 +677,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
             {isForeigner && (
               <Grid size={{ xs: 12, sm: 6 }}>
                 <Controller
-                  name="document_number"
+                  name="person_document_number"
                   control={control}
                   rules={requiredRules}
                   render={({ field: { ref, ...field }, fieldState }) => (
@@ -703,7 +702,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
             {isForeigner && (
               <Grid size={{ xs: 12, sm: 3 }}>
                 <Controller
-                  name="issue_country"
+                  name="person_issue_country"
                   control={control}
                   rules={requiredRules}
                   render={({ field: { ref, ...field }, fieldState }) => (
@@ -727,7 +726,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
               <>
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Controller
-                    name="document_issue_date"
+                    name="person_document_issue_date"
                     control={control}
                     rules={{
                       required: requiredRules.required,
@@ -767,7 +766,7 @@ const AddDriverForm = ({ open, onClose, setSavedData }) => {
                 </Grid>
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <Controller
-                    name="document_issued_by"
+                    name="person_document_issued_by"
                     control={control}
                     rules={requiredRules}
                     render={({ field: { ref, ...field }, fieldState }) => (

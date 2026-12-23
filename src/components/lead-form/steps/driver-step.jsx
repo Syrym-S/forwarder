@@ -59,7 +59,7 @@ const DriverStep = ({ control, errors, setValue }) => {
               id="lead-driver-search"
               inputValue={inputValue}
               options={drivers}
-              getOptionLabel={(option) => option?.person_fio || option?.fio || t("ui.unnamed")}
+              getOptionLabel={(option) => option?.person_fio || t("ui.unnamed")}
               getOptionDisabled={(option) => option.in_black_list === true}
               filterOptions={(options) => options}
               value={field.value ?? null}
@@ -69,12 +69,12 @@ const DriverStep = ({ control, errors, setValue }) => {
                 if (!value) return null;
 
                 return (
-                  (selectedDriver?.person_fio || selectedDriver?.fio) && (
+                  selectedDriver?.person_fio && (
                     <Chip
                       variant="filled"
                       color={value.in_black_list === true ? "error" : "primary"}
-                      label={value.person_fio || value.fio}
-                      title={value.person_fio || value.fio}
+                      label={value.person_fio}
+                      title={value.person_fio}
                       sx={{
                         "& .MuiChip-label": {
                           display: "-webkit-box",
@@ -169,12 +169,12 @@ const DriverStep = ({ control, errors, setValue }) => {
               >
                 <InfoBadge
                   label={t("lead_form.driver_full_name")}
-                  value={selectedDriver.fio}
+                  value={selectedDriver.person_fio}
                 />
 
                 <InfoBadge
                   label={t("ui.phone_2")}
-                  value={selectedDriver.phone || t("ui.not_specified")}
+                  value={selectedDriver.person_phone || t("ui.not_specified")}
                 />
 
                 <InfoBadge
@@ -183,7 +183,7 @@ const DriverStep = ({ control, errors, setValue }) => {
                 />
                 <InfoBadge
                   label={t("ui.iin")}
-                  value={selectedDriver.iin || t("ui.not_specified")}
+                  value={selectedDriver.person_iin || t("ui.not_specified")}
                 />
                 <InfoBadge
                   label={t("ui.vehicle_number")}

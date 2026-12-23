@@ -15,7 +15,7 @@ import ParticipantAgreements, {
 } from "../../agreements/participant-agreements";
 
 const hasCustomer = (customer) =>
-  Boolean(customer?.id || customer?.company_name?.trim() || customer?.name?.trim());
+  Boolean(customer?.id || customer?.company_name?.trim());
 
 const CustomerStep = ({ control, errors, setValue }) => {
   const { t } = useTranslation();
@@ -66,7 +66,7 @@ const CustomerStep = ({ control, errors, setValue }) => {
               filterOptions={(options) => options}
               value={hasCustomer(field.value) ? field.value : null}
               getOptionLabel={(option) =>
-                option?.company_name || option?.name || t("lead_form.untitled")
+                option?.company_name || t("lead_form.untitled")
               }
               loading={isLoading}
               isOptionEqualToValue={(option, value) =>
@@ -82,8 +82,8 @@ const CustomerStep = ({ control, errors, setValue }) => {
                   <Chip
                     variant="filled"
                     color="primary"
-                    label={value.company_name || value.name || t("lead_form.untitled")}
-                    title={value.company_name || value.name}
+                    label={value.company_name || t("lead_form.untitled")}
+                    title={value.company_name}
                     sx={{
                       "& .MuiChip-label": {
                         display: "-webkit-box",
@@ -153,9 +153,9 @@ const CustomerStep = ({ control, errors, setValue }) => {
                         overflowWrap: "anywhere",
                       }}
                     >
-                      {option.company_name || option.name || t("lead_form.untitled")}
+                      {option.company_name || t("lead_form.untitled")}
                     </Typography>
-                    {option.type && (
+                    {option.company_type && (
                       <Typography
                         sx={{
                           fontSize: 11,
@@ -167,11 +167,11 @@ const CustomerStep = ({ control, errors, setValue }) => {
                           py: 0.2,
                         }}
                       >
-                        {option.type}
+                        {option.company_type}
                       </Typography>
                     )}
                   </Box>
-                  {option.bin && (
+                  {option.company_bin && (
                     <Typography
                       sx={{
                         fontSize: 12,
@@ -183,15 +183,15 @@ const CustomerStep = ({ control, errors, setValue }) => {
                         component="span"
                         sx={{ color: "text.primary", fontWeight: 500 }}
                       >
-                        {option.bin}
+                        {option.company_bin}
                       </Box>
                     </Typography>
                   )}
                   {option.persons?.map((person, index) =>
                     person &&
-                    (person.fio ||
-                      person.iin ||
-                      person.phone ||
+                    (person.person_fio ||
+                      person.person_iin ||
+                      person.person_phone ||
                       person.email) ? (
                       <Box
                         key={index}
@@ -202,7 +202,7 @@ const CustomerStep = ({ control, errors, setValue }) => {
                           gap: 2,
                         }}
                       >
-                        {person.fio && (
+                        {person.person_fio && (
                           <Typography
                             sx={{
                               fontSize: 12,
@@ -210,10 +210,10 @@ const CustomerStep = ({ control, errors, setValue }) => {
                               overflowWrap: "anywhere",
                             }}
                           >
-                            {person.fio}
+                            {person.person_fio}
                           </Typography>
                         )}
-                        {person.iin && (
+                        {person.person_iin && (
                           <Typography
                             sx={{ fontSize: 12, color: "text.secondary" }}
                           >
@@ -222,11 +222,11 @@ const CustomerStep = ({ control, errors, setValue }) => {
                               component="span"
                               sx={{ color: "text.primary", fontWeight: 500 }}
                             >
-                              {person.iin}
+                              {person.person_iin}
                             </Box>
                           </Typography>
                         )}
-                        {person.phone && (
+                        {person.person_phone && (
                           <Typography
                             sx={{ fontSize: 12, color: "text.secondary" }}
                           >
@@ -235,7 +235,7 @@ const CustomerStep = ({ control, errors, setValue }) => {
                               component="span"
                               sx={{ color: "text.primary", fontWeight: 500 }}
                             >
-                              +{String(person.phone).replace(/^\+/, "")}
+                              +{String(person.person_phone).replace(/^\+/, "")}
                             </Box>
                           </Typography>
                         )}
@@ -316,12 +316,12 @@ const CustomerStep = ({ control, errors, setValue }) => {
               >
                 <InfoBadge
                   label={t("ui.customer")}
-                  value={selectedCustomer.name}
+                  value={selectedCustomer.company_name}
                 />
 
                 <InfoBadge
                   label={t("ui.company_type")}
-                  value={selectedCustomer.type}
+                  value={selectedCustomer.company_type}
                 />
               </Box>
             )}

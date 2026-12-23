@@ -79,7 +79,7 @@ const DriverCard = ({ driver, setSelectedDriver, handleBanDriver }) => {
                   fontWeight: 500,
                 }}
               >
-                {driver?.fio}
+                {driver?.person_fio}
               </Typography>
             </Box>
 
@@ -138,9 +138,9 @@ const DriverCard = ({ driver, setSelectedDriver, handleBanDriver }) => {
             gap: 3,
           }}
         >
-          <InfoItem label={t("ui.address")} value={driver?.legal_address} />
+          <InfoItem label={t("ui.address")} value={driver?.company_address} />
           <InfoItem label="Email" value={driver?.email} />
-          <InfoItem label={t("ui.iin")} value={driver?.iin} />
+          <InfoItem label={t("ui.iin")} value={driver?.person_iin} />
           <ParticipantAgreements account={driver} />
         </Stack>
       </Box>

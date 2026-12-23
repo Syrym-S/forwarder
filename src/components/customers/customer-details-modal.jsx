@@ -20,23 +20,23 @@ import ContactValue from "../../shared/ui/contact-value";
 import ParticipantDetailsSkeleton from "../../shared/ui/participant-details-skeleton";
 
 const companyFields = [
-  ["name", "ui.company_name"],
-  ["bin", "ui.bin"],
-  ["type", "ui.organization_type"],
-  ["legal_address", "ui.registered_address"],
-  ["bik", "ui.bic"],
-  ["account_number", "ui.current_account"],
+  ["company_name", "ui.company_name"],
+  ["company_bin", "ui.bin"],
+  ["company_type", "ui.organization_type"],
+  ["company_address", "ui.registered_address"],
+  ["company_bik", "ui.bic"],
+  ["company_account", "ui.current_account"],
 ];
 
 const personFields = [
-  ["fio", "ui.full_name"],
-  ["iin", "ui.iin"],
-  ["phone", "ui.phone"],
+  ["person_fio", "ui.full_name"],
+  ["person_iin", "ui.iin"],
+  ["person_phone", "ui.phone"],
   ["email", null],
-  ["document_number", "ui.document_number"],
-  ["issue_country", "ui.document_issuing_country"],
-  ["document_issue_date", "ui.document_issue_date"],
-  ["document_issued_by", "ui.document_issued_by"],
+  ["person_document_number", "ui.document_number"],
+  ["person_issue_country", "ui.document_issuing_country"],
+  ["person_document_issue_date", "ui.document_issue_date"],
+  ["person_document_issued_by", "ui.document_issued_by"],
 ];
 
 const infoGridSx = {
@@ -65,11 +65,11 @@ const CustomerDetailsModal = ({ selectedCustomer, handleClear }) => {
   const error = useCustomerStore((state) => state.error);
   const isLoading = isDetailsLoading || (!customerDetails && !error);
   const name =
-    customerDetails?.name || selectedCustomer?.name || t("ui.customer");
+    customerDetails?.company_name || selectedCustomer?.company_name || t("ui.customer");
   const persons = Array.isArray(customerDetails?.persons)
     ? customerDetails.persons
     : [];
-  const fio = customerDetails?.fio || persons[0]?.fio;
+  const fio = customerDetails?.person_fio || persons[0]?.person_fio;
   const leads = Array.isArray(customerDetails?.leads)
     ? customerDetails.leads
     : [];
@@ -224,7 +224,7 @@ const CustomerDetailsModal = ({ selectedCustomer, handleClear }) => {
                         {personFields.map(([key, label]) => {
                           const value = person[key];
                           const displayValue =
-                            key === "document_issue_date" &&
+                            key === "person_document_issue_date" &&
                             value &&
                             dayjs(value).isValid()
                               ? dayjs(value).format("DD.MM.YYYY")
@@ -234,9 +234,9 @@ const CustomerDetailsModal = ({ selectedCustomer, handleClear }) => {
                               key={key}
                               label={label ? t(label) : "Email"}
                               value={
-                                (key === "phone" || key === "email") &&
+                                (key === "person_phone" || key === "email") &&
                                 value ? (
-                                  <ContactValue value={value} type={key} />
+                                  <ContactValue value={value} type={key === "person_phone" ? "phone" : "email"} />
                                 ) : (
                                   displayValue || null
                                 )

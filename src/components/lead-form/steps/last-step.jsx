@@ -190,11 +190,11 @@ export function LastStep({ form, withoutDriver = false }) {
           >
             <InfoBadge
               label={t("lead_form.driver_full_name")}
-              value={form.driver?.person_fio || form.driver?.fio || t("lead_form.not_selected")}
+              value={form.driver?.person_fio || t("lead_form.not_selected")}
             />
             <InfoBadge
               label={t("ui.phone")}
-              value={form.driver?.person_phone || form.driver?.phone || t("ui.not_specified")}
+              value={form.driver?.person_phone || t("ui.not_specified")}
             />
             <InfoBadge
               label={t("ui.vehicle_number")}
@@ -217,9 +217,9 @@ export function LastStep({ form, withoutDriver = false }) {
         >
           <InfoBadge
             label={t("lead_form.customer_full_name")}
-            value={form.customer?.company_name || form.customer?.name || t("lead_form.not_selected")}
+            value={form.customer?.company_name || t("lead_form.not_selected")}
           />
-          <InfoBadge label={t("ui.type")} value={form.customer?.type || t("lead_form.not_selected")} />
+          <InfoBadge label={t("ui.type")} value={form.customer?.company_type || t("lead_form.not_selected")} />
         </Box>
       </StepSection>
 

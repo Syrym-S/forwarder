@@ -59,7 +59,7 @@ const SavedDataModal = ({ savedData, setSavedData }) => {
             </Box>
           </Box>
 
-          {/* Apple */}
+          {/* ?????? ??? ????? */}
           <Box
             display="flex"
             alignItems="center"
@@ -84,19 +84,19 @@ const SavedDataModal = ({ savedData, setSavedData }) => {
                   >
                     <Typography
                       noWrap
-                      title={savedData.ios_invite_link}
+                      title={savedData.login_url}
                       sx={{
                         flex: 1,
                         minWidth: 0,
                       }}
                     >
-                      {savedData.ios_invite_link}
+                      {savedData.login_url}
                     </Typography>
 
                     <Button
                       variant="outlined"
                       size="small"
-                      onClick={() => handleCopy(savedData.ios_invite_link)}
+                      onClick={() => handleCopy(savedData.login_url)}
                       sx={{
                         flexShrink: 0,
                       }}
@@ -107,52 +107,7 @@ const SavedDataModal = ({ savedData, setSavedData }) => {
             </Box>
           </Box>
 
-          {/* Android */}
-          {/* <Box
-            display="flex"
-            alignItems="center"
-            justifyContent="space-between"
-            gap={2}
-            p={2}
-            border="1px solid #e0e0e0"
-            borderRadius={1}
-          >
-            <Box sx={{ flex: 1, minWidth: 0 }}>
-              <InfoItem
-                label="Android URL"
-                value={
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 1,
-                      minWidth: 0,
-                      justifyContent: "space-between",
-                    }}
-                  >
-                    <Typography
-                      noWrap
-                      title={savedData.android_invite_link}
-                      sx={{ flex: 1, minWidth: 0 }}
-                    >
-                      {savedData.android_invite_link}
-                    </Typography>
 
-                    <Button
-                      variant="outlined"
-                      size="small"
-                      onClick={() => handleCopy(savedData.android_invite_link)}
-                      sx={{
-                        flexShrink: 0,
-                      }}
-                    >
-                      Копировать Android
-                    </Button>
-                  </Box>
-                }
-              />
-            </Box>
-          </Box> */}
         </Stack>
       </DialogContent>
 

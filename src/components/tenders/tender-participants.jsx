@@ -120,7 +120,7 @@ const TenderParticipants = ({ tender }) => {
             disabled={isLoading}
             options={drivers}
             getOptionDisabled={(option) => option.in_black_list === true}
-            getOptionLabel={(option) => option?.fio ?? ""}
+            getOptionLabel={(option) => option?.person_fio ?? ""}
             isOptionEqualToValue={(option, value) => option?.id === value?.id}
             onChange={onDriverChange}
             renderOption={(props, option) => renderDriverOption(props, option, undefined, agreementCatalog.agreements)}

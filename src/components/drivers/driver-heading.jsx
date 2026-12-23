@@ -35,7 +35,7 @@ const DriverHeading = ({ driver }) => {
               color: "color.slate",
             }}
           >
-            {driver?.fio}
+            {driver?.person_fio}
           </Typography>
         </Stack>
       </Box>

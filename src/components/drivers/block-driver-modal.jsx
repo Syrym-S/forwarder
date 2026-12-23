@@ -45,7 +45,7 @@ const BlockDriverModal = ({ driver, onClose, onConfirm }) => {
       <DialogTitle id={blockModalTitleId}>{t("ui.block_driver")}</DialogTitle>
       <DialogContent>
         <Typography color="text.secondary" sx={{ mb: 2 }}>
-          {driver?.fio}
+          {driver?.person_fio}
         </Typography>
         <TextField
           required
