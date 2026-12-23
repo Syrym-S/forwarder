@@ -55,13 +55,17 @@ export const getFactorDetailsApi = async (id) => {
   return data;
 };
 
-export const createFactoringApi = async (payload) => {
-  const data = await api.post(`/forwarder/v1/factoring/create`, payload, {
-    headers: {
-      // eslint-disable-next-line no-undef
-      "X-WP-Nonce": APP_DATA.nonce,
+export const createFactoringApi = async ({ lead_id, factor_id }) => {
+  const data = await api.post(
+    `/forwarder/v1/factoring/create`,
+    { lead_id, factor_id },
+    {
+      headers: {
+        // eslint-disable-next-line no-undef
+        "X-WP-Nonce": APP_DATA.nonce,
+      },
     },
-  });
+  );
 
   return data;
 };

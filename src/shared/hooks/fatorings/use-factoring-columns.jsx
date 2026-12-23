@@ -51,12 +51,12 @@ const useFactoringColumns = () => {
           >
             <Typography
               noWrap
-              title={row.factor.company_name}
+              title={row.factor?.company_name}
               sx={{
                 fontSize: "0.9rem",
               }}
             >
-              {row.factor.company_name}
+              {row.factor?.company_name}
             </Typography>
             <Typography
               noWrap
@@ -66,29 +66,29 @@ const useFactoringColumns = () => {
                 fontWeight: 300,
               }}
             >
-              {t("dashboard.bin")}: {row.factor.bin}
+              {t("dashboard.bin")}: {row.factor?.company_bin}
             </Typography>
             <Typography
               noWrap
-              title={row.factor.fio}
+              title={row.factor?.person_fio}
               sx={{
                 fontSize: "0.7rem",
                 color: "text.secondary",
                 fontWeight: 300,
               }}
             >
-              {row.factor.fio}
+              {row.factor?.person_fio}
             </Typography>
             <Typography
               noWrap
-              title={row.factor.phone}
+              title={row.factor?.person_phone}
               sx={{
                 fontSize: "0.7rem",
                 color: "text.secondary",
                 fontWeight: 300,
               }}
             >
-              {row.factor.phone}
+              {row.factor?.person_phone}
             </Typography>
           </Box>
         );

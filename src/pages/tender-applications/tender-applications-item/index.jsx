@@ -12,6 +12,7 @@ import PageLoader from "../../../shared/ui/loaders/page-loader";
 import LeadCargoInfo from "../../../components/leads/lead-item/lead-cargo-info";
 import LeadRouteInfo from "../../../components/leads/lead-item/lead-route-info";
 import LeadTransportationInfo from "../../../components/leads/lead-item/lead-transportation-info";
+import LeadCustomerInfo from "../../../components/leads/lead-item/lead-customer-info";
 
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -40,18 +41,18 @@ const TenderApplicationsItem = () => {
   );
 
   const from = {
-    lat: customerCurrentTender?.lead?.from_location.lat,
-    lon: customerCurrentTender?.lead?.from_location.lon,
+    lat: customerCurrentTender?.lead?.from_location?.lat,
+    lon: customerCurrentTender?.lead?.from_location?.lon ?? customerCurrentTender?.lead?.from_location?.lng,
   };
   const to = {
-    lat: customerCurrentTender?.lead?.to_location.lat,
-    lon: customerCurrentTender?.lead?.to_location.lon,
+    lat: customerCurrentTender?.lead?.to_location?.lat,
+    lon: customerCurrentTender?.lead?.to_location?.lon ?? customerCurrentTender?.lead?.to_location?.lng,
   };
 
   const waypoints = customerCurrentTender?.lead?.waypoints?.map((waypoint) => {
     return {
       lat: waypoint.lat,
-      lon: waypoint.lon,
+      lon: waypoint.lon ?? waypoint.lng,
     };
   });
 
@@ -66,13 +67,13 @@ const TenderApplicationsItem = () => {
 
   useEffect(() => {
     getCustomerTenderDetails(id);
-  }, [id]);
+  }, [id, getCustomerTenderDetails]);
 
   useEffect(() => {
     if (notification_type === NOTIFICATION_TYPE.tender) {
       getCustomerTenderDetails(id);
     }
-  }, [newNotification]);
+  }, [id, newNotification, notification_type, getCustomerTenderDetails]);
 
   if (!customerCurrentTender)
     return (
@@ -109,6 +110,8 @@ const TenderApplicationsItem = () => {
         <LeadTransportationInfo leadData={customerCurrentTender.lead} />
 
         <TenderInfo tender={customerCurrentTender} />
+
+        <LeadCustomerInfo leadData={customerCurrentTender} />
 
         <Section
           title={t("ui.cargo")}

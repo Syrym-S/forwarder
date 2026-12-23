@@ -106,7 +106,7 @@ export function getVerificationColor(value) {
 }
 
 export function getCustomerName(customer) {
-  return customer?.fullname || customer?.fullName || customer?.name || "—";
+  return customer?.company_name || "—";
 }
 
 export function getForwarderName(forwarder) {

@@ -42,9 +42,9 @@ export const useFactoringStore = create((set) => ({
       const response = await getFactoringsApi(params);
 
       set({
-        factorings: response.data.data,
-        count: response.data.total,
-        perPage: response.data.per_page,
+        factorings: response.data.results ?? response.data.data ?? [],
+        count: response.data.count ?? response.data.total ?? 0,
+        perPage: response.data.per_page ?? 1,
         isLoading: false,
       });
 

@@ -12,11 +12,11 @@ const CustomerDataTable = ({ customer, verified_customer }) => {
   const rows = [
     {
       label: t("ui.full_name"),
-      value: customer?.fullname,
+      value: customer?.company_name,
     },
     {
       label: t("ui.bin"),
-      value: customer?.bin || customer?.company_bin,
+      value: customer?.company_bin,
     },
     {
       label: t("ui.confirmation"),

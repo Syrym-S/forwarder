@@ -3,12 +3,14 @@ import { moneySpacingFormat } from "../../shared/helpers/money-spacing";
 import { Alert, Box, Chip, Typography } from "@mui/material";
 import { useState } from "react";
 import { useTendersStore } from "../../app/store/tenders/tender-store";
+import { STATUS } from "../../shared/const/tenders";
 
 export const BetCard = ({ tender, bet }) => {
   const { t } = useTranslation();
   const acceptBet = useTendersStore((state) => state.acceptBet);
   const getTenderDetails = useTendersStore((state) => state.getTenderDetails);
   const isWinning = bet.status === "winning";
+  const canSelectWinner = tender.status === STATUS.active;
   const isBlocked = bet.in_black_list === true;
   const [isAccepting, setIsAccepting] = useState(false);
   const [actionError, setActionError] = useState("");
@@ -59,7 +61,7 @@ export const BetCard = ({ tender, bet }) => {
 
         {isWinning ? (
           <Chip size="small" color="success" label={t("ui.winner")} />
-        ) : (
+        ) : canSelectWinner ? (
           <Chip
             size="small"
             color="primary"
@@ -76,7 +78,7 @@ export const BetCard = ({ tender, bet }) => {
               },
             }}
           />
-        )}
+        ) : null}
       </Box>
       <Typography
         variant="caption"

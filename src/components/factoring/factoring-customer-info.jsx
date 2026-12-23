@@ -36,9 +36,9 @@ const FactoringCustomerInfo = ({ customer, verified_customer }) => {
           },
         }}
       >
-        <InfoItem label={t("ui.name")} value={customer.fullname} />
+        <InfoItem label={t("ui.name")} value={customer.company_name} />
         <InfoItem label={"ID"} value={customer.id} />
-        <InfoItem label={t("ui.bin")} value={customer.bin} />
+        <InfoItem label={t("ui.bin")} value={customer.company_bin} />
         <InfoItem
           label={t("ui.confirmation")}
           value={

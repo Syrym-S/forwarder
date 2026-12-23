@@ -27,9 +27,9 @@ export const useFactorStore = create((set) => ({
       const response = await getFactorsLineApi();
 
       if (request !== latestLinesRequest) return false;
-      if (!Array.isArray(response.data?.data)) throw new Error(appI18n.t("dashboard.loading_error"));
+      if (!Array.isArray(response.data?.results)) throw new Error(appI18n.t("dashboard.loading_error"));
 
-      set({ factoringsLine: response.data.data, isLoading: false });
+      set({ factoringsLine: response.data.results, isLoading: false });
       return true;
     } catch (e) {
       if (request !== latestLinesRequest) return false;

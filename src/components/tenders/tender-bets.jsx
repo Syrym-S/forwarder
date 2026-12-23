@@ -11,6 +11,7 @@ const TenderBets = ({ tender }) => {
   const isEmpty = bets.length === 0;
   const isClosed = tender.status === STATUS.closed;
   const winningBet = tender?.bets?.find((bet) => bet.status === "winning");
+  const displayedBets = isClosed && winningBet ? [winningBet] : bets;
 
   return (
     <Section
@@ -28,13 +29,7 @@ const TenderBets = ({ tender }) => {
 
         {!isEmpty && (
           <>
-            {isClosed ? (
-              <>
-                <BetCard bet={winningBet} tender={tender} />
-              </>
-            ) : (
-              bets.map((bet) => <BetCard key={bet.id || bet.index} bet={bet} tender={tender} />)
-            )}
+            {displayedBets.map((bet) => <BetCard key={bet.id ?? bet.index} bet={bet} tender={tender} />)}
           </>
         )}
       </Box>

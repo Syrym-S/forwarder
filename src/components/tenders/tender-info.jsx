@@ -34,7 +34,7 @@ const TenderInfo = ({ tender }) => {
 
         <InfoItem
           label={t("ui.maximum_participants")}
-          value={tender?.max_participants_count}
+          value={tender?.max_participants ?? tender?.max_participants_count}
         />
         <InfoItem label={t("ui.participants")} value={tender?.participants_count} />
         <InfoItem

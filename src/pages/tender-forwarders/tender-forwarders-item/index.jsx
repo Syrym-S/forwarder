@@ -54,18 +54,18 @@ const TenderForwardersItem = () => {
   const cargosInfo = currentTender?.lead?.cargos;
 
   const from = {
-    lat: currentTender?.lead?.from_location.lat,
-    lon: currentTender?.lead?.from_location.lon,
+    lat: currentTender?.lead?.from_location?.lat,
+    lon: currentTender?.lead?.from_location?.lon ?? currentTender?.lead?.from_location?.lng,
   };
   const to = {
-    lat: currentTender?.lead?.to_location.lat,
-    lon: currentTender?.lead?.to_location.lon,
+    lat: currentTender?.lead?.to_location?.lat,
+    lon: currentTender?.lead?.to_location?.lon ?? currentTender?.lead?.to_location?.lng,
   };
 
   const waypoints = currentTender?.lead?.waypoints?.map((waypoint) => {
     return {
       lat: waypoint.lat,
-      lon: waypoint.lon,
+      lon: waypoint.lon ?? waypoint.lng,
     };
   });
 
@@ -99,11 +99,11 @@ const TenderForwardersItem = () => {
     ) {
       getTenderDetails(id);
     }
-  }, [newNotification]);
+  }, [id, newNotification, action, getTenderDetails]);
 
   useEffect(() => {
     getTenderDetails(id);
-  }, []);
+  }, [id, getTenderDetails]);
 
   if (!currentTender)
     return (

@@ -32,6 +32,7 @@ const ChooseLeadAndFactor = ({
   const factors = useFactoringStore((state) => state.factors);
   const isSearchLoading = useLeadsStore((state) => state.isSearchLoading);
   const currentLead = useLeadsStore((state) => state.currentLead);
+  const displayedLead = selectedLead?.id === currentLead?.id ? currentLead : null;
   const finishedLeads = useFactoringStore((state) => state.finishedLeads);
   const searchFinishedLeads = useFactoringStore(
     (state) => state.searchFinishedLeads,
@@ -47,13 +48,13 @@ const ChooseLeadAndFactor = ({
     }, 1000);
 
     return () => clearTimeout(timer);
-  }, [inputValueLead]);
+  }, [inputValueLead, searchFinishedLeads]);
 
   useEffect(() => {
     searchFinishedLeads({
       q: "Алматы",
     });
-  }, []);
+  }, [searchFinishedLeads]);
 
   return (
     <>
@@ -89,14 +90,12 @@ const ChooseLeadAndFactor = ({
               }}
               filterOptions={(items) => items}
               onChange={(_, value) => {
-                field.onChange(value);
+                field.onChange(value?.id ?? "");
 
                 if (!value) {
                   setSelectedLead(null);
 
                   setValue("lead_id", "");
-                  setValue("debSumm", "");
-                  setValue("debCurrency", "");
 
                   return;
                 }
@@ -159,9 +158,9 @@ const ChooseLeadAndFactor = ({
               }}
               filterOptions={(items) => items}
               onChange={(_, value) => {
-                field.onChange(value);
+                field.onChange(value?.id ?? "");
 
-                setValue("factor_id", value.id, {
+                setValue("factor_id", value?.id ?? "", {
                   shouldDirty: true,
                   shouldTouch: true,
                 });
@@ -169,7 +168,7 @@ const ChooseLeadAndFactor = ({
                 setSelectedFactor(value);
               }}
               getOptionLabel={(option) =>
-                t("ui.person_company_option", { value1: option?.fio, value2: option?.company_name })
+                t("ui.person_company_option", { value1: option?.person_fio, value2: option?.company_name })
               }
               renderInput={(params) => (
                 <TextField
@@ -209,55 +208,40 @@ const ChooseLeadAndFactor = ({
             gap: 1,
           }}
         >
-          <Controller
-            name="debSumm"
-            control={control}
-            render={({ field, fieldState }) => (
-              <TextField
-                {...field}
-                type="number"
-                size="small"
-                label={t("ui.accounts_receivable_amount")}
-                slotProps={{
-                  inputLabel: {
-                    shrink: isLeadLoading || !!currentLead,
-                  },
-                  input: {
-                    startAdornment: isLeadLoading ? (
-                      <CircularProgress size={20} />
-                    ) : null,
-                  },
-                }}
-                disabled
-                error={!!fieldState.error}
-                helperText={fieldState.error?.message}
-              />
-            )}
+          <TextField
+            value={displayedLead?.price ?? ""}
+            type="number"
+            size="small"
+            label={t("ui.accounts_receivable_amount")}
+            slotProps={{
+              inputLabel: {
+                shrink: isLeadLoading || !!displayedLead,
+              },
+              input: {
+                startAdornment: isLeadLoading ? (
+                  <CircularProgress size={20} />
+                ) : null,
+              },
+            }}
+            disabled
           />
-          <Controller
-            name="debCurrency"
-            control={control}
-            render={({ field: { ref, ...field } }) => (
-              <CustomSelect
-                {...field}
-                inputRef={ref}
-                slotProps={{
-                  inputLabel: {
-                    shrink: isLeadLoading || !!currentLead,
-                  },
-                  input: {
-                    startAdornment: isLeadLoading ? (
-                      <CircularProgress size={20} />
-                    ) : null,
-                  },
-                }}
-                disabled
-                label={t("ui.currency")}
-                fullWidth
-                size="small"
-                options={CURRENCY_OPTIONS}
-              />
-            )}
+          <CustomSelect
+            value={displayedLead?.currency ?? ""}
+            slotProps={{
+              inputLabel: {
+                shrink: isLeadLoading || !!displayedLead,
+              },
+              input: {
+                startAdornment: isLeadLoading ? (
+                  <CircularProgress size={20} />
+                ) : null,
+              },
+            }}
+            disabled
+            label={t("ui.currency")}
+            fullWidth
+            size="small"
+            options={CURRENCY_OPTIONS}
           />
         </Box>
       </Box>

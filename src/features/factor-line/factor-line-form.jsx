@@ -153,7 +153,7 @@ const FactorLineForm = ({ open, setOpenForm, setSuccessModal }) => {
                 if (!value) reset(defaultValues);
               }}
               getOptionLabel={(option) =>
-                t("ui.person_company_option", { value1: option?.fio, value2: option?.company_name })
+                t("ui.person_company_option", { value1: option?.person_fio, value2: option?.company_name })
               }
               renderInput={(params) => (
                 <TextField

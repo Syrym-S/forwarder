@@ -18,7 +18,7 @@ const TenderDetailsHeading = ({
   return (
     <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 2, mb: 2 }}>
       <Stack spacing={0.5} sx={{ minWidth: 0 }}>
-        <Typography component="h1" sx={{ fontSize: { xs: 22, sm: 26 }, fontWeight: 600, color: "font_color.heading" }}>{t("ui.auction_details")}</Typography>
+        <Typography component="h1" sx={{ fontSize: { xs: 22, sm: 26 }, fontWeight: 600, color: "font_color.heading" }}>{tender?.name?.trim() || t("ui.auction_details")}</Typography>
         <Typography sx={{ fontSize: 13, color: "text.secondary", overflowWrap: "anywhere" }}>{t("ui.auction_number", { value1: tender?.id })}</Typography>
       </Stack>
       <Box sx={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 1.5 }}>

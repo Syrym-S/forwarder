@@ -16,14 +16,11 @@ import { useFactoringStore } from "../../app/store/factoring/factoring-store";
 import ChooseLeadAndFactor from "../../components/factoring/factoring-form/choose-lead-and-factor";
 import FactoringSettingsInfoStep from "../../components/factoring/factoring-form/factoring-settings-info-step";
 
-const stepFields = ["lead_id", "factor_id", "debSumm"];
+const stepFields = ["lead_id", "factor_id"];
 
 const defaultValues = {
   lead_id: "",
   factor_id: "",
-  debSumm: "",
-  currency: "KZT",
-  debCurrency: "",
 };
 
 const CreateFactoringForm = ({ openFormModal, handleModalClose }) => {
@@ -37,7 +34,6 @@ const CreateFactoringForm = ({ openFormModal, handleModalClose }) => {
   const isCreateLoading = useFactoringStore((state) => state.isCreateLoading);
   const getFactorings = useFactoringStore((state) => state.getFactorings);
   const getLeadItem = useLeadsStore((state) => state.getLeadItem);
-  const currentLead = useLeadsStore((state) => state.currentLead);
 
   const isSettingsExist = selectedFactor?.factor_setting;
 
@@ -61,7 +57,10 @@ const CreateFactoringForm = ({ openFormModal, handleModalClose }) => {
     const isValid = await trigger(stepFields);
     if (!isValid) return;
 
-    await createFactoring(formValues);
+    await createFactoring({
+      lead_id: formValues.lead_id,
+      factor_id: formValues.factor_id,
+    });
 
     reset();
     setSelectedLead(null);
@@ -88,25 +87,11 @@ const CreateFactoringForm = ({ openFormModal, handleModalClose }) => {
     if (selectedLead) {
       getLeadItem(selectedLead?.id);
     }
-  }, [selectedLead]);
-
-  useEffect(() => {
-    if (!currentLead) return;
-
-    setValue("debSumm", currentLead.price, {
-      shouldDirty: true,
-      shouldTouch: true,
-    });
-
-    setValue("debCurrency", currentLead.currency, {
-      shouldDirty: true,
-      shouldTouch: true,
-    });
-  }, [currentLead, setValue]);
+  }, [selectedLead, getLeadItem]);
 
   useEffect(() => {
     getFactors();
-  }, []);
+  }, [getFactors]);
 
   const renderFormStep = (step) => {
     switch (step) {

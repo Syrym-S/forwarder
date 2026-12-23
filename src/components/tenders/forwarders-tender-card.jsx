@@ -141,7 +141,7 @@ const ForwardersTenderCard = ({ tender }) => {
               }}
             >
               {tender?.lead?.to_location?.address ||
-                tender?.lead?.from ||
+                tender?.lead?.to ||
                 t("ui.invalid_data")}
             </Typography>
           </Box>
@@ -159,7 +159,7 @@ const ForwardersTenderCard = ({ tender }) => {
         >
           <InfoItem label={t("ui.publication_date")} value={tender?.public_date_time} />
           <InfoItem label={t("ui.closing_date")} value={tender?.end_date_time} />
-          <InfoItem label={t("ui.participant_count")} value={tender?.bets_count} />
+          <InfoItem label={t("ui.participant_count")} value={tender?.participants_count} />
           <InfoItem
             label={t("ui.vehicle_number")}
             value={tender?.lead?.vehicle_number || null}

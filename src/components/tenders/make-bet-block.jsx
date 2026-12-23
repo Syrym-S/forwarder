@@ -4,24 +4,20 @@ import {
   Alert,
   Box,
   Button,
-  Chip,
   CircularProgress,
-  TextField,
   Typography,
 } from "@mui/material";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTendersStore } from "../../app/store/tenders/tender-store";
 import Section from "./tender-section";
-import CancelledBets from "./cancelled-bets";
 import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
-import CancelBetModal from "../../features/tenders/confirm-actions/cancel-bet-modal";
 import { STATUS } from "../../shared/const/tenders";
 import RenderStatus from "../../shared/ui/render-status";
 import ConfirmModal from "../../shared/ui/confirm-modal";
 
 const MakeBetBlock = ({ tender, setShowBetField }) => {
   const { t } = useTranslation();
-  const [openCancelModal, setOpenCancelModal] = useState(false);
+  const [betToCancel, setBetToCancel] = useState(null);
 
   const getCustomerTenderDetails = useTendersStore(
     (state) => state.getCustomerTenderDetails,
@@ -29,10 +25,11 @@ const MakeBetBlock = ({ tender, setShowBetField }) => {
   const cancelBet = useTendersStore((state) => state.cancelBet);
   const isLoading = useTendersStore((state) => state.isLoading);
 
-  const ownBet = tender?.bets.find((bet) => bet.is_own === true);
-  const isActive = tender?.bets.find((bet) => bet.status !== "closed");
-
-  const isBetExist = !!ownBet && !!isActive;
+  const ownBets = (tender?.bets ?? [])
+    .map((bet, index) => ({ ...bet, index: bet.index ?? index }))
+    .filter((bet) => bet.is_own && bet.status !== STATUS.closed)
+    .reverse();
+  const isBetExist = ownBets.length > 0;
 
   const isTenderActive = tender?.status === STATUS.active;
 
@@ -40,15 +37,14 @@ const MakeBetBlock = ({ tender, setShowBetField }) => {
     setShowBetField(true);
   };
 
-  const handleOpenCancelModal = () => {
-    setOpenCancelModal(true);
-  };
   const handleCloseCancelModal = () => {
-    setOpenCancelModal(false);
+    setBetToCancel(null);
   };
 
-  const handleCancelBet = async (bet_index) => {
-    await cancelBet(tender.id, bet_index);
+  const handleCancelBet = async () => {
+    if (!betToCancel) return;
+    await cancelBet(tender.id, betToCancel.index);
+    setBetToCancel(null);
     await getCustomerTenderDetails(tender.id);
   };
 
@@ -95,16 +91,13 @@ const MakeBetBlock = ({ tender, setShowBetField }) => {
           gap: "10px",
         }}
       >
-        {tender?.bets.reverse().map((bet, index) => {
+        {ownBets.map((bet) => {
           const canBeDeleted =
-            bet.status !== STATUS.winning && tender.status !== STATUS.closed;
-          const confirmCancel = () => {
-            handleCancelBet(index);
-          };
+            bet.status !== STATUS.winning && isTenderActive;
 
           return (
             bet.is_own && (
-              <>
+              <Box key={bet.index}>
                 {bet.status !== STATUS.closed && (
                   <Box sx={{ width: "100%" }}>
                     <Box
@@ -205,7 +198,7 @@ const MakeBetBlock = ({ tender, setShowBetField }) => {
                         fullWidth
                         variant="outlined"
                         color="error"
-                        onClick={handleOpenCancelModal}
+                        onClick={() => setBetToCancel(bet)}
                         sx={{
                           mt: 1.5,
                           borderRadius: 1.5,
@@ -219,25 +212,27 @@ const MakeBetBlock = ({ tender, setShowBetField }) => {
                       >{t("ui.cancel_bid")}</Button>
                     )}
 
-                    <ConfirmModal
-                      open={openCancelModal}
-                      title={t("ui.bid_cancellation")}
-                      description={
-                        <>
-                          <Typography>{t("ui.cancel_bid_confirmation")}</Typography>
-                          <Typography>{t("ui.bid_amount_value", { value1: moneySpacingFormat(bet.amount), value2: bet.currency })}</Typography>
-                        </>
-                      }
-                      onCancel={handleCloseCancelModal}
-                      onConfirm={confirmCancel}
-                    />
                   </Box>
                 )}
-              </>
+              </Box>
             )
           );
         })}
       </Box>
+      {betToCancel && (
+        <ConfirmModal
+          open
+          title={t("ui.bid_cancellation")}
+          description={
+            <>
+              <Typography>{t("ui.cancel_bid_confirmation")}</Typography>
+              <Typography>{t("ui.bid_amount_value", { value1: moneySpacingFormat(betToCancel.amount), value2: betToCancel.currency })}</Typography>
+            </>
+          }
+          onCancel={handleCloseCancelModal}
+          onConfirm={handleCancelBet}
+        />
+      )}
     </Section>
   );
 };

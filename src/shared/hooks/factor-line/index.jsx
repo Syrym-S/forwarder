@@ -69,8 +69,8 @@ const useFactoringLineColumns = () => {
               {t("ui.bin_value", { value1: row.factor.company_bin })}
             </Typography>
           )}
-          {row.factor?.fio && <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>{row.factor.fio}</Typography>}
-          {row.factor?.phone && <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>{row.factor.phone}</Typography>}
+          {row.factor?.person_fio && <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>{row.factor.person_fio}</Typography>}
+          {row.factor?.person_phone && <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>{row.factor.person_phone}</Typography>}
         </Box>
       ),
     },

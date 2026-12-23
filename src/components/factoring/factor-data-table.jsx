@@ -11,7 +11,7 @@ const FactorDataTable = ({ factor }) => {
   const rows = [
     {
       label: t("ui.full_name"),
-      value: factor?.fio,
+      value: factor?.person_fio,
     },
     {
       label: "Email",
@@ -19,11 +19,11 @@ const FactorDataTable = ({ factor }) => {
     },
     {
       label: t("ui.iin"),
-      value: factor?.iin,
+      value: factor?.person_iin,
     },
     {
       label: t("ui.number"),
-      value: factor?.phone,
+      value: factor?.person_phone,
     },
     {
       label: t("ui.company"),
@@ -31,7 +31,7 @@ const FactorDataTable = ({ factor }) => {
     },
     {
       label: t("ui.bin"),
-      value: factor?.bin || factor?.company_bin,
+      value: factor?.company_bin,
     },
     {
       label: t("ui.company_address"),

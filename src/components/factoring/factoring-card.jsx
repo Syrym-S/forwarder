@@ -114,9 +114,9 @@ const FactoringCard = ({ factoring }) => {
           />
           <InfoItem
             label={t("ui.factor_full_name")}
-            value={factoring?.factor?.fio}
+            value={factoring?.factor?.person_fio}
           />
-          <InfoItem label={t("ui.factor_bin")} value={factoring?.factor?.bin} />
+          <InfoItem label={t("ui.factor_bin")} value={factoring?.factor?.company_bin} />
         </Box>
         <Box
           sx={{
