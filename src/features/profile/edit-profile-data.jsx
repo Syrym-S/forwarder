@@ -43,7 +43,7 @@ const EditProfileForm = ({ profileData, legalDocuments }) => {
       Object.fromEntries(
         Object.entries(profileData || {}).filter(
           ([key]) =>
-            key !== "pushEnabled" && key !== "advertisementPushEnabled",
+            key !== "push_enabled" && key !== "advertisement_push_enabled",
         ),
       ),
     [profileData],

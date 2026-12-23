@@ -14,31 +14,31 @@ const ProfileDataTable = () => {
   const rows = [
     {
       label: t("ui.full_name"),
-      value: profileData?.personFio,
+      value: profileData?.person_fio,
     },
     {
       label: "Email",
-      value: profileData?.personEmail,
+      value: profileData?.email,
     },
     {
       label: t("ui.iin"),
-      value: profileData?.personIin,
+      value: profileData?.person_iin,
     },
     {
       label: t("ui.number"),
-      value: profileData?.personPhone,
+      value: profileData?.person_phone,
     },
     {
       label: t("ui.company"),
-      value: profileData?.companyName,
+      value: profileData?.company_name,
     },
     {
       label: t("ui.bin"),
-      value: profileData?.companyBin,
+      value: profileData?.company_bin,
     },
     {
       label: t("ui.company_address"),
-      value: profileData?.companyAddress,
+      value: profileData?.company_address,
     },
   ];
 

@@ -1,24 +1,24 @@
 import appI18n from "../../i18n/index.js";
 export const initialProfileForm = {
-  companyName: "",
-  companyBin: "",
-  companyAddress: "",
-  companyAccount: "",
-  companyBik: "",
+  company_name: "",
+  company_bin: "",
+  company_address: "",
+  company_account: "",
+  company_bik: "",
 
-  personFio: "",
-  personPhone: "",
-  personEmail: "",
-  personIin: "",
+  person_fio: "",
+  person_phone: "",
+  email: "",
+  person_iin: "",
 
-  currentPassword: "",
-  newPassword: "",
-  newPasswordConfirm: "",
+  current_password: "",
+  new_password: "",
+  new_password_confirm: "",
 
-  personDocumentNumber: "",
-  personIssueCountry: "",
-  personDocumentIssueDate: "",
-  personDocumentIssuedBy: "",
+  person_document_number: "",
+  person_issue_country: "",
+  person_document_issue_date: "",
+  person_document_issued_by: "",
 };
 
 function normalizeText(value) {
@@ -41,25 +41,25 @@ function normalizeDigitsValue(value) {
 
 export function mapProfileFromApi(profile) {
   return {
-    companyName: profile?.companyName || "",
-    companyBin: profile?.companyBin || "",
-    companyAddress: profile?.companyAddress || "",
-    companyAccount: profile?.companyAccount || "",
-    companyBik: profile?.companyBik || "",
+    company_name: profile?.company_name || "",
+    company_bin: profile?.company_bin || "",
+    company_address: profile?.company_address || "",
+    company_account: profile?.company_account || "",
+    company_bik: profile?.company_bik || "",
 
-    personFio: profile?.personFio || "",
-    personPhone: profile?.personPhone || "",
-    personEmail: profile?.personEmail || "",
-    personIin: profile?.personIin || "",
+    person_fio: profile?.person_fio || "",
+    person_phone: profile?.person_phone || "",
+    email: profile?.email || "",
+    person_iin: profile?.person_iin || "",
 
-    currentPassword: "",
-    newPassword: "",
-    newPasswordConfirm: "",
+    current_password: "",
+    new_password: "",
+    new_password_confirm: "",
 
-    personDocumentNumber: profile?.personDocumentNumber || "",
-    personIssueCountry: profile?.personIssueCountry || "",
-    personDocumentIssueDate: profile?.personDocumentIssueDate || "",
-    personDocumentIssuedBy: profile?.personDocumentIssuedBy || "",
+    person_document_number: profile?.person_document_number || "",
+    person_issue_country: profile?.person_issue_country || "",
+    person_document_issue_date: profile?.person_document_issue_date || "",
+    person_document_issued_by: profile?.person_document_issued_by || "",
 
     avatar: profile?.avatar || "",
   };
@@ -69,17 +69,17 @@ export function mapProfileFormToChangedApi(form, initialForm) {
   const payload = {};
 
   const comparableFields = [
-    "companyName",
-    "companyAddress",
-    "companyAccount",
-    "companyBik",
-    "personFio",
-    "personPhone",
-    "personEmail",
-    "personDocumentNumber",
-    "personIssueCountry",
-    "personDocumentIssueDate",
-    "personDocumentIssuedBy",
+    "company_name",
+    "company_address",
+    "company_account",
+    "company_bik",
+    "person_fio",
+    "person_phone",
+    "email",
+    "person_document_number",
+    "person_issue_country",
+    "person_document_issue_date",
+    "person_document_issued_by",
   ];
 
   comparableFields.forEach((field) => {
@@ -91,28 +91,28 @@ export function mapProfileFormToChangedApi(form, initialForm) {
     }
   });
 
-  const nextCompanyBin = normalizeDigitsValue(form.companyBin);
-  const prevCompanyBin = normalizeDigitsValue(initialForm?.companyBin);
+  const nextCompanyBin = normalizeDigitsValue(form.company_bin);
+  const prevCompanyBin = normalizeDigitsValue(initialForm?.company_bin);
 
   if (nextCompanyBin && nextCompanyBin !== prevCompanyBin) {
-    payload.companyBin = nextCompanyBin;
+    payload.company_bin = nextCompanyBin;
   }
 
-  const nextPersonIin = normalizeDigitsValue(form.personIin);
-  const prevPersonIin = normalizeDigitsValue(initialForm?.personIin);
+  const nextPersonIin = normalizeDigitsValue(form.person_iin);
+  const prevPersonIin = normalizeDigitsValue(initialForm?.person_iin);
 
   if (nextPersonIin && nextPersonIin !== prevPersonIin) {
-    payload.personIin = nextPersonIin;
+    payload.person_iin = nextPersonIin;
   }
 
-  const currentPassword = normalizeProfileValue(form.currentPassword);
-  const newPassword = normalizeProfileValue(form.newPassword);
-  const newPasswordConfirm = normalizeProfileValue(form.newPasswordConfirm);
+  const current_password = normalizeProfileValue(form.current_password);
+  const new_password = normalizeProfileValue(form.new_password);
+  const new_password_confirm = normalizeProfileValue(form.new_password_confirm);
 
-  if (currentPassword || newPassword || newPasswordConfirm) {
-    payload.currentPassword = currentPassword;
-    payload.newPassword = newPassword;
-    payload.newPasswordConfirm = newPasswordConfirm;
+  if (current_password || new_password || new_password_confirm) {
+    payload.current_password = current_password;
+    payload.new_password = new_password;
+    payload.new_password_confirm = new_password_confirm;
   }
 
   return payload;
@@ -121,72 +121,72 @@ export function mapProfileFormToChangedApi(form, initialForm) {
 export function validateProfileForm(form) {
   const errors = {};
 
-  const companyName = normalizeText(form.companyName);
-  const companyBin = onlyDigits(form.companyBin);
-  const companyAddress = normalizeText(form.companyAddress);
-  const companyAccount = normalizeText(form.companyAccount).toUpperCase();
-  const companyBik = normalizeText(form.companyBik);
-  const personEmail = normalizeText(form.personEmail);
-  const personIin = onlyDigits(form.personIin);
-  const personIssueCountry = normalizeText(form.personIssueCountry);
+  const company_name = normalizeText(form.company_name);
+  const company_bin = onlyDigits(form.company_bin);
+  const company_address = normalizeText(form.company_address);
+  const company_account = normalizeText(form.company_account).toUpperCase();
+  const company_bik = normalizeText(form.company_bik);
+  const email = normalizeText(form.email);
+  const person_iin = onlyDigits(form.person_iin);
+  const person_issue_country = normalizeText(form.person_issue_country);
 
-  const currentPassword = String(form.currentPassword ?? "").trim();
-  const newPassword = String(form.newPassword ?? "").trim();
-  const newPasswordConfirm = String(form.newPasswordConfirm ?? "").trim();
+  const current_password = String(form.current_password ?? "").trim();
+  const new_password = String(form.new_password ?? "").trim();
+  const new_password_confirm = String(form.new_password_confirm ?? "").trim();
 
   const wantsPasswordChange =
-    currentPassword || newPassword || newPasswordConfirm;
+    current_password || new_password || new_password_confirm;
 
-  if (companyName && (companyName.length < 2 || companyName.length > 100)) {
-    errors.companyName = appI18n.t("ui.length_two_to_one_hundred");
+  if (company_name && (company_name.length < 2 || company_name.length > 100)) {
+    errors.company_name = appI18n.t("ui.length_two_to_one_hundred");
   }
 
-  if (companyBin && !/^\d{12}$/.test(companyBin)) {
-    errors.companyBin = appI18n.t("ui.bin_twelve_digits");
+  if (company_bin && !/^\d{12}$/.test(company_bin)) {
+    errors.company_bin = appI18n.t("ui.bin_twelve_digits");
   }
 
   if (
-    companyAddress &&
-    (companyAddress.length < 2 || companyAddress.length > 255)
+    company_address &&
+    (company_address.length < 2 || company_address.length > 255)
   ) {
-    errors.companyAddress = appI18n.t("ui.length_two_to_two_hundred_fifty_five");
+    errors.company_address = appI18n.t("ui.length_two_to_two_hundred_fifty_five");
   }
 
-  if (companyAccount && !/^KZ[A-Z0-9]{18}$/i.test(companyAccount)) {
-    errors.companyAccount = appI18n.t("ui.iban_format_hint");
+  if (company_account && !/^KZ[A-Z0-9]{18}$/i.test(company_account)) {
+    errors.company_account = appI18n.t("ui.iban_format_hint");
   }
 
-  if (companyBik && companyBik.length !== 8) {
-    errors.companyBik = appI18n.t("ui.bic_eight_characters");
+  if (company_bik && company_bik.length !== 8) {
+    errors.company_bik = appI18n.t("ui.bic_eight_characters");
   }
 
-  if (personEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(personEmail)) {
-    errors.personEmail = appI18n.t("ui.invalid_email");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.email = appI18n.t("ui.invalid_email");
   }
 
-  if (personIin && !/^\d{12}$/.test(personIin)) {
-    errors.personIin = appI18n.t("ui.iin_twelve_digits");
+  if (person_iin && !/^\d{12}$/.test(person_iin)) {
+    errors.person_iin = appI18n.t("ui.iin_twelve_digits");
   }
 
-  if (personIssueCountry && !/^[A-Z]{2}$/.test(personIssueCountry)) {
-    errors.personIssueCountry = appI18n.t("ui.country_code_hint");
+  if (person_issue_country && !/^[A-Z]{2}$/.test(person_issue_country)) {
+    errors.person_issue_country = appI18n.t("ui.country_code_hint");
   }
 
   if (wantsPasswordChange) {
-    if (!currentPassword) {
-      errors.currentPassword = appI18n.t("ui.enter_current_password");
+    if (!current_password) {
+      errors.current_password = appI18n.t("ui.enter_current_password");
     }
 
-    if (!newPassword) {
-      errors.newPassword = appI18n.t("ui.enter_new_password");
-    } else if (newPassword.length < 6) {
-      errors.newPassword = appI18n.t("ui.minimum_six_characters");
+    if (!new_password) {
+      errors.new_password = appI18n.t("ui.enter_new_password");
+    } else if (new_password.length < 6) {
+      errors.new_password = appI18n.t("ui.minimum_six_characters");
     }
 
-    if (!newPasswordConfirm) {
-      errors.newPasswordConfirm = appI18n.t("ui.repeat_new_password");
-    } else if (newPasswordConfirm !== newPassword) {
-      errors.newPasswordConfirm = appI18n.t("ui.passwords_do_not_match");
+    if (!new_password_confirm) {
+      errors.new_password_confirm = appI18n.t("ui.repeat_new_password");
+    } else if (new_password_confirm !== new_password) {
+      errors.new_password_confirm = appI18n.t("ui.passwords_do_not_match");
     }
   }
 

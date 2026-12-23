@@ -10,15 +10,15 @@ const EditBankDetails = ({ control }) => {
 
       <Controller
         control={control}
-        name="companyAccount"
+        name="company_account"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.current_account_2")}
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {
@@ -31,15 +31,15 @@ const EditBankDetails = ({ control }) => {
 
       <Controller
         control={control}
-        name="companyBik"
+        name="company_bik"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.bic")}
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {

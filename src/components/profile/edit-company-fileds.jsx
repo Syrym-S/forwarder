@@ -10,15 +10,15 @@ const EditCompanyFileds = ({ control }) => {
 
       <Controller
         control={control}
-        name="companyName"
+        name="company_name"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.company_name")}
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {
@@ -31,15 +31,15 @@ const EditCompanyFileds = ({ control }) => {
 
       <Controller
         control={control}
-        name="companyBin"
+        name="company_bin"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.company_bin")}
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {
@@ -52,15 +52,15 @@ const EditCompanyFileds = ({ control }) => {
 
       <Controller
         control={control}
-        name="companyAddress"
+        name="company_address"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.registered_address")}
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {

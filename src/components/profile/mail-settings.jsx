@@ -19,17 +19,17 @@ export default function MailSettings() {
   const isSaving = useProfileStore((state) => state.isMailSaving);
   const error = useProfileStore((state) => state.mailSaveError);
   const updateSettings = useProfileStore((state) => state.updateMailSettings);
-  const enabled = profile?.mailEnabled === true;
-  const selectedCategories = Array.isArray(profile?.mailCategories)
-    ? profile.mailCategories
+  const enabled = profile?.mail_enabled === true;
+  const selectedCategories = Array.isArray(profile?.mail_categories)
+    ? profile.mail_categories
     : [];
   const disabled = !profile || isProfileLoading || isSaving;
 
   const toggleCategory = (category, checked) => {
-    const mailCategories = categories.filter((value) =>
+    const mail_categories = categories.filter((value) =>
       value === category ? checked : selectedCategories.includes(value),
     );
-    void updateSettings({ mailCategories });
+    void updateSettings({ mail_categories });
   };
 
   return (
@@ -47,10 +47,10 @@ export default function MailSettings() {
             <Switch
               checked={enabled}
               onChange={(event) => {
-                void updateSettings({ mailEnabled: event.target.checked });
+                void updateSettings({ mail_enabled: event.target.checked });
               }}
               disabled={disabled}
-              slotProps={{ input: { name: "mailEnabled" } }}
+              slotProps={{ input: { name: "mail_enabled" } }}
             />
           }
           label={t("settings.mail_enabled")}
@@ -77,7 +77,7 @@ export default function MailSettings() {
                 checked={selectedCategories.includes(category)}
                 onChange={(event) => toggleCategory(category, event.target.checked)}
                 disabled={disabled || !enabled}
-                slotProps={{ input: { name: `mailCategories.${category}` } }}
+                slotProps={{ input: { name: `mail_categories.${category}` } }}
               />
             }
             label={t(`settings.mail_category_${category}`)}

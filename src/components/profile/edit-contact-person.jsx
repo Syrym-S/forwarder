@@ -12,15 +12,15 @@ const EditContactPerson = ({ control }) => {
 
       <Controller
         control={control}
-        name="personFio"
+        name="person_fio"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.full_name")}
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {
@@ -33,16 +33,16 @@ const EditContactPerson = ({ control }) => {
 
       <Controller
         control={control}
-        name="personPhone"
+        name="person_phone"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.phone_2")}
             onPaste={(event) => handlePhonePaste(event, field.onChange)}
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {
@@ -55,15 +55,15 @@ const EditContactPerson = ({ control }) => {
 
       <Controller
         control={control}
-        name="personEmail"
+        name="email"
         render={({ field }) => (
           <TextField
             {...field}
             label="Email"
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {
@@ -76,15 +76,15 @@ const EditContactPerson = ({ control }) => {
 
       <Controller
         control={control}
-        name="personIin"
+        name="person_iin"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.iin")}
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {

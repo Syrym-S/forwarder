@@ -346,7 +346,10 @@ export default function AgreementDialog({ id, onClose, onCreated }) {
   };
   const ownParty = {
     ...profile,
-    name: profile?.companyName || profile?.personFio,
+    name: profile?.company_name || profile?.person_fio,
+    fio: profile?.person_fio,
+    iin: profile?.person_iin,
+    phone: profile?.person_phone,
     is_me: true,
   };
 

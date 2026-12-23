@@ -13,7 +13,7 @@ export default function AdvertisementPushSettings() {
   const { t } = useTranslation();
 
   const enabled = useProfileStore(
-    (state) => state.profileData?.advertisementPushEnabled === true,
+    (state) => state.profileData?.advertisement_push_enabled === true,
   );
   const hasProfile = useProfileStore((state) => Boolean(state.profileData));
   const isProfileLoading = useProfileStore((state) => state.isProfileLoading);
@@ -37,7 +37,7 @@ export default function AdvertisementPushSettings() {
               slotProps={{
                 input: {
                   "aria-describedby": "advertisement-push-description",
-                  name: "advertisementPushEnabled",
+                  name: "advertisement_push_enabled",
                 },
               }}
             />

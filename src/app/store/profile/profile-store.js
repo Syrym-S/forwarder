@@ -45,11 +45,11 @@ export const useProfileStore = create((set, get) => ({
     if (!get().profileData || get().isAdvertisementPushSaving) return false;
     set({ isAdvertisementPushSaving: true, advertisementPushSaveError: false });
     try {
-      await editProfileApi({ advertisementPushEnabled: enabled });
+      await editProfileApi({ advertisement_push_enabled: enabled });
       set((state) => ({
         profileData: {
           ...state.profileData,
-          advertisementPushEnabled: enabled,
+          advertisement_push_enabled: enabled,
         },
       }));
       return true;

@@ -10,16 +10,16 @@ const EditPassword = ({ control }) => {
 
       <Controller
         control={control}
-        name="currentPassword"
+        name="current_password"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.current_password")}
             type="password"
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {
@@ -32,16 +32,16 @@ const EditPassword = ({ control }) => {
 
       <Controller
         control={control}
-        name="newPassword"
+        name="new_password"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.new_password")}
             type="password"
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {
@@ -54,16 +54,16 @@ const EditPassword = ({ control }) => {
 
       <Controller
         control={control}
-        name="newPasswordConfirm"
+        name="new_password_confirm"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.repeat_new_password")}
             type="password"
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {

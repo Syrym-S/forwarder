@@ -2,14 +2,25 @@ import { create } from "zustand";
 import { useProfileStore } from "../profile/profile-store.js";
 import { editProfileApi } from "../profile/api.js";
 import {
-  forgetWebPushToken, getSavedWebPushToken, getWebPushPermission, registerWebPush,
+  forgetWebPushToken,
+  getSavedWebPushToken,
+  getWebPushPermission,
+  registerWebPush,
 } from "../../../services/firebase.js";
-import { removePushToken, savePushToken, waitForPageConfig } from "../../../services/web-push-api.js";
+import {
+  removePushToken,
+  savePushToken,
+  waitForPageConfig,
+} from "../../../services/web-push-api.js";
 import { createWebPushManager } from "../../../services/web-push-manager.js";
-import { atWebPushStage, describeWebPushError } from "../../../services/web-push-errors.js";
+import {
+  atWebPushStage,
+  describeWebPushError,
+} from "../../../services/web-push-errors.js";
 
 const manager = createWebPushManager({
-  register: (options) => atWebPushStage("firebase-token", () => registerWebPush(options)),
+  register: (options) =>
+    atWebPushStage("firebase-token", () => registerWebPush(options)),
   saveToken: savePushToken,
   removeToken: removePushToken,
   permission: getWebPushPermission,
@@ -17,11 +28,18 @@ const manager = createWebPushManager({
   forgetToken: forgetWebPushToken,
   readProfile: async () => {
     await waitForPageConfig();
-    return atWebPushStage("profile-load", () => useProfileStore.getState().getProfileData());
+    const profile = await atWebPushStage("profile-load", () =>
+      useProfileStore.getState().getProfileData(),
+    );
+    return { pushEnabled: profile.push_enabled };
   },
-  updateProfile: async (pushEnabled) => {
-    await atWebPushStage("profile-update", () => editProfileApi({ pushEnabled }));
-    useProfileStore.setState((state) => ({ profileData: { ...state.profileData, pushEnabled } }));
+  updateProfile: async (push_enabled) => {
+    await atWebPushStage("profile-update", () =>
+      editProfileApi({ push_enabled }),
+    );
+    useProfileStore.setState((state) => ({
+      profileData: { ...state.profileData, push_enabled },
+    }));
   },
 });
 
@@ -53,7 +71,9 @@ export const useWebPushStore = create(() => ({
   initialize: () => {
     if (!initialization) {
       initialization = run(() => manager.restore())
-        .catch(() => { initialization = null; })
+        .catch(() => {
+          initialization = null;
+        })
         .finally(() => useWebPushStore.setState({ initialized: true }));
     }
     return initialization;
@@ -63,7 +83,8 @@ export const useWebPushStore = create(() => ({
     initialization = null;
     return useWebPushStore.getState().initialize();
   },
-  setEnabled: (enabled) => run(() => enabled ? manager.enable() : manager.disable()),
+  setEnabled: (enabled) =>
+    run(() => (enabled ? manager.enable() : manager.disable())),
 }));
 
 export async function unregisterPushBeforeLogout() {

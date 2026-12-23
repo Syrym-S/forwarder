@@ -6,7 +6,7 @@ import { getWebPushPermission } from "../../services/firebase.js";
 
 export default function WebPushSettings() {
   const { t } = useTranslation();
-  const enabled = useProfileStore((state) => state.profileData?.pushEnabled === true);
+  const enabled = useProfileStore((state) => state.profileData?.push_enabled === true);
   const { busy, initialized, error, setEnabled, retry } = useWebPushStore();
   const blocked = getWebPushPermission() === "denied";
   const toggle = (event) => { setEnabled(event.target.checked).catch(() => {}); };

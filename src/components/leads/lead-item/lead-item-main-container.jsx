@@ -100,7 +100,7 @@ const LeadItemMainContainer = ({
   const canCompleteTrip =
     isAllPassed && leadData?.status === STATUS.verification_unloading;
   const canFinishEarly =
-    profileData?.canFinishedEarly === true &&
+    profileData?.can_finished_early === true &&
     IN_PROGRESS_STATUSES.includes(leadData?.status) &&
     !isAllPassed;
 

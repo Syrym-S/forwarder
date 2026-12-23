@@ -440,7 +440,7 @@ export default function Complaints() {
                               }}
                             >
                               <Typography sx={{ overflowWrap: "anywhere" }}>
-                                {profileData?.personFio ||
+                                {profileData?.person_fio ||
                                   t("ui.support_request_number", { value1: item.id })}
                               </Typography>
                               <Chip
@@ -463,13 +463,13 @@ export default function Complaints() {
                                 }}
                               />
                             </Box>
-                            {(profileData?.companyName || item.target) && (
+                            {(profileData?.company_name || item.target) && (
                               <Typography
                                 variant="body2"
                                 sx={{ overflowWrap: "anywhere" }}
                               >
                                 {[
-                                  profileData?.companyName,
+                                  profileData?.company_name,
                                   item.target &&
                                     getComplaintTargetLabel(item.target),
                                 ]

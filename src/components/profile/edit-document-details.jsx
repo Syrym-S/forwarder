@@ -43,16 +43,16 @@ const EditDocumentDetails = ({
 
       <Controller
         control={control}
-        name="personDocumentNumber"
+        name="person_document_number"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.document_number")}
             type="number"
-            // value={form.companyName}.
+            // value={form.company_name}.
             // onChange={handleChange}
-            // error={Boolean(errors.companyName)}
-            // helperText={errors.companyName}
+            // error={Boolean(errors.company_name)}
+            // helperText={errors.company_name}
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root": {
@@ -65,15 +65,15 @@ const EditDocumentDetails = ({
 
       <Controller
         control={control}
-        name="personIssueCountry"
+        name="person_issue_country"
         render={({ field }) => (
           <TextField
             {...field}
             label={t("ui.country")}
-            // value={form.personIssueCountry}
+            // value={form.person_issue_country}
             // onChange={handleChange}
-            // error={Boolean(errors.personIssueCountry)}
-            // helperText={errors.personIssueCountry}
+            // error={Boolean(errors.person_issue_country)}
+            // helperText={errors.person_issue_country}
 
             fullWidth
             sx={{
@@ -93,7 +93,7 @@ const EditDocumentDetails = ({
         }}
       >
         <Controller
-          name="personDocumentIssueDate"
+          name="person_document_issue_date"
           control={control}
           defaultValue=""
           render={({ field, fieldState }) => (
@@ -114,7 +114,7 @@ const EditDocumentDetails = ({
           )}
         />
         <Controller
-          name="personDocumentIssuedBy"
+          name="person_document_issued_by"
           control={control}
           defaultValue=""
           render={({ field, fieldState }) => (
