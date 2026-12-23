@@ -1,11 +1,12 @@
 import { useTranslation } from "react-i18next";
-import { Alert, Box, Button, CircularProgress, IconButton, Typography } from "@mui/material";
+import { Alert, Box, CircularProgress, IconButton, Typography } from "@mui/material";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import { useProfileStore } from "../../app/store/profile/profile-store";
 import { useState } from "react";
 import { AVATAR_SIZE } from "../../features/profile-edit/crop-avatar";
 import AvatarCropDialog from "./avatar-crop-dialog";
+import PrimaryButton from "../../shared/ui/button/primary-button";
 
 const UploadAvatar = ({
   selectedImg,
@@ -115,20 +116,27 @@ const UploadAvatar = ({
           <Typography>{t("ui.profile_photo")}</Typography>
           <Typography>PNG / JPEG · {AVATAR_SIZE} × {AVATAR_SIZE} px</Typography>
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-            <Button variant="outlined" component="label" disabled={disabled || isLoading}>
-              {t("ui.upload_photo")}
-              <input
-                name="file"
-                type="file"
-                hidden
-                accept="image/*"
-                disabled={disabled || isLoading}
-                onChange={handleFileChange}
-              />
-            </Button>
+            <PrimaryButton
+              variant="outlined"
+              component="label"
+              disabled={disabled || isLoading}
+              text={
+                <>
+                  {t("ui.upload_photo")}
+                  <input
+                    name="file"
+                    type="file"
+                    hidden
+                    accept="image/*"
+                    disabled={disabled || isLoading}
+                    onChange={handleFileChange}
+                  />
+                </>
+              }
+            />
             {(selectedImg || avatar) && (
-              <Button
-                color="error"
+              <PrimaryButton
+                error
                 variant="outlined"
                 onClick={() => {
                   setOriginalCrop(null);
@@ -136,9 +144,8 @@ const UploadAvatar = ({
                   handleClearAvatar();
                 }}
                 disabled={disabled || isLoading}
-              >
-                {t("ui.delete")}
-              </Button>
+                text={t("ui.delete")}
+              />
             )}
           </Box>
           {sourceError && <Alert severity="error">{t("dashboard.loading_error")}</Alert>}

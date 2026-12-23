@@ -24,6 +24,7 @@ const EditDocumentDetails = ({
   setRegistrationDocumentsToUpload,
   setEmployerDocumentToUpload,
   isSubmitting,
+  showRegistrationDocuments = true,
 }) => {
   const { t } = useTranslation();
   const today = new Date();
@@ -136,289 +137,291 @@ const EditDocumentDetails = ({
         />
       </Box>
 
-      <Box
-        sx={{
-          display: "grid",
-          gap: 1,
-          gridTemplateColumns: {
-            xs: "1fr",
-            md: "1fr 1fr",
-          },
-        }}
-      >
+      {showRegistrationDocuments && (
         <Box
           sx={{
-            border: "1px solid",
-            my: 1,
-            borderColor: "divider",
-            borderRadius: 2,
-            p: 2,
-            transition: "0.2s",
-            "&:hover": {
-              borderColor: "primary.main",
-              backgroundColor: "action.hover",
+            display: "grid",
+            gap: 1,
+            gridTemplateColumns: {
+              xs: "1fr",
+              md: "1fr 1fr",
             },
           }}
         >
           <Box
             sx={{
-              display: "flex",
-              flexDirection: "column",
+              border: "1px solid",
+              my: 1,
+              borderColor: "divider",
+              borderRadius: 2,
+              p: 2,
+              transition: "0.2s",
+              "&:hover": {
+                borderColor: "primary.main",
+                backgroundColor: "action.hover",
+              },
             }}
           >
-            <Stack>
-              <Typography
-                sx={{
-                  color: "rgba(0, 0, 0, 0.6)",
-                  fontSize: "1rem",
-                  lineHeight: 1.4375,
-                  letterSpacing: "0.00938em",
-                  fontWeight: 400,
-                }}
-              >{t("ui.legal_entity_registration_document")}</Typography>
-
-              <Button
-                component="label"
-                variant="outlined"
-                startIcon={<UploadFileIcon />}
-              >{t("ui.replace_document")}<input
-                  hidden
-                  type="file"
-                  accept=".pdf,.jpg,.jpeg,.png"
-                  onChange={(event) => {
-                    setRegistrationDocumentsToUpload(event.target.files);
-                  }}
-                />
-              </Button>
-            </Stack>
-
-            {registrationDocument && (
-              <LegalDocumentViewer file={registrationDocument} />
-            )}
-          </Box>
-
-          {registrationDocumentsToUpload && (
             <Box
               sx={{
-                mt: 2,
                 display: "flex",
-                alignItems: "center",
-                gap: 1.5,
-                p: 1.5,
-                border: "1px solid",
-                borderColor: "divider",
-                borderRadius: 2,
-                backgroundColor: "background.paper",
+                flexDirection: "column",
               }}
             >
-              {registrationDocumentsToUpload[0]?.type?.startsWith("image/") ? (
-                <Box
-                  component="img"
-                  src={URL.createObjectURL(registrationDocumentsToUpload[0])}
-                  alt={registrationDocumentsToUpload[0].name}
+              <Stack>
+                <Typography
                   sx={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: 1,
-                    objectFit: "cover",
+                    color: "rgba(0, 0, 0, 0.6)",
+                    fontSize: "1rem",
+                    lineHeight: 1.4375,
+                    letterSpacing: "0.00938em",
+                    fontWeight: 400,
                   }}
-                />
-              ) : (
-                <Box
-                  sx={{
-                    width: 56,
-                    height: 56,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    borderRadius: 1,
-                    backgroundColor: "action.hover",
-                  }}
-                >
-                  <InsertDriveFileOutlinedIcon
-                    color="primary"
-                    fontSize="large"
+                >{t("ui.legal_entity_registration_document")}</Typography>
+
+                <Button
+                  component="label"
+                  variant="outlined"
+                  startIcon={<UploadFileIcon />}
+                >{t("ui.replace_document")}<input
+                    hidden
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    onChange={(event) => {
+                      setRegistrationDocumentsToUpload(event.target.files);
+                    }}
                   />
-                </Box>
+                </Button>
+              </Stack>
+
+              {registrationDocument && (
+                <LegalDocumentViewer file={registrationDocument} />
               )}
+            </Box>
+
+            {registrationDocumentsToUpload && (
               <Box
                 sx={{
-                  minWidth: 0,
-                  flex: 1,
+                  mt: 2,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 1.5,
+                  p: 1.5,
+                  border: "1px solid",
+                  borderColor: "divider",
+                  borderRadius: 2,
+                  backgroundColor: "background.paper",
                 }}
               >
-                <Typography
-                  variant="body2"
-                  fontWeight={500}
-                  noWrap
-                  title={registrationDocumentsToUpload[0].name}
+                {registrationDocumentsToUpload[0]?.type?.startsWith("image/") ? (
+                  <Box
+                    component="img"
+                    src={URL.createObjectURL(registrationDocumentsToUpload[0])}
+                    alt={registrationDocumentsToUpload[0].name}
+                    sx={{
+                      width: 56,
+                      height: 56,
+                      borderRadius: 1,
+                      objectFit: "cover",
+                    }}
+                  />
+                ) : (
+                  <Box
+                    sx={{
+                      width: 56,
+                      height: 56,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: 1,
+                      backgroundColor: "action.hover",
+                    }}
+                  >
+                    <InsertDriveFileOutlinedIcon
+                      color="primary"
+                      fontSize="large"
+                    />
+                  </Box>
+                )}
+                <Box
+                  sx={{
+                    minWidth: 0,
+                    flex: 1,
+                  }}
                 >
-                  {registrationDocumentsToUpload[0].name}
-                </Typography>
+                  <Typography
+                    variant="body2"
+                    fontWeight={500}
+                    noWrap
+                    title={registrationDocumentsToUpload[0].name}
+                  >
+                    {registrationDocumentsToUpload[0].name}
+                  </Typography>
 
-                <Typography variant="caption" color="text.secondary">
-                  {(
-                    registrationDocumentsToUpload[0].size /
-                    1024 /
-                    1024
-                  ).toFixed(2)}{" "}
-                  MB
-                </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {(
+                      registrationDocumentsToUpload[0].size /
+                      1024 /
+                      1024
+                    ).toFixed(2)}{" "}
+                    MB
+                  </Typography>
+                </Box>
+                <TooltipIconButton
+                  title={t("ui.delete_document")}
+                  aria-label={t("ui.delete_document")}
+                  disabled={isSubmitting}
+                  color="error"
+                  onClick={() => {
+                    setRegistrationDocumentsToUpload(null);
+                  }}
+                >
+                  <DeleteOutlineOutlinedIcon />
+                </TooltipIconButton>
               </Box>
-              <TooltipIconButton
-                title={t("ui.delete_document")}
-                aria-label={t("ui.delete_document")}
-                disabled={isSubmitting}
-                color="error"
-                onClick={() => {
-                  setRegistrationDocumentsToUpload(null);
-                }}
-              >
-                <DeleteOutlineOutlinedIcon />
-              </TooltipIconButton>
-            </Box>
-          )}
+            )}
 
-          {/* {error && <FormHelperText error>{error.message}</FormHelperText>} */}
-        </Box>
+            {/* {error && <FormHelperText error>{error.message}</FormHelperText>} */}
+          </Box>
 
-        <Box
-          sx={{
-            border: "1px solid",
-            my: 1,
-            borderColor: "divider",
-            borderRadius: 2,
-            p: 2,
-            transition: "0.2s",
-            "&:hover": {
-              borderColor: "primary.main",
-              backgroundColor: "action.hover",
-            },
-          }}
-        >
           <Box
             sx={{
-              display: "flex",
-              flexDirection: "column",
+              border: "1px solid",
+              my: 1,
+              borderColor: "divider",
+              borderRadius: 2,
+              p: 2,
+              transition: "0.2s",
+              "&:hover": {
+                borderColor: "primary.main",
+                backgroundColor: "action.hover",
+              },
             }}
           >
-            <Stack>
-              <Typography
-                sx={{
-                  color: "rgba(0, 0, 0, 0.6)",
-                  fontSize: "1rem",
-                  lineHeight: 1.4375,
-                  letterSpacing: "0.00938em",
-                  fontWeight: 400,
-                }}
-              >{t("ui.employee_employment_document")}</Typography>
-
-              <Button
-                component="label"
-                variant="outlined"
-                startIcon={<UploadFileIcon />}
-              >{t("ui.replace_document")}<input
-                  hidden
-                  type="file"
-                  accept=".pdf,.jpg,.jpeg,.png"
-                  onChange={(event) => {
-                    setEmployerDocumentToUpload(event.target.files);
-                  }}
-                />
-              </Button>
-            </Stack>
-
-            {employerDocument && (
-              <LegalDocumentViewer file={employerDocument} />
-            )}
-          </Box>
-
-          {employerDocumentToUpload && (
             <Box
               sx={{
-                mt: 2,
                 display: "flex",
-                alignItems: "center",
-                gap: 1.5,
-                p: 1.5,
-                border: "1px solid",
-                borderColor: "divider",
-                borderRadius: 2,
-                backgroundColor: "background.paper",
+                flexDirection: "column",
               }}
             >
-              {employerDocumentToUpload[0].type.startsWith("image/") ? (
-                <Box
-                  component="img"
-                  src={URL.createObjectURL(employerDocumentToUpload[0])}
-                  alt={employerDocumentToUpload[0].name}
+              <Stack>
+                <Typography
                   sx={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: 1,
-                    objectFit: "cover",
+                    color: "rgba(0, 0, 0, 0.6)",
+                    fontSize: "1rem",
+                    lineHeight: 1.4375,
+                    letterSpacing: "0.00938em",
+                    fontWeight: 400,
                   }}
-                />
-              ) : (
-                <Box
-                  sx={{
-                    width: 56,
-                    height: 56,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    borderRadius: 1,
-                    backgroundColor: "action.hover",
-                  }}
-                >
-                  <InsertDriveFileOutlinedIcon
-                    color="primary"
-                    fontSize="large"
-                  />
-                </Box>
-              )}
+                >{t("ui.employee_employment_document")}</Typography>
 
+                <Button
+                  component="label"
+                  variant="outlined"
+                  startIcon={<UploadFileIcon />}
+                >{t("ui.replace_document")}<input
+                    hidden
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    onChange={(event) => {
+                      setEmployerDocumentToUpload(event.target.files);
+                    }}
+                  />
+                </Button>
+              </Stack>
+
+              {employerDocument && (
+                <LegalDocumentViewer file={employerDocument} />
+              )}
+            </Box>
+
+            {employerDocumentToUpload && (
               <Box
                 sx={{
-                  minWidth: 0,
-                  flex: 1,
+                  mt: 2,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 1.5,
+                  p: 1.5,
+                  border: "1px solid",
+                  borderColor: "divider",
+                  borderRadius: 2,
+                  backgroundColor: "background.paper",
                 }}
               >
-                <Typography
-                  variant="body2"
-                  fontWeight={500}
-                  noWrap
-                  title={employerDocumentToUpload[0].name}
+                {employerDocumentToUpload[0].type.startsWith("image/") ? (
+                  <Box
+                    component="img"
+                    src={URL.createObjectURL(employerDocumentToUpload[0])}
+                    alt={employerDocumentToUpload[0].name}
+                    sx={{
+                      width: 56,
+                      height: 56,
+                      borderRadius: 1,
+                      objectFit: "cover",
+                    }}
+                  />
+                ) : (
+                  <Box
+                    sx={{
+                      width: 56,
+                      height: 56,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: 1,
+                      backgroundColor: "action.hover",
+                    }}
+                  >
+                    <InsertDriveFileOutlinedIcon
+                      color="primary"
+                      fontSize="large"
+                    />
+                  </Box>
+                )}
+
+                <Box
+                  sx={{
+                    minWidth: 0,
+                    flex: 1,
+                  }}
                 >
-                  {employerDocumentToUpload[0].name}
-                </Typography>
+                  <Typography
+                    variant="body2"
+                    fontWeight={500}
+                    noWrap
+                    title={employerDocumentToUpload[0].name}
+                  >
+                    {employerDocumentToUpload[0].name}
+                  </Typography>
 
-                <Typography variant="caption" color="text.secondary">
-                  {(employerDocumentToUpload[0].size / 1024 / 1024).toFixed(2)}{" "}
-                  MB
-                </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {(employerDocumentToUpload[0].size / 1024 / 1024).toFixed(2)}{" "}
+                    MB
+                  </Typography>
+                </Box>
+
+                <TooltipIconButton
+                  title={t("ui.delete_document")}
+                  aria-label={t("ui.delete_document")}
+                  disabled={isSubmitting}
+                  color="error"
+                  onClick={() => {
+                    setValue("employer_document", null);
+                    setEmployerDocumentToUpload(null);
+                  }}
+                >
+                  <DeleteOutlineOutlinedIcon />
+                </TooltipIconButton>
               </Box>
+            )}
 
-              <TooltipIconButton
-                title={t("ui.delete_document")}
-                aria-label={t("ui.delete_document")}
-                disabled={isSubmitting}
-                color="error"
-                onClick={() => {
-                  setValue("employer_document", null);
-                  setEmployerDocumentToUpload(null);
-                }}
-              >
-                <DeleteOutlineOutlinedIcon />
-              </TooltipIconButton>
-            </Box>
-          )}
-
-          {/* {error && <FormHelperText error>{error.message}</FormHelperText>} */}
+            {/* {error && <FormHelperText error>{error.message}</FormHelperText>} */}
+          </Box>
         </Box>
-      </Box>
+      )}
 
-      {signContract && (
+      {showRegistrationDocuments && signContract && (
         <Box
           sx={{
             border: "1px solid",

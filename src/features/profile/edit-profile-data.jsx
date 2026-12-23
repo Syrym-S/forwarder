@@ -7,10 +7,11 @@ import EditBankDetails from "../../components/profile/edit-bank-details";
 import EditContactPerson from "../../components/profile/edit-contact-person";
 import EditPassword from "../../components/profile/edit-password";
 import EditDocumentDetails from "../../components/profile/edit-document-details";
-import { Box, Button, CircularProgress } from "@mui/material";
+import { Box } from "@mui/material";
 import { useProfileStore } from "../../app/store/profile/profile-store";
 import { mapProfileFormToChangedApi } from "../profile-edit/profile-form-helpers";
 import RenderErrorContext from "../../shared/ui/errors/render-error-context";
+import PrimaryButton from "../../shared/ui/button/primary-button";
 
 const EditProfileForm = ({ profileData, legalDocuments }) => {
   const { t } = useTranslation();
@@ -24,7 +25,7 @@ const EditProfileForm = ({ profileData, legalDocuments }) => {
   );
 
   const hasToAddRegistrationDocuments =
-    window.APP_DATA.features.registration_documents;
+    Boolean(window.APP_DATA?.features?.registration_documents);
 
   const editProfileData = useProfileStore((state) => state.editProfileData);
   const getProfileData = useProfileStore((state) => state.getProfileData);
@@ -146,40 +147,38 @@ const EditProfileForm = ({ profileData, legalDocuments }) => {
 
       <EditPassword control={control} />
 
-      {hasToAddRegistrationDocuments && (
-        <EditDocumentDetails
-          setValue={setValue}
-          isSubmitting={isSubmitting}
-          legalDocuments={legalDocuments}
-          registrationDocumentsToUpload={registrationDocumentsToUpload}
-          employerDocumentToUpload={employerDocumentToUpload}
-          setRegistrationDocumentsToUpload={setRegistrationDocumentsToUpload}
-          setEmployerDocumentToUpload={setEmployerDocumentToUpload}
-          control={control}
-        />
-      )}
+      <EditDocumentDetails
+        showRegistrationDocuments={hasToAddRegistrationDocuments}
+        setValue={setValue}
+        isSubmitting={isSubmitting}
+        legalDocuments={legalDocuments}
+        registrationDocumentsToUpload={registrationDocumentsToUpload}
+        employerDocumentToUpload={employerDocumentToUpload}
+        setRegistrationDocumentsToUpload={setRegistrationDocumentsToUpload}
+        setEmployerDocumentToUpload={setEmployerDocumentToUpload}
+        control={control}
+      />
 
       <Box>
-        <Button
-          variant="contained"
-          color={uploadAvatarError ? "error" : "primary"}
+        <PrimaryButton
+          error={Boolean(uploadAvatarError)}
+          isLoading={isSubmitting}
           onClick={handleSubmit(onEditSubmit)}
           disabled={
-            (!isDirty &&
-              !selectedImg &&
-              !isAvatarRemoved &&
-              !registrationDocumentsToUpload &&
-              !employerDocumentToUpload) ||
-            isSubmitting
+            !isDirty &&
+            !selectedImg &&
+            !isAvatarRemoved &&
+            !registrationDocumentsToUpload &&
+            !employerDocumentToUpload
           }
-        >
-          {isSubmitting && <CircularProgress size={16} />}
-          {isSubmitting && !uploadAvatarError
-            ? t("ui.saving_2")
-            : uploadAvatarError
-              ? t("ui.try_again")
-              : t("ui.save")}
-        </Button>
+          text={
+            isSubmitting && !uploadAvatarError
+              ? t("ui.saving_2")
+              : uploadAvatarError
+                ? t("ui.try_again")
+                : t("ui.save")
+          }
+        />
       </Box>
     </>
   );
