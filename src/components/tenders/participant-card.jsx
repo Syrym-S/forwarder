@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import Tooltip from "../../shared/ui/action-tooltip";
 import { Box, IconButton, Stack, Typography } from "@mui/material";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
-import dayjs from "dayjs";
+import { formatApiDate } from "../../shared/helpers/api-date.js";
 import { useTendersStore } from "../../app/store/tenders/tender-store";
 import { STATUS } from "../../shared/const/tenders";
 
@@ -36,7 +36,7 @@ const ParticipantCard = ({ tender, tender_id, participant }) => {
             color: "text.secondary",
           }}
           display="block"
-        >{t("ui.added_date", { value1: dayjs(participant.created_at).format("YYYY/MM/DD") })}</Typography>
+        >{t("ui.added_date", { value1: formatApiDate(participant.created_at, "YYYY/MM/DD") })}</Typography>
 
         <Box
           sx={{

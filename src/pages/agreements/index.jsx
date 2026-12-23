@@ -9,6 +9,7 @@ import { useAgreements } from "../../shared/hooks/use-agreements";
 import PrimaryButton from "../../shared/ui/button/primary-button";
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
 import { getAgreementRoles, isAgreementsEnabled } from "../../shared/lib/agreements";
+import { parseApiDate } from "../../shared/helpers/api-date.js";
 
 const PAGE_SIZE = 12;
 
@@ -44,7 +45,10 @@ function AgreementsContent() {
     }, { replace: !nextDialog });
   };
   const [page, setPage] = useState(1);
-  const sorted = [...agreements].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  const sorted = [...agreements].sort((a, b) =>
+    (parseApiDate(b.created_at)?.valueOf() ?? -Infinity) -
+    (parseApiDate(a.created_at)?.valueOf() ?? -Infinity),
+  );
   const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
 

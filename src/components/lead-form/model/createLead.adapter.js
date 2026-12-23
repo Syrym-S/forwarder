@@ -176,10 +176,6 @@ export function mapCreatedLeadToUi(form, response = {}) {
       weight_kg: Number(form.weightKg) || 0,
     },
 
-    created_at: response.created_at ?? {
-      date: new Date().toISOString(),
-      timezone: "UTC",
-      timezone_type: 3,
-    },
+    created_at: response.created_at ?? null,
   };
 }

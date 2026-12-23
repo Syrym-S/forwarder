@@ -1,5 +1,6 @@
 import { Box, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import { localizeApiDate } from "../../helpers/api-date.js";
 import RenderStatus from "../../ui/render-status";
 import FactoringLineProgress from "../../ui/factoring-line-progress";
 import {
@@ -32,7 +33,9 @@ const useFactoringLineColumns = () => {
     flex: 1,
     minWidth: 150,
     valueGetter: getFactoringLineDate,
-    valueFormatter: (value) => value?.toLocaleDateString(i18n.resolvedLanguage) || "\u2014",
+    valueFormatter: (value) => localizeApiDate(value, i18n.resolvedLanguage, {
+      year: "numeric", month: "numeric", day: "numeric",
+    }),
   });
 
   return [

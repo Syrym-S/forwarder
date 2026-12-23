@@ -1,4 +1,5 @@
 import appI18n from "../../../i18n/index.js";
+import { localizeApiDate } from "../api-date.js";
 export function formatMoney(amount, currency = "KZT") {
   if (amount === null || amount === undefined || amount === "") {
     return appI18n.t("ui.not_specified_2");
@@ -40,37 +41,13 @@ export function formatPercent(value) {
 }
 
 export function formatDate(value) {
-  if (!value) {
-    return appI18n.t("ui.not_specified_2");
-  }
-
-  let dateValue = value;
-
-  if (typeof value === "object") {
-    dateValue =
-      value.date || value.datetime || value.value || value.created_at || "";
-
-    if (!dateValue) {
-      return appI18n.t("ui.not_specified_2");
-    }
-  }
-
-  const normalizedDateValue =
-    typeof dateValue === "string" ? dateValue.replace(" ", "T") : dateValue;
-
-  const date = new Date(normalizedDateValue);
-
-  if (Number.isNaN(date.getTime())) {
-    return String(dateValue || appI18n.t("ui.not_specified_2"));
-  }
-
-  return date.toLocaleString(appI18n.resolvedLanguage, {
+  return localizeApiDate(value, appI18n.resolvedLanguage, {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
     hour: "2-digit",
     minute: "2-digit",
-  });
+  }, appI18n.t("ui.not_specified_2"));
 }
 
 export function getFactoringStatusLabel(status) {

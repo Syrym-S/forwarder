@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Box, Typography } from "@mui/material";
 import RenderStatus, { RenderStatusContent } from "../../ui/render-status";
-import dayjs from "dayjs";
+import { formatApiDate, parseApiDate } from "../../helpers/api-date.js";
 import { moneySpacingFormat } from "../../helpers/money-spacing";
 
 const useFactoringColumns = () => {
@@ -97,14 +97,12 @@ const useFactoringColumns = () => {
     {
       field: "created_at",
       type: "date",
-      valueGetter: (_, row) => {
-        const date = row?.created_at?.date;
-        return date && dayjs(date).isValid() ? dayjs(date).toDate() : null;
-      },
+      valueGetter: (_, row) => parseApiDate(row?.created_at)?.toDate() ?? null,
+      valueFormatter: (value) => formatApiDate(value, "DD-MM-YYYY"),
       headerName: t("dashboard.created"),
       width: 200,
       renderCell: ({ row }) => {
-        return <Box>{dayjs(row?.created_at?.date).format("DD-MM-YYYY")}</Box>;
+        return <Box>{formatApiDate(row?.created_at, "DD-MM-YYYY")}</Box>;
       },
     },
     {

@@ -15,17 +15,13 @@ import { useTranslation } from "react-i18next";
 import { getAgreementTitle } from "../../shared/lib/agreements";
 import AgreementStatus from "./agreement-status";
 import PartyDetails from "./party-details";
+import { localizeApiDate, parseApiDate } from "../../shared/helpers/api-date.js";
 
 export default function AgreementCard({ agreement, onOpen }) {
   const { t, i18n } = useTranslation();
   const title = getAgreementTitle(agreement, t, i18n.resolvedLanguage || i18n.language);
-  const createdAt = agreement.created_at
-    ? new Date(agreement.created_at)
-    : null;
-  const date =
-    createdAt && !Number.isNaN(createdAt.getTime())
-      ? createdAt.toLocaleString(i18n.resolvedLanguage)
-      : "—";
+  const createdAt = parseApiDate(agreement.created_at);
+  const date = localizeApiDate(agreement.created_at, i18n.resolvedLanguage);
 
   return (
     <Card
@@ -202,11 +198,7 @@ export default function AgreementCard({ agreement, onOpen }) {
             </Typography>
             <Typography
               component="time"
-              dateTime={
-                createdAt && !Number.isNaN(createdAt.getTime())
-                  ? createdAt.toISOString()
-                  : undefined
-              }
+              dateTime={createdAt?.toISOString()}
               sx={{ fontSize: 12, fontWeight: 500, color: "text.primary" }}
             >
               {date}

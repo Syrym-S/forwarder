@@ -28,6 +28,7 @@ import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import FormInput from "../../shared/ui/input/form-input";
 import PrimaryButton from "../../shared/ui/button/primary-button";
 import RootLayout from "../../components/layout/root-layout";
+import { localizeApiDate, parseApiDate } from "../../shared/helpers/api-date.js";
 import {
   COMPLAINT_FILE_ACCEPT,
   MAX_COMPLAINT_FILES,
@@ -38,7 +39,7 @@ import {
 } from "../../shared/lib/complaints";
 
 const dateLabel = (value) =>
-  value ? new Date(value).toLocaleString(appI18n.resolvedLanguage) : "";
+  localizeApiDate(value, appI18n.resolvedLanguage, {}, "");
 import { useComplaintStore } from "../../app/store/compliant";
 import { useProfileStore } from "../../app/store/profile/profile-store";
 
@@ -88,8 +89,8 @@ export default function Complaints() {
   const [success, setSuccess] = useState(false);
   const recentItems = items.filter(
     (item) =>
-      new Date(item.created_at).getTime() >=
-      new Date(complaintsSince()).getTime(),
+      (parseApiDate(item.created_at)?.valueOf() ?? -Infinity) >=
+      Date.parse(complaintsSince()),
   );
 
   function openComplaint(id, mode) {

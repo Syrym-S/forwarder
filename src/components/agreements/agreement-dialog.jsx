@@ -51,13 +51,11 @@ import {
 } from "../../shared/lib/agreements";
 import AgreementStatus from "./agreement-status";
 import PartyDetails from "./party-details";
+import { localizeApiDate } from "../../shared/helpers/api-date.js";
 
 function DateValue({ value }) {
   const { i18n } = useTranslation();
-  const date = new Date(value);
-  return value && !Number.isNaN(date.getTime())
-    ? date.toLocaleString(i18n.resolvedLanguage)
-    : "—";
+  return localizeApiDate(value, i18n.resolvedLanguage);
 }
 
 export default function AgreementDialog({ id, onClose, onCreated }) {

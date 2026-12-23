@@ -132,7 +132,7 @@ const FactoringVerifications = ({ factoring }) => {
 
             <InfoBadge
               label={t("ui.confirmation_date")}
-              value={formatDate(factoring.verified_factor)}
+              value={formatDate(factoring.date_verified_factor)}
               fullWidth
             />
           </Stack>

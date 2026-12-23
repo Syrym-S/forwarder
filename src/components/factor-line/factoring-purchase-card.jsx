@@ -9,11 +9,8 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import dayjs from "dayjs";
+import { formatApiDate } from "../../shared/helpers/api-date.js";
 import RenderStatus from "../../shared/ui/render-status";
-
-const formatDate = (value) =>
-  value ? dayjs(value).format("DD.MM.YYYY HH:mm") : "—";
 
 const InfoItem = ({ label, value }) => { useTranslation(); return (<Box>
     <Typography variant="caption" color="text.secondary">
@@ -33,7 +30,7 @@ const VerificationItem = ({ label, verified, date }) => { const { t } = useTrans
     />
 
     <Typography variant="body2" color="text.secondary">
-      {label}: {formatDate(date)}
+      {label}: {formatApiDate(date)}
     </Typography>
   </Stack>); };
 

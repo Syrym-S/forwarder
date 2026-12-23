@@ -1,4 +1,4 @@
-import dayjs from "dayjs";
+import { formatApiDate, parseApiDate } from "../api-date.js";
 import { moneySpacingFormat } from "../money-spacing.js";
 
 export const getFactoringLinePath = (line) => {
@@ -20,16 +20,10 @@ export const getFactoringLineUsage = ({ summ_current, summ_max }) => {
 };
 
 export const getFactoringLineDate = (value) => {
-  const raw = value instanceof Date ? value : value?.date ?? value;
-  if (!raw) return null;
-  const date = dayjs(raw);
-  return date.isValid() ? date.toDate() : null;
+  return parseApiDate(value)?.toDate() ?? null;
 };
 
-export const formatFactoringLineDate = (value) => {
-  const date = getFactoringLineDate(value);
-  return date ? dayjs(date).format("DD.MM.YYYY HH:mm") : "\u2014";
-};
+export const formatFactoringLineDate = (value) => formatApiDate(value);
 
 export const formatFactoringLineAmount = (value, currency) => {
   if (value == null || value === "") return "\u2014";

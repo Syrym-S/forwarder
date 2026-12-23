@@ -14,6 +14,7 @@ import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import dayjs from "dayjs";
 import LeadStatus from "./lead-status";
 import LeadCargoTooltip from "./lead-cargo-tooltip";
+import { formatApiDate } from "../helpers/api-date.js";
 
 const LEADS_PER_PAGE = 3;
 
@@ -40,7 +41,7 @@ const ParticipantLeadCard = ({ lead }) => {
     lead.to_city ||
     t("ui.not_specified");
   const dates = [
-    [t("dashboard.created"), lead.created_at],
+    [t("dashboard.created"), lead.created_at, true],
     [
       t("ui.start_date"),
       lead.start_at ?? lead.started_at ?? schedules[0]?.start_at,
@@ -105,13 +106,13 @@ const ParticipantLeadCard = ({ lead }) => {
           my: 1.5,
         }}
       >
-        {dates.map(([label, value]) => (
+        {dates.map(([label, value, isApiDate]) => (
           <Box key={label}>
             <Typography component="dt" variant="caption" color="text.secondary">
               {label}
             </Typography>
             <Typography component="dd" variant="body2" sx={{ m: 0 }}>
-              {formatDate(value)}
+              {isApiDate ? formatApiDate(value, "DD.MM.YYYY") : formatDate(value)}
             </Typography>
           </Box>
         ))}

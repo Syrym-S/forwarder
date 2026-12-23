@@ -18,7 +18,7 @@ import {
 } from "@mui/material";
 import PageLoader from "../../../shared/ui/loaders/page-loader";
 import InfoBadge from "../../../shared/ui/info-badge";
-import dayjs from "dayjs";
+import { formatApiDate } from "../../../shared/helpers/api-date.js";
 import { renderLineColor } from "../../../shared/helpers/factoring/render-progress-line-color";
 import RenderStatus from "../../../shared/ui/render-status";
 import FactoringPurchaseCard from "../../../components/factor-line/factoring-purchase-card";
@@ -359,11 +359,7 @@ const FactorItem = () => {
           />
           <InfoBadge
             label={t("ui.period_2")}
-            value={`${dayjs(factoringLineDetails?.period_start?.date).format(
-              "DD.MM.YYYY",
-            )} - ${dayjs(factoringLineDetails?.period_end?.date).format(
-              "DD.MM.YYYY",
-            )}`}
+            value={`${formatApiDate(factoringLineDetails?.period_start, "DD.MM.YYYY")} - ${formatApiDate(factoringLineDetails?.period_end, "DD.MM.YYYY")}`}
           />
           <InfoBadge
             label={t("ui.term")}
