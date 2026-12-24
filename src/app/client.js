@@ -28,10 +28,16 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+let isRedirectingToLogin = false;
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (isSearchSessionError(error)) searchCache.clear();
+    if (isSearchSessionError(error) && !isRedirectingToLogin) {
+      isRedirectingToLogin = true;
+      searchCache.clear();
+      window.location.replace(isStaging ? "/staging/auth/login" : "/auth/login");
+    }
     return Promise.reject(error);
   },
 );
