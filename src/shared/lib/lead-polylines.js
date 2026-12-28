@@ -1,5 +1,26 @@
 import { normalizePlannedRoute } from "./planned-route.js";
 
+export async function requestLeadPolylineRecords(leadIds, requestBatch, { signal } = {}) {
+  const ids = [...new Set(
+    leadIds
+      .filter((id) => id != null && String(id).trim() !== "")
+      .map((id) => String(id).trim()),
+  )];
+  const records = [];
+
+  for (let offset = 0; offset < ids.length; offset += 50) {
+    signal?.throwIfAborted();
+    const batch = await requestBatch(ids.slice(offset, offset + 50));
+    signal?.throwIfAborted();
+    if (!Array.isArray(batch)) {
+      throw new Error("Polyline service returned an invalid response");
+    }
+    records.push(...batch);
+  }
+
+  return records;
+}
+
 export function normalizeLeadPolylines(response) {
   if (!Array.isArray(response)) {
     throw new Error("Polyline service returned an invalid response");

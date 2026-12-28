@@ -19,7 +19,11 @@ import Echo from "laravel-echo";
 import Pusher from "pusher-js";
 import polyline from "@mapbox/polyline";
 import { api, isStaging } from "../../app/client";
-import { getLeadPolylines } from "../../shared/api/routing";
+import { getLeadPolylineRecords } from "../../shared/api/routing";
+import { normalizeLeadPolylines } from "../../shared/lib/lead-polylines";
+import { getLeadTrackingNoticeKey, loadLeadTracking } from "../../shared/lib/lead-tracking";
+import { NEW_LEAD_STATUS } from "../../shared/const/tenders";
+import LeadTrackingNotice from "../../shared/ui/lead-tracking-notice";
 import "./marker.style.css";
 import { createDriverIcon } from "../../shared/ui/driver-marker-icon";
 import DriverPositionPopup from "../../shared/ui/driver-position-popup";
@@ -242,17 +246,29 @@ const Map = ({
 
   const leads = leadsProp || storeLeads;
 
-  const [routeResult, setRouteResult] = useState({ leads: null, routes: [], error: false });
+  const [routeResult, setRouteResult] = useState({ leads: null, routes: [], records: [], error: false });
   const routes = useMemo(() => routeResult.leads === leads ? routeResult.routes : [], [routeResult, leads]);
   const isRoutesLoading = routeResult.leads !== leads;
+  const selectedRecord = !isRoutesLoading
+    ? routeResult.records.find((record) => String(record?.lead_id) === String(selectedLeadId))
+    : null;
   const [tracking, setTracking] = useState(null);
   const selectedTracking =
-    tracking && String(tracking.leadId) === String(selectedLeadId)
+    tracking && String(tracking.leadId) === String(selectedLeadId) &&
+    tracking.sourceRecord === selectedRecord
       ? tracking
       : null;
   const trackedLead = leads.find(
     (lead) => String(lead.id) === String(selectedLeadId),
   );
+  const trackingNoticeKey = trackedLead && selectedRecord && !isLoading
+    ? getLeadTrackingNoticeKey({
+        hasTracking: Boolean(selectedTracking?.coordinates.length),
+        isTripNotStarted: NEW_LEAD_STATUS.includes(trackedLead.status),
+        status: selectedRecord.status,
+        polyline: selectedRecord.polyline,
+      })
+    : null;
   const driverMarkerIcon = useMemo(
     () => createDriverIcon(getLeadMapStatusColor(trackedLead?.status)),
     [trackedLead?.status],
@@ -265,11 +281,12 @@ const Map = ({
     const loadRoutes = async () => {
       try {
         const routeLeads = leads.filter((lead) => lead.id != null);
-        const polylines = await getLeadPolylines(
+        const records = await getLeadPolylineRecords(
           routeLeads.map((lead) => lead.id),
           { signal: controller.signal },
         );
         if (!isMounted) return;
+        const polylines = normalizeLeadPolylines(records);
 
         const result = routeLeads.flatMap((lead) => {
           const route = polylines.get(String(lead.id));
@@ -289,10 +306,10 @@ const Map = ({
             },
           ];
         });
-        setRouteResult({ leads, routes: result, error: false });
+        setRouteResult({ leads, routes: result, records, error: false });
       } catch (error) {
         if (isMounted) {
-          setRouteResult({ leads, routes: [], error: true });
+          setRouteResult({ leads, routes: [], records: [], error: true });
           console.error("Failed to load route polylines", error);
         }
       }
@@ -307,7 +324,7 @@ const Map = ({
   }, [leads]);
 
   useEffect(() => {
-    if (!selectedLeadId) return;
+    if (!selectedLeadId || isRoutesLoading) return;
 
     const controller = new AbortController();
     let isActive = true;
@@ -319,33 +336,35 @@ const Map = ({
           ? "/staging/wp-json/geows/v1/token"
           : "/wp-json/geows/v1/token";
 
-        const addRes = await fetch(BASE_URL, {
-          method: "POST",
+        const { access, record } = await loadLeadTracking({
           signal: controller.signal,
-          headers: {
-            "Content-Type": "application/json",
-            "X-WP-Nonce": window.GeoWS_Config?.nonce,
+          requestRecord: selectedRecord ? async () => selectedRecord : undefined,
+          requestToken: async () => {
+            const response = await fetch(BASE_URL, {
+              method: "POST",
+              signal: controller.signal,
+              headers: {
+                "Content-Type": "application/json",
+                "X-WP-Nonce": window.GeoWS_Config?.nonce,
+              },
+              body: JSON.stringify({ lead_id: selectedLeadId, type: "read" }),
+            });
+            if (!response.ok) throw new Error("Не удалось получить токен геотрекинга");
+            return response.json();
           },
-          body: JSON.stringify({
-            lead_id: selectedLeadId,
-            type: "read",
-          }),
-        }).then((r) => {
-          if (!r.ok) throw new Error("Не удалось получить токен геотрекинга");
-          return r.json();
-        });
-
-        if (!isActive) return;
-        if (!addRes.token || !addRes.url) {
-          throw new Error("Сервис не вернул токен или URL геотрекинга");
-        }
-
-        const response = await api.get(`${addRes.url}`, {
-          signal: controller.signal,
-          headers: {
-            Authorization: `Bearer ${addRes.token}`,
-            key: window.GeoWS_Config?.key,
-            wsHost: window.GeoWS_Config?.ws,
+          requestTracking: async (credentials) => {
+            const response = await api.get(credentials.url, {
+              signal: controller.signal,
+              headers: {
+                Authorization: `Bearer ${credentials.token}`,
+                key: window.GeoWS_Config?.key,
+                wsHost: window.GeoWS_Config?.ws,
+              },
+            });
+            if (!response.data?.data || typeof response.data.data !== "object") {
+              throw new Error("Сервис не вернул данные геотрекинга");
+            }
+            return response;
           },
         });
 
@@ -355,21 +374,29 @@ const Map = ({
           polyline: encodedPolyline,
           encoding,
           websocket,
-        } = response.data.data;
+          status,
+        } = record;
         if (encodedPolyline && encoding !== "google") {
           throw new Error("Неподдерживаемая кодировка маршрута геотрекинга");
         }
         const coordinates = encodedPolyline
           ? polyline.decode(encodedPolyline)
           : [];
+        if (coordinates.some(([lat, lon]) => !getLocationPoint({ lat, lon }))) {
+          throw new Error("Сервис вернул неверные координаты геотрекинга");
+        }
         const lastPoint = coordinates.at(-1);
         setTracking({
           leadId: selectedLeadId,
+          sourceRecord: selectedRecord,
           coordinates,
           point: lastPoint
             ? { latitude: lastPoint[0], longitude: lastPoint[1] }
             : null,
         });
+
+        if (status === "no_tracking") return;
+        if (!access.token) throw new Error("Сервис не вернул токен геотрекинга");
 
         const key =
           window.GeoWS_Config?.key ||
@@ -405,7 +432,7 @@ const Map = ({
           forceTLS: true,
           enabledTransports: ["ws", "wss"],
           authEndpoint: websocket.auth_endpoint,
-          auth: { headers: { Authorization: `Bearer ${addRes.token}` } },
+          auth: { headers: { Authorization: `Bearer ${access.token}` } },
         });
 
         echo
@@ -425,12 +452,14 @@ const Map = ({
               return;
 
             setTracking((prev) => {
-              const history = prev?.coordinates || [];
+              const history = String(prev?.leadId) === String(selectedLeadId) &&
+                prev?.sourceRecord === selectedRecord ? prev.coordinates : [];
               const last = history.at(-1);
               const duplicate =
                 last?.[0] === latitude && last?.[1] === longitude;
               return {
                 leadId: selectedLeadId,
+                sourceRecord: selectedRecord,
                 coordinates: duplicate
                   ? history
                   : [...history, [latitude, longitude]],
@@ -440,10 +469,10 @@ const Map = ({
           })
           .error((error) => {
             if (isActive)
-              console.error("Не удалось подписаться на геотрекинг", error);
+              console.error("Не удалось подписаться на геотрекинг", error?.message);
           });
       } catch (error) {
-        if (isActive) console.error("Не удалось подключить геотрекинг", error);
+        if (isActive) console.error("Не удалось подключить геотрекинг", error.message);
       }
     }
 
@@ -454,7 +483,7 @@ const Map = ({
       controller.abort();
       echo?.disconnect();
     };
-  }, [selectedLeadId]);
+  }, [selectedLeadId, selectedRecord, isRoutesLoading]);
 
   const selectedRoute = useMemo(() => {
     if (!selectedLeadId) {
@@ -646,6 +675,7 @@ const Map = ({
             />
           </Marker>
         )}
+        <LeadTrackingNotice noticeKey={trackingNoticeKey} />
       </MapContainer>
     </Box>
   );

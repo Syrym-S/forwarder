@@ -1,23 +1,27 @@
 import { api } from "../../app/client.js";
 import { normalizePlannedRoute } from "../lib/planned-route.js";
-import { normalizeLeadPolylines } from "../lib/lead-polylines.js";
+import {
+  normalizeLeadPolylines,
+  requestLeadPolylineRecords,
+} from "../lib/lead-polylines.js";
 
-export async function getLeadPolylines(leadIds, { signal } = {}) {
-  const uniqueIds = new Map();
-  for (const id of leadIds) {
-    if (id != null && String(id).trim() !== "" && !uniqueIds.has(String(id))) {
-      uniqueIds.set(String(id), id);
-    }
-  }
-  const ids = [...uniqueIds.values()];
-  if (!ids.length) return new Map();
-
-  const response = await api.post(
-    "/geows/v1/polylines",
-    { lead_ids: ids },
-    { signal, timeout: 15000 },
+export async function getLeadPolylineRecords(leadIds, { signal } = {}) {
+  return requestLeadPolylineRecords(
+    leadIds,
+    async (ids) => {
+      const response = await api.post(
+        "/geows/v1/polylines",
+        { lead_ids: ids },
+        { signal, timeout: 15000 },
+      );
+      return response.data;
+    },
+    { signal },
   );
-  return normalizeLeadPolylines(response.data);
+}
+
+export async function getLeadPolylines(leadIds, options) {
+  return normalizeLeadPolylines(await getLeadPolylineRecords(leadIds, options));
 }
 
 export async function generateLeadRoute(leadId, { fallbackRoutes } = {}) {

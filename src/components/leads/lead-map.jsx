@@ -9,6 +9,7 @@ import AltRouteIcon from "@mui/icons-material/AltRoute";
 import RouteIcon from "@mui/icons-material/Route";
 import TimelineIcon from "@mui/icons-material/Timeline";
 import ActionTooltip from "../../shared/ui/action-tooltip";
+import LeadTrackingNotice from "../../shared/ui/lead-tracking-notice";
 
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -19,10 +20,17 @@ import {
   useMap,
 } from "react-leaflet";
 import { api, isStaging } from "../../app/client";
-import { generateLeadRoute } from "../../shared/api/routing";
+import {
+  generateLeadRoute,
+  getLeadPolylineRecords,
+} from "../../shared/api/routing";
 import { createDriverIcon } from "../../shared/ui/driver-marker-icon";
-import { loadLeadTracking } from "../../shared/lib/lead-tracking";
+import {
+  getLeadTrackingNoticeKey,
+  loadLeadTracking,
+} from "../../shared/lib/lead-tracking";
 import { normalizePlannedRoute } from "../../shared/lib/planned-route";
+import { NEW_LEAD_STATUS } from "../../shared/const/tenders";
 import {
   getDriverMarkerDirection,
   getNextLeadRoutePoint,
@@ -115,6 +123,8 @@ export default function LeadMap({
   const leadId = id ?? leadData?.id;
   const trackingToken = leadData?.tracking?.token;
   const trackingUrl = leadData?.tracking?.url;
+  const hasProvidedRoute = routeCoordinates !== undefined;
+  const hasFallbackRoutes = Array.isArray(fallbackRoutes);
   const start =
     getLocationPoint(from) ||
     getLocationPoint(leadData?.from_location) ||
@@ -133,12 +143,28 @@ export default function LeadMap({
     .join(";");
   const selectedTracking =
     tracking && String(tracking.leadId) === String(leadId) ? tracking : null;
+  const canLoadTracking = Boolean(
+    (trackingToken && trackingUrl) || (!hasFallbackRoutes && leadId),
+  );
+  const hasTracking = Boolean(selectedTracking?.coordinates.length);
+  const isTrackingMissing =
+    !hasTracking && (Boolean(selectedTracking) || !canLoadTracking);
+  const isTripNotStarted = NEW_LEAD_STATUS.includes(leadData?.status);
+  const trackingNoticeKey = isTrackingMissing
+    ? getLeadTrackingNoticeKey({
+        hasTracking,
+        isTripNotStarted,
+        status: selectedTracking?.status,
+      })
+    : null;
+  const mapView =
+    !hasTracking && activeMapTab === MapViewOptions.passed_way
+      ? MapViewOptions.both
+      : activeMapTab;
   const driverDirection = getDriverMarkerDirection(
     getLocationPoint(selectedTracking?.point),
     getLocationPoint(getNextLeadRoutePoint(leadData)),
   );
-  const hasProvidedRoute = routeCoordinates !== undefined;
-  const hasFallbackRoutes = Array.isArray(fallbackRoutes);
   const fallbackRoute = useMemo(() => {
     if (!fallbackRoutes?.length) return [];
     try {
@@ -156,11 +182,9 @@ export default function LeadMap({
         ? routeData.points
         : [];
   const showFullRoute =
-    activeMapTab === MapViewOptions.both ||
-    activeMapTab === MapViewOptions.full_route;
+    mapView === MapViewOptions.both || mapView === MapViewOptions.full_route;
   const showPassedRoute =
-    activeMapTab === MapViewOptions.both ||
-    activeMapTab === MapViewOptions.passed_way;
+    mapView === MapViewOptions.both || mapView === MapViewOptions.passed_way;
 
   const driverIcon = useMemo(
     () => createDriverIcon(undefined, driverDirection),
@@ -168,6 +192,7 @@ export default function LeadMap({
   );
 
   const handleRouteViewChange = (_, value) => {
+    if (value === MapViewOptions.passed_way && !hasTracking) return;
     setActiveMapTab(value);
   };
 
@@ -203,6 +228,7 @@ export default function LeadMap({
 
     const controller = new AbortController();
     let isActive = true;
+    let hasLoadedTracking = false;
     let echo;
 
     async function connect() {
@@ -211,9 +237,20 @@ export default function LeadMap({
           ? "/staging/wp-json/geows/v1/token"
           : "/wp-json/geows/v1/token";
 
-        const { access: addRes, response } = await loadLeadTracking({
+        const { access: addRes, record } = await loadLeadTracking({
           tracking: { token: trackingToken, url: trackingUrl },
           signal: controller.signal,
+          requestRecord:
+            leadId && !hasProvidedRoute && !hasFallbackRoutes
+              ? async () => {
+                  const records = await getLeadPolylineRecords([leadId], {
+                    signal: controller.signal,
+                  });
+                  return records.find(
+                    (item) => String(item?.lead_id) === String(leadId),
+                  );
+                }
+              : undefined,
           requestToken: async () => {
             if (hasFallbackRoutes)
               throw new Error("Запрос токена геотрекинга отключён");
@@ -253,7 +290,8 @@ export default function LeadMap({
           polyline: encodedPolyline,
           encoding,
           websocket,
-        } = response.data.data;
+          status,
+        } = record;
         if (encodedPolyline && encoding !== "google") {
           throw new Error("Неподдерживаемая кодировка маршрута геотрекинга");
         }
@@ -269,13 +307,20 @@ export default function LeadMap({
           throw new Error("Сервис вернул неверные координаты геотрекинга");
         }
         const lastPoint = coordinates.at(-1);
+        hasLoadedTracking = true;
         setTracking({
           leadId,
+          status,
           coordinates,
           point: lastPoint
             ? { latitude: lastPoint[0], longitude: lastPoint[1] }
             : null,
         });
+
+        if (status === "no_tracking") return;
+        if (!addRes.token) {
+          throw new Error("Сервис не вернул токен геотрекинга");
+        }
 
         const key =
           window.GeoWS_Config?.key ||
@@ -337,6 +382,7 @@ export default function LeadMap({
                 last?.[0] === latitude && last?.[1] === longitude;
               return {
                 leadId,
+                status: "ok",
                 coordinates: duplicate
                   ? history
                   : [...history, [latitude, longitude]],
@@ -346,7 +392,6 @@ export default function LeadMap({
           })
           .error((error) => {
             if (isActive) {
-              setTracking(null);
               console.error(
                 "Не удалось подписаться на геотрекинг",
                 error?.message,
@@ -355,7 +400,9 @@ export default function LeadMap({
           });
       } catch (error) {
         if (isActive) {
-          setTracking(null);
+          if (!hasLoadedTracking) {
+            setTracking({ leadId, coordinates: [], point: null });
+          }
           echo?.disconnect();
           console.error("Не удалось подключить геотрекинг", error.message);
         }
@@ -369,7 +416,7 @@ export default function LeadMap({
       controller.abort();
       echo?.disconnect();
     };
-  }, [leadId, trackingToken, trackingUrl, hasFallbackRoutes]);
+  }, [leadId, trackingToken, trackingUrl, hasProvidedRoute, hasFallbackRoutes]);
 
   return (
     <Box
@@ -421,7 +468,7 @@ export default function LeadMap({
       />
 
       <Tabs
-        value={activeMapTab}
+        value={mapView}
         onChange={handleRouteViewChange}
         sx={{
           position: "absolute",
@@ -459,6 +506,7 @@ export default function LeadMap({
         />
         <Tab
           value={MapViewOptions.passed_way}
+          disabled={!hasTracking}
           aria-label="Пройденный путь"
           icon={
             <ActionTooltip title="Пройденный путь">
@@ -467,6 +515,8 @@ export default function LeadMap({
           }
         />
       </Tabs>
+
+      <LeadTrackingNotice noticeKey={trackingNoticeKey} />
 
       <FitLeadMapBounds
         points={[
