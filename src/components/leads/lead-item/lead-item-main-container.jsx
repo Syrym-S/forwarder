@@ -90,6 +90,9 @@ const LeadItemMainContainer = ({
   const features = window.APP_DATA?.features || {};
   const isMustSignDocument =
     features.sign_provider_aitu || features.sign_provider_ncanode;
+  const isDriverAvrEnabled = features.avr_df !== false;
+  const isCustomerAvrEnabled = features.avr_fc !== false;
+  const isAvrEnabled = isDriverAvrEnabled || isCustomerAvrEnabled;
   const leadPoints = [
     leadData?.from_location,
     ...(leadData?.waypoints || []),
@@ -197,8 +200,8 @@ const LeadItemMainContainer = ({
     try {
       await Promise.all([
         getLeadItem(id),
-        getDriverAvrDocument(id),
-        getCustomerAvrDocument(id),
+        ...(isDriverAvrEnabled ? [getDriverAvrDocument(id)] : []),
+        ...(isCustomerAvrEnabled ? [getCustomerAvrDocument(id)] : []),
       ]);
     } finally {
       setIsRefreshingAvr(false);
@@ -206,10 +209,11 @@ const LeadItemMainContainer = ({
   };
 
   const handleGenerateAvrDocument = async () => {
+    if (!isAvrEnabled) return;
     await generateAvrDocument(id);
-    if (!leadAvrDF) {
+    if (isDriverAvrEnabled && !leadAvrDF) {
       await getDriverAvrDocument(id);
-    } else {
+    } else if (isCustomerAvrEnabled) {
       await getCustomerAvrDocument(id);
     }
   };
@@ -271,10 +275,17 @@ const LeadItemMainContainer = ({
       leadData.status === STATUS.sign_avr ||
       leadData.status === STATUS.finished
     ) {
-      getDriverAvrDocument(id);
-      getCustomerAvrDocument(id);
+      if (isDriverAvrEnabled) getDriverAvrDocument(id);
+      if (isCustomerAvrEnabled) getCustomerAvrDocument(id);
     }
-  }, [id, leadData.status, getDriverAvrDocument, getCustomerAvrDocument]);
+  }, [
+    id,
+    leadData.status,
+    isDriverAvrEnabled,
+    isCustomerAvrEnabled,
+    getDriverAvrDocument,
+    getCustomerAvrDocument,
+  ]);
 
   useEffect(() => {
     if (notification_type === NOTIFICATION_TYPE.shipping) {
@@ -321,7 +332,7 @@ const LeadItemMainContainer = ({
 
       <Box
         className="lead-detail-map"
-        sx={theme => ({
+        sx={(theme) => ({
           border: "1px solid",
           borderColor: "divider",
           borderRadius: 3,
@@ -331,9 +342,9 @@ const LeadItemMainContainer = ({
             ".lead-details-page &": {
               "--lead-detail-map-height": "clamp(220px, 34dvh, 280px)",
               margin: "0 0 12px",
-              borderRadius: "18px"
-            }
-          }
+              borderRadius: "18px",
+            },
+          },
         })}
       >
         <LeadMap
@@ -345,24 +356,28 @@ const LeadItemMainContainer = ({
         />
       </Box>
 
-      {((leadData.status === STATUS.sign_avr && isMustSignDocument) ||
-        (leadData.status === STATUS.finished && isMustSignDocument)) && (
-        <LeadAvrSection
-          driverDocument={driverAvrDocument}
-          customerDocument={customerAvrDocument}
-          driverSigned={Boolean(leadAvrDF)}
-          customerSigned={Boolean(leadAvrFC)}
-          readOnly={leadData.status === STATUS.finished}
-          isLoading={isAvrLoading || isRefreshingAvr}
-          isGenerating={isGenerateAvrLoading}
-          isSigning={isSignAvrLoading}
-          error={error}
-          onRefresh={handleRefreshAvr}
-          onGenerate={handleGenerateAvrDocument}
-          onSignDriver={handleSignDriverAvrDocument}
-          onSignCustomer={handleSignCustomerAvrDocument}
-        />
-      )}
+      {isAvrEnabled &&
+        isMustSignDocument &&
+        (leadData.status === STATUS.sign_avr ||
+          leadData.status === STATUS.finished) && (
+          <LeadAvrSection
+            driverEnabled={isDriverAvrEnabled}
+            customerEnabled={isCustomerAvrEnabled}
+            driverDocument={driverAvrDocument}
+            customerDocument={customerAvrDocument}
+            driverSigned={Boolean(leadAvrDF)}
+            customerSigned={Boolean(leadAvrFC)}
+            readOnly={leadData.status === STATUS.finished}
+            isLoading={isAvrLoading || isRefreshingAvr}
+            isGenerating={isGenerateAvrLoading}
+            isSigning={isSignAvrLoading}
+            error={error}
+            onRefresh={handleRefreshAvr}
+            onGenerate={handleGenerateAvrDocument}
+            onSignDriver={handleSignDriverAvrDocument}
+            onSignCustomer={handleSignCustomerAvrDocument}
+          />
+        )}
 
       {(canCompleteTrip || canFinishEarly) && (
         <Section
@@ -405,12 +420,12 @@ const LeadItemMainContainer = ({
 
       <Box
         className="lead-detail-participants"
-        sx={theme => ({
+        sx={(theme) => ({
           minHeight: "250px",
           display: "grid",
           gridTemplateColumns: {
             xs: "minmax(0, 1fr)",
-            xl: "repeat(2, minmax(0, 1fr))"
+            xl: "repeat(2, minmax(0, 1fr))",
           },
           gap: 2,
           alignItems: "stretch",
@@ -420,16 +435,16 @@ const LeadItemMainContainer = ({
               gap: "0",
               "& > .lead-detail-section": {
                 display: "flex",
-                flexDirection: "column"
+                flexDirection: "column",
               },
               "& > .lead-detail-section > .MuiButton-root": {
                 order: "1",
                 alignSelf: "flex-start",
                 minHeight: "36px",
-                marginTop: "10px"
-              }
-            }
-          }
+                marginTop: "10px",
+              },
+            },
+          },
         })}
       >
         <LeadCustomerInfo leadData={leadData} canDetach />

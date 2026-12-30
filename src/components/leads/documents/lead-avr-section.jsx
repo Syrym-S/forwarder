@@ -17,6 +17,8 @@ import {
 } from "@mui/material";
 
 const LeadAvrSection = ({
+  driverEnabled = true,
+  customerEnabled = true,
   driverDocument,
   customerDocument,
   driverSigned,
@@ -40,6 +42,7 @@ const LeadAvrSection = ({
   const documents = [
     {
       key: "driver",
+      enabled: driverEnabled,
       title: t("ui.driver_completion_certificate"),
       parties: t("ui.forwarder_and_driver"),
       document: driverDocument?.document,
@@ -49,14 +52,15 @@ const LeadAvrSection = ({
     },
     {
       key: "customer",
+      enabled: customerEnabled,
       title: t("ui.customer_completion_certificate"),
       parties: t("ui.forwarder_and_customer"),
       document: customerDocument?.document,
       signed: customerSigned,
-      available: Boolean(driverSigned),
+      available: !driverEnabled || Boolean(driverSigned),
       onSign: onSignCustomer,
     },
-  ];
+  ].filter(({ enabled }) => enabled);
 
   const handleDownload = async (document, key) => {
     setDownloadingKey(key);
@@ -82,6 +86,8 @@ const LeadAvrSection = ({
       setDownloadingKey(null);
     }
   };
+
+  if (documents.length === 0) return null;
 
   return (
     <Paper
@@ -144,7 +150,7 @@ const LeadAvrSection = ({
         >{t("ui.refresh_status")}</Button>
       </Stack>
 
-      {!readOnly && (
+      {!readOnly && driverEnabled && customerEnabled && (
         <Alert severity="info" sx={{ mb: 2, borderRadius: 2 }}>{t("ui.completion_certificate_signing_order")}</Alert>
       )}
       {error && (
@@ -163,7 +169,7 @@ const LeadAvrSection = ({
           display: "grid",
           gridTemplateColumns: {
             xs: "minmax(0, 1fr)",
-            md: "repeat(2, minmax(0, 1fr))",
+            md: `repeat(${documents.length}, minmax(0, 1fr))`,
           },
           gap: 2,
         }}
